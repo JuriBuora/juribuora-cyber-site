@@ -1,0 +1,18 @@
+{
+  "day": 293,
+  "title": "Fixing Backup Timeouts That Left Stale Repository Locks",
+  "date": "2026-11-30",
+  "url": "https://juribuora.github.io/blog/2026/11/30/day-293.html",
+  "category": "blog",
+  "tags": [
+    "cybersecurity",
+    "backups",
+    "restic",
+    "incidentresponse",
+    "reliability",
+    "learningprocess"
+  ],
+  "slug": "day-293",
+  "sourcePath": "Blog/_posts/2026-11-30-day-293.md",
+  "content": "# 🔄 Topic\n\nI repaired a scheduled backup that had been blocked for days by a lock left behind by a dead process. The cause was the backup script's own timeout.\n\n# 🎯 Goal\n\nRecover the backup without weakening the locking, then stop the script from creating the same problem again.\n\n# 🔍 Finding the Cause\n\nRestic locks its repository while it works. The lock on mine belonged to a process that no longer existed. The history showed a timeout during a check, followed by failed copy operations.\n\nThe script had enforced its time limit by killing Restic outright. A killed process cannot clean up, so the lock stayed and every later run was refused.\n\n# 🛠 What I Changed\n\nOn timeout, the script now sends an interrupt to the whole Restic process group, waits up to 15 seconds for it to clean up, and only then kills it. The run is still reported as a failure. A clean exit after a timeout is not a completed backup.\n\nFor the existing lock, I first confirmed that no Restic process was running and kept a copy of the lock and receipts. I then ran the ordinary `unlock` command. I did not use `--remove-all`, which also removes locks that may belong to a live process.\n\n# 🧪 What I Verified\n\n- 28 tests passed for the fix, and the previous version failed the new cleanup test.\n- With real Restic in a temporary repository, a three-second limit ended the process in 3.01 seconds and left no locks.\n- A complete backup cycle on the repaired version restored 11,257 files and nine SQLite databases with matching hashes.\n\n# 🔍 Investigation Questions\n\n- Which process created the lock, and does it still exist?\n- What was the first failure, before the repeated ones?\n- Is anyone alerted when a backup is refused, or only when it crashes?\n\n# ⚠ Limits\n\nA sudden power loss or a forced kill can still leave a lock. The process needs checking before any unlock, every time.\n\n# 📚 What I Learned\n\nThe errors I saw first came from the lock. The fault was in the timeout that ran earlier. Reading the history from the first failure was more useful than reacting to the latest one.\n\n# 😄 TL;DR\n\nA hard kill left a lock, and the lock blocked every backup after it. Timeouts now ask Restic to stop cleanly first, and a full restore passed.\n"
+}

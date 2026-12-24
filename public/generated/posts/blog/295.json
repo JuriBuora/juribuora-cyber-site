@@ -1,0 +1,18 @@
+{
+  "day": 295,
+  "title": "Redacting Credentials Before Text Reaches a Cloud Model",
+  "date": "2026-12-02",
+  "url": "https://juribuora.github.io/blog/2026/12/02/day-295.html",
+  "category": "blog",
+  "tags": [
+    "cybersecurity",
+    "datalossprevention",
+    "privacy",
+    "aisecurity",
+    "python",
+    "learningprocess"
+  ],
+  "slug": "day-295",
+  "sourcePath": "Blog/_posts/2026-12-02-day-295.md",
+  "content": "# 🔄 Topic\n\nI reviewed a small local gateway that removes credentials and identity numbers from text before it goes to a cloud AI model. It applies the same filter to the reply on the way back.\n\n# 🎯 Goal\n\nPut the privacy rule in code that every request passes through, instead of relying on each script or prompt to remember it.\n\n# 🛠 How It Works\n\n- The gateway accepts connections only from the same machine. It checks this before opening the port.\n- It looks for passwords, tokens, one-time codes, bank account numbers, payment cards, and national identity formats.\n- Card numbers must pass the Luhn check, which reduces accidental matches on ordinary numbers.\n- Error messages are fixed text, and logs contain only metadata. A failure cannot print part of the prompt.\n\nFiltering the reply may look unnecessary. The model's command-line tool can read local files, so a credential could enter the conversation from the disk even when the request was clean.\n\n# 🔍 A Bug Found in Review\n\nThe tool repeats the prompt in its error stream. The gateway searched that stream for words about usage limits, so a successful answer about a quota was reported as a quota failure. The search now runs only when the command has actually failed.\n\n# 🧪 What I Verified\n\nA proof script sent 25 synthetic credential shapes through the gateway, and none came out the other side. All of them were invented for the test. When I re-ran the gateway's own suite while writing this up, 25 tests passed.\n\n# 🔗 Key Cybersecurity Connections\n\nThis is a small form of data loss prevention. The useful property is its position: one egress point is easier to test than a rule copied into many clients.\n\n# ⚠ Limits\n\nPattern matching cannot prove that all sensitive text is gone. An unlabelled secret with an unusual format may pass, and an ordinary number can be removed by mistake. The filter reduces exposure. It does not make unsuitable data safe to send.\n\n# 📚 What I Learned\n\nRedaction needs to cover replies, errors, and logs as well as requests. Each one is a way out.\n\n# 😄 TL;DR\n\nOne local gateway now strips credentials in both directions. It passed 25 synthetic cases, which is good evidence and still not a guarantee.\n"
+}

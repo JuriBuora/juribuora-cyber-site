@@ -1,0 +1,18 @@
+{
+  "day": 298,
+  "title": "Separating 'Nothing Found' From 'The Model Returned Nothing'",
+  "date": "2026-12-05",
+  "url": "https://juribuora.github.io/blog/2026/12/05/day-298.html",
+  "category": "blog",
+  "tags": [
+    "cybersecurity",
+    "monitoring",
+    "reliability",
+    "aioperations",
+    "logging",
+    "learningprocess"
+  ],
+  "slug": "day-298",
+  "sourcePath": "Blog/_posts/2026-12-05-day-298.md",
+  "content": "# 🔄 Topic\n\nI fixed the status of a nightly job that reads the day's notes and extracts useful facts. For about 12 nights it had reported success while the fallback model was returning empty answers.\n\n# 🎯 Goal\n\nMake each result name its own cause, so that a quiet night and a broken night no longer look the same.\n\n# 🔍 How It Stayed Hidden\n\nThe job normally uses a cloud model. When that model's quota is reserved for other work, it falls back to a local one. During those nights the local model answered, but the answer was empty.\n\nThe job counted zero facts, found no error, and ended normally. Zero facts is also the correct result on a day with nothing to record. One status covered both cases, and it was a success status.\n\n# 🛠 What I Changed\n\nThere are now four labels:\n\n| Label | Meaning |\n| --- | --- |\n| `no_input` | There was nothing to read |\n| `nothing_found` | The model read the input and found no facts |\n| `model_empty_answer` | The model returned an empty answer |\n| `ok` | Facts were extracted |\n\nEach run stores counts only, never content. The daily health report marks the job as unhealthy and shows how many nights in a row the model came back empty.\n\n# 🔍 A Second Failure With a Misleading Name\n\nOn other nights the extraction worked, but the final `git push` was rejected because another machine had pushed first. The report called the entire night a failed extraction. The job now updates once and pushes again. Any other error still stops it.\n\n# 🧪 What I Verified\n\nThe suite for this job passed when I re-ran it while writing this up: 34 tests. They use synthetic input. The label shows that the model said nothing, not why.\n\n# 🚨 Detection Opportunities\n\n- Alert on a run of empty results, not only on errors.\n- Track which backend produced each result. A fallback that succeeds quietly deserves a line in the report.\n- Compare output volume with input volume. Plenty of input and no output for several days is a signal.\n\n# 📚 What I Learned\n\nA log source that goes silent and a log source with nothing to report look identical on a dashboard that shows only event counts. The same mistake is possible in a SIEM.\n\n# 😄 TL;DR\n\nZero results had two meanings and one green status. Each cause now has its own label, and a silent model is reported as a fault.\n"
+}

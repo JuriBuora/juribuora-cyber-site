@@ -1,0 +1,18 @@
+{
+  "day": 294,
+  "title": "Building an Alert Stream With a Daily Interruption Budget",
+  "date": "2026-12-01",
+  "url": "https://juribuora.github.io/blog/2026/12/01/day-294.html",
+  "category": "blog",
+  "tags": [
+    "cybersecurity",
+    "alertfatigue",
+    "monitoring",
+    "soc",
+    "python",
+    "learningprocess"
+  ],
+  "slug": "day-294",
+  "sourcePath": "Blog/_posts/2026-12-01-day-294.md",
+  "content": "# 🔄 Topic\n\nI built a small tool that decides whether an alert should interrupt me now, wait for a digest, or be dropped as a duplicate. It started in shadow mode, where it records its decisions without changing any delivery.\n\n# 🎯 Goal\n\nReduce noise from several home and server monitors while making sure an urgent alert is never held back to save attention.\n\n# 🛠 How It Decides\n\n- **Urgent** alerts pass during quiet hours and do not use up the budget.\n- **Normal** alerts have a limit of six interruptions per day. Beyond that, they wait for the digest.\n- **Low** alerts always go to the digest.\n- The same source and key within six hours count as a duplicate. The window is not extended by further attempts.\n\nDuplicate detection runs before urgency, so a repeated urgent alert is also grouped. A different incident needs a different key. That puts a responsibility on whoever writes the alert, and I wrote it down as a rule and not an assumption.\n\n# 🛠 Why Shadow Mode Came First\n\nIn shadow mode every alert is still delivered. The tool only records what it would have done, for example \"would hold: budget\". I can compare those records with what I actually needed to see before I let it suppress anything.\n\nIf the module is missing or broken, the connected backup monitor falls back to direct delivery. A noise filter should not become a single point of failure for alerts.\n\n# 🧪 What I Verified\n\nThe first version passed 18 tests of its own, plus 21 in the monitor that uses it. When I re-ran the current suite while writing this up, 34 tests passed. They cover the time boundaries, the midnight reset, and clock changes.\n\nThese tests prove the rules behave as written. They do not prove six interruptions is the right number.\n\n# 🔗 Key Cybersecurity Connections\n\nA SOC faces the same trade-off at a larger scale. Too many alerts teach people to ignore them. Suppression without a record hides incidents. A counted, reviewable decision for each alert is a middle path.\n\n# 📚 What I Learned\n\nSuppression is a security decision. It deserves a trial period, a log, and a safe failure mode, like any other control.\n\n# 😄 TL;DR\n\nAlerts now get a budget, duplicates get grouped, and urgent ones pass. The filter had to prove itself in shadow mode before it could hold anything.\n"
+}

@@ -1,0 +1,18 @@
+{
+  "day": 302,
+  "title": "Queueing Agent Tasks So a New Request Cannot Interrupt a Running One",
+  "date": "2026-12-09",
+  "url": "https://juribuora.github.io/blog/2026/12/09/day-302.html",
+  "category": "blog",
+  "tags": [
+    "cybersecurity",
+    "aiagents",
+    "sqlite",
+    "reliability",
+    "authorization",
+    "learningprocess"
+  ],
+  "slug": "day-302",
+  "sourcePath": "Blog/_posts/2026-12-09-day-302.md",
+  "content": "# 🔄 Topic\n\nI reviewed a task queue for the requests I send to my assistant by chat. Before this, a new message could interrupt the task already running and leave it half finished.\n\n# 🎯 Goal\n\nRun tasks one at a time and in order, survive a restart, and never repeat an action without asking.\n\n# 🛠 How the Queue Works\n\n- Each request is stored in a SQLite database before it starts.\n- A unique constraint on platform, chat, and message ID stops the same message from being queued twice.\n- Tasks run in arrival order. The sender sees the position in the queue.\n- Stopping the current task also pauses the ones waiting, so \"stop\" means stop.\n\nThe queue applies only to my own direct chat with the assistant. Groups and other people do not enter it.\n\n# 🛠 Restarts\n\nA task that was running when the service restarted is marked as interrupted. It is not restarted automatically, because the system cannot know which steps had already taken effect. Sending an email twice is worse than asking me whether to try again.\n\n# 🔗 Forwarded Text Is Not a Command\n\nA few control phrases act immediately, such as stopping a task or putting a computer to sleep. They are ignored in forwarded messages. If I forward someone else's text, their words should not control my systems.\n\n# 🧪 What I Verified\n\nThe queue has 33 tests, which passed again when I re-ran them while writing this up. Altered versions that broke ordering, the forwarded-text rule, or restart handling each failed.\n\nOn the live system, seven labelled test tasks ran in the expected order, and four of them were waiting across a restart. Later, real voice requests sent during a running task also waited and then ran in order.\n\n# ⚠ Limits\n\n\"Done\" means that the assistant finished its turn and delivered an answer. It does not prove that the task itself succeeded.\n\n# 🧭 MITRE ATT&CK Techniques\n\nNo direct mapping claimed.\n\n# 📚 What I Learned\n\nA queue settles order. It does not settle whether repeating something is safe. Those need separate decisions, and the second one sometimes belongs to a person.\n\n# 😄 TL;DR\n\nNew requests now wait their turn, duplicates are rejected by the database, and interrupted work asks before running again.\n"
+}

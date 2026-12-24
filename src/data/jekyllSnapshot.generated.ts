@@ -4,6 +4,556 @@ import type { LoadedPosts } from "./posts";
 export const jekyllSnapshot: LoadedPosts = {
   "posts": [
     {
+      "day": 317,
+      "title": "Diagnosing Why SPF, DKIM and DMARC Failed on a Project Mailbox",
+      "summary": "I investigated why email from a small project of mine was not being trusted by the servers receiving it. Each part of the configuration looked correct, but the messages failed DMARC.",
+      "date": "2026-12-24",
+      "url": "https://juribuora.github.io/blog/2026/12/24/day-317.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "emailsecurity",
+        "dmarc",
+        "dkim",
+        "spf",
+        "learningprocess"
+      ],
+      "slug": "day-317",
+      "sourcePath": "Blog/_posts/2026-12-24-day-317.md",
+      "contentPath": "/generated/posts/blog/317.json"
+    },
+    {
+      "day": 316,
+      "title": "Building a Searchable Archive of AI Agent Work Without the Secrets",
+      "summary": "I reviewed a private archive made from months of AI coding sessions. The goal was to keep the decisions and evidence even if I stop using the tool that produced them.",
+      "date": "2026-12-23",
+      "url": "https://juribuora.github.io/blog/2026/12/23/day-316.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "dataretention",
+        "secretsmanagement",
+        "sqlite",
+        "integrity",
+        "learningprocess"
+      ],
+      "slug": "day-316",
+      "sourcePath": "Blog/_posts/2026-12-23-day-316.md",
+      "contentPath": "/generated/posts/blog/316.json"
+    },
+    {
+      "day": 315,
+      "title": "Fixing a Race Condition Between a Cleanup Job and a Health Check",
+      "summary": "I fixed a health check that crashed when another job deleted a recording at the wrong moment. The crash was rare, and it stopped every alert from that run.",
+      "date": "2026-12-22",
+      "url": "https://juribuora.github.io/blog/2026/12/22/day-315.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "raceconditions",
+        "python",
+        "monitoring",
+        "reliability",
+        "learningprocess"
+      ],
+      "slug": "day-315",
+      "sourcePath": "Blog/_posts/2026-12-22-day-315.md",
+      "contentPath": "/generated/posts/blog/315.json"
+    },
+    {
+      "day": 314,
+      "title": "Testing Backup Recovery Across Filesystem Boundaries",
+      "summary": "I reviewed two recent fixes to my Linux-to-Mac backup checks. One corrected an assumption about the restore filesystem. The other made content verification keep pace with a growing repository.",
+      "date": "2026-12-21",
+      "url": "https://juribuora.github.io/blog/2026/12/21/day-314.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "backups",
+        "disasterrecovery",
+        "integrity",
+        "testing",
+        "learningprocess"
+      ],
+      "slug": "day-314",
+      "sourcePath": "Blog/_posts/2026-12-21-day-314.md",
+      "contentPath": "/generated/posts/blog/314.json"
+    },
+    {
+      "day": 313,
+      "title": "Finding Stale Instructions That Stopped an AI Agent Using a Working Tool",
+      "summary": "I investigated why my assistant kept saying it could only read my calendar, although the tool for adding events had worked for weeks. The code was fine. Three instruction files were out of date.",
+      "date": "2026-12-20",
+      "url": "https://juribuora.github.io/blog/2026/12/20/day-313.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "aiagents",
+        "configurationmanagement",
+        "troubleshooting",
+        "documentation",
+        "learningprocess"
+      ],
+      "slug": "day-313",
+      "sourcePath": "Blog/_posts/2026-12-20-day-313.md",
+      "contentPath": "/generated/posts/blog/313.json"
+    },
+    {
+      "day": 312,
+      "title": "Testing Contact Trust Without Confusing It With Authorization",
+      "summary": "I reviewed a contact trust resolver for my personal agent and tested its observation mode. The useful lesson was the boundary between describing a conversation and granting permission to act on it.",
+      "date": "2026-12-19",
+      "url": "https://juribuora.github.io/blog/2026/12/19/day-312.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "accesscontrol",
+        "privacy",
+        "testing",
+        "learningprocess"
+      ],
+      "slug": "day-312",
+      "sourcePath": "Blog/_posts/2026-12-19-day-312.md",
+      "contentPath": "/generated/posts/blog/312.json"
+    },
+    {
+      "day": 311,
+      "title": "Moving Camera Alerts to a Dedicated Bot With Honest Delivery Status",
+      "summary": "I reviewed the move of my camera alerts from the general assistant to a separate messaging bot. The same work corrected event records that said \"sent\" without checking whether the message had been accepted.",
+      "date": "2026-12-18",
+      "url": "https://juribuora.github.io/blog/2026/12/18/day-311.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "alertfatigue",
+        "leastprivilege",
+        "secretsmanagement",
+        "auditlogs",
+        "learningprocess"
+      ],
+      "slug": "day-311",
+      "sourcePath": "Blog/_posts/2026-12-18-day-311.md",
+      "contentPath": "/generated/posts/blog/311.json"
+    },
+    {
+      "day": 310,
+      "title": "Applying Linux Security Updates Without Upgrading Everything",
+      "summary": "I reviewed a maintenance session on my Ubuntu server. Twenty security updates were installed, the server was restarted, and every important service was checked afterwards.",
+      "date": "2026-12-17",
+      "url": "https://juribuora.github.io/blog/2026/12/17/day-310.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "patchmanagement",
+        "linux",
+        "vulnerabilitymanagement",
+        "changemanagement",
+        "learningprocess"
+      ],
+      "slug": "day-310",
+      "sourcePath": "Blog/_posts/2026-12-17-day-310.md",
+      "contentPath": "/generated/posts/blog/310.json"
+    },
+    {
+      "day": 309,
+      "title": "Waking a Sleeping Computer Before Sending It Remote Work",
+      "summary": "I fixed remote jobs that failed because the target laptop was asleep. The server can now wake it first, within limits that stop the feature from being used too often.",
+      "date": "2026-12-16",
+      "url": "https://juribuora.github.io/blog/2026/12/16/day-309.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "remoteaccess",
+        "ratelimiting",
+        "automation",
+        "reliability",
+        "learningprocess"
+      ],
+      "slug": "day-309",
+      "sourcePath": "Blog/_posts/2026-12-16-day-309.md",
+      "contentPath": "/generated/posts/blog/309.json"
+    },
+    {
+      "day": 308,
+      "title": "Collecting Camera Evidence Automatically When the Power Fails",
+      "summary": "I reviewed a feature that collects photos and video when my home loses mains power. The difficult part was proving that the evidence was complete before calling the job finished.",
+      "date": "2026-12-15",
+      "url": "https://juribuora.github.io/blog/2026/12/15/day-308.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "incidentresponse",
+        "digitalevidence",
+        "automation",
+        "integrity",
+        "learningprocess"
+      ],
+      "slug": "day-308",
+      "sourcePath": "Blog/_posts/2026-12-15-day-308.md",
+      "contentPath": "/generated/posts/blog/308.json"
+    },
+    {
+      "day": 307,
+      "title": "Adding Quiet Hours to a Power Alarm Without Muting the Alarm",
+      "summary": "I added quiet hours to the messages from my home power-loss alarm. Status reminders now wait until morning, while the alarm itself has no quiet hours at all.",
+      "date": "2026-12-14",
+      "url": "https://juribuora.github.io/blog/2026/12/14/day-307.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "safetysystems",
+        "monitoring",
+        "failsafe",
+        "testing",
+        "learningprocess"
+      ],
+      "slug": "day-307",
+      "sourcePath": "Blog/_posts/2026-12-14-day-307.md",
+      "contentPath": "/generated/posts/blog/307.json"
+    },
+    {
+      "day": 306,
+      "title": "Tracing a Denied macOS Automation Permission to an Unanswered Prompt",
+      "summary": "I investigated why a background service could not create a reminder on my Mac, although the same action worked from my terminal. macOS had recorded a permission prompt that nobody answered as a refusal.",
+      "date": "2026-12-13",
+      "url": "https://juribuora.github.io/blog/2026/12/13/day-306.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "macos",
+        "accesscontrol",
+        "troubleshooting",
+        "leastprivilege",
+        "learningprocess"
+      ],
+      "slug": "day-306",
+      "sourcePath": "Blog/_posts/2026-12-13-day-306.md",
+      "contentPath": "/generated/posts/blog/306.json"
+    },
+    {
+      "day": 305,
+      "title": "Checking Agent Skill Names for Collisions Before Deployment",
+      "summary": "I added a check for duplicate skill names after a new skill stopped my assistant in the middle of a request. The new skill had the same name as one already included with the software.",
+      "date": "2026-12-12",
+      "url": "https://juribuora.github.io/blog/2026/12/12/day-305.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "aiagents",
+        "configurationmanagement",
+        "supplychainsecurity",
+        "automation",
+        "learningprocess"
+      ],
+      "slug": "day-305",
+      "sourcePath": "Blog/_posts/2026-12-12-day-305.md",
+      "contentPath": "/generated/posts/blog/305.json"
+    },
+    {
+      "day": 304,
+      "title": "Reserving Shared AI Quota for the Service That Needs It Most",
+      "summary": "I added a limit that stops background jobs from using all of a shared AI quota. A set of batch jobs had consumed it, and my main assistant fell back to a slower local model until the quota returned.",
+      "date": "2026-12-11",
+      "url": "https://juribuora.github.io/blog/2026/12/11/day-304.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "aioperations",
+        "availability",
+        "capacityplanning",
+        "failclosed",
+        "learningprocess"
+      ],
+      "slug": "day-304",
+      "sourcePath": "Blog/_posts/2026-12-11-day-304.md",
+      "contentPath": "/generated/posts/blog/304.json"
+    },
+    {
+      "day": 303,
+      "title": "Filling Gaps Left by Scheduled Jobs That Never Ran",
+      "summary": "I fixed a nightly activity report that had missing days. The job had not failed on those nights. It had never started, because the laptop was switched off.",
+      "date": "2026-12-10",
+      "url": "https://juribuora.github.io/blog/2026/12/10/day-303.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "automation",
+        "monitoring",
+        "macos",
+        "logging",
+        "learningprocess"
+      ],
+      "slug": "day-303",
+      "sourcePath": "Blog/_posts/2026-12-10-day-303.md",
+      "contentPath": "/generated/posts/blog/303.json"
+    },
+    {
+      "day": 302,
+      "title": "Queueing Agent Tasks So a New Request Cannot Interrupt a Running One",
+      "summary": "I reviewed a task queue for the requests I send to my assistant by chat. Before this, a new message could interrupt the task already running and leave it half finished.",
+      "date": "2026-12-09",
+      "url": "https://juribuora.github.io/blog/2026/12/09/day-302.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "aiagents",
+        "sqlite",
+        "reliability",
+        "authorization",
+        "learningprocess"
+      ],
+      "slug": "day-302",
+      "sourcePath": "Blog/_posts/2026-12-09-day-302.md",
+      "contentPath": "/generated/posts/blog/302.json"
+    },
+    {
+      "day": 301,
+      "title": "Making a Notification Report What Was Sent, Not What Was Intended",
+      "summary": "I corrected a notification that told me my assistant had replied to someone when the reply had actually been held back. The message was written before the outcome was known.",
+      "date": "2026-12-08",
+      "url": "https://juribuora.github.io/blog/2026/12/08/day-301.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "auditlogs",
+        "integrity",
+        "automation",
+        "testing",
+        "learningprocess"
+      ],
+      "slug": "day-301",
+      "sourcePath": "Blog/_posts/2026-12-08-day-301.md",
+      "contentPath": "/generated/posts/blog/301.json"
+    },
+    {
+      "day": 300,
+      "title": "Diagnosing a 20-Hour Messaging Outage Caused by an Ignored Error Value",
+      "summary": "I investigated why the messaging bridge used by my assistant was disconnected for about 20 hours. A library reported a failure in its return value, and the bridge treated that value as a good answer.",
+      "date": "2026-12-07",
+      "url": "https://juribuora.github.io/blog/2026/12/07/day-300.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "incidentresponse",
+        "rootcauseanalysis",
+        "reliability",
+        "nodejs",
+        "learningprocess"
+      ],
+      "slug": "day-300",
+      "sourcePath": "Blog/_posts/2026-12-07-day-300.md",
+      "contentPath": "/generated/posts/blog/300.json"
+    },
+    {
+      "day": 299,
+      "title": "Finding Answer Leakage in My Own AI Evaluation",
+      "summary": "I reviewed a test that measures how well an AI model predicts decisions I have already made. The context I gave it sometimes contained the answer, so I built a filter and ran the test again.",
+      "date": "2026-12-06",
+      "url": "https://juribuora.github.io/blog/2026/12/06/day-299.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "aisecurity",
+        "evaluation",
+        "dataleakage",
+        "testing",
+        "learningprocess"
+      ],
+      "slug": "day-299",
+      "sourcePath": "Blog/_posts/2026-12-06-day-299.md",
+      "contentPath": "/generated/posts/blog/299.json"
+    },
+    {
+      "day": 298,
+      "title": "Separating 'Nothing Found' From 'The Model Returned Nothing'",
+      "summary": "I fixed the status of a nightly job that reads the day's notes and extracts useful facts. For about 12 nights it had reported success while the fallback model was returning empty answers.",
+      "date": "2026-12-05",
+      "url": "https://juribuora.github.io/blog/2026/12/05/day-298.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "monitoring",
+        "reliability",
+        "aioperations",
+        "logging",
+        "learningprocess"
+      ],
+      "slug": "day-298",
+      "sourcePath": "Blog/_posts/2026-12-05-day-298.md",
+      "contentPath": "/generated/posts/blog/298.json"
+    },
+    {
+      "day": 297,
+      "title": "Giving a Guest User Agent Tools Behind a Fail-Closed Guard",
+      "summary": "I gave one approved guest limited access to my AI assistant's tools. The assistant runs with my own system account, so the difficult part was making sure the guest could not delete files or read credentials through it.",
+      "date": "2026-12-04",
+      "url": "https://juribuora.github.io/blog/2026/12/04/day-297.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "leastprivilege",
+        "aisecurity",
+        "accesscontrol",
+        "authorization",
+        "learningprocess"
+      ],
+      "slug": "day-297",
+      "sourcePath": "Blog/_posts/2026-12-04-day-297.md",
+      "contentPath": "/generated/posts/blog/297.json"
+    },
+    {
+      "day": 296,
+      "title": "Tuning a Bank Account Detector That Matched Ordinary Sentences",
+      "summary": "I tuned a rule that detects international bank account numbers. It was so broad that ordinary Italian phrases containing a date were withheld as if they held a secret.",
+      "date": "2026-12-03",
+      "url": "https://juribuora.github.io/blog/2026/12/03/day-296.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "datalossprevention",
+        "falsepositives",
+        "detectionengineering",
+        "regex",
+        "learningprocess"
+      ],
+      "slug": "day-296",
+      "sourcePath": "Blog/_posts/2026-12-03-day-296.md",
+      "contentPath": "/generated/posts/blog/296.json"
+    },
+    {
+      "day": 295,
+      "title": "Redacting Credentials Before Text Reaches a Cloud Model",
+      "summary": "I reviewed a small local gateway that removes credentials and identity numbers from text before it goes to a cloud AI model. It applies the same filter to the reply on the way back.",
+      "date": "2026-12-02",
+      "url": "https://juribuora.github.io/blog/2026/12/02/day-295.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "datalossprevention",
+        "privacy",
+        "aisecurity",
+        "python",
+        "learningprocess"
+      ],
+      "slug": "day-295",
+      "sourcePath": "Blog/_posts/2026-12-02-day-295.md",
+      "contentPath": "/generated/posts/blog/295.json"
+    },
+    {
+      "day": 294,
+      "title": "Building an Alert Stream With a Daily Interruption Budget",
+      "summary": "I built a small tool that decides whether an alert should interrupt me now, wait for a digest, or be dropped as a duplicate. It started in shadow mode, where it records its decisions without changing any delivery.",
+      "date": "2026-12-01",
+      "url": "https://juribuora.github.io/blog/2026/12/01/day-294.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "alertfatigue",
+        "monitoring",
+        "soc",
+        "python",
+        "learningprocess"
+      ],
+      "slug": "day-294",
+      "sourcePath": "Blog/_posts/2026-12-01-day-294.md",
+      "contentPath": "/generated/posts/blog/294.json"
+    },
+    {
+      "day": 293,
+      "title": "Fixing Backup Timeouts That Left Stale Repository Locks",
+      "summary": "I repaired a scheduled backup that had been blocked for days by a lock left behind by a dead process. The cause was the backup script's own timeout.",
+      "date": "2026-11-30",
+      "url": "https://juribuora.github.io/blog/2026/11/30/day-293.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "backups",
+        "restic",
+        "incidentresponse",
+        "reliability",
+        "learningprocess"
+      ],
+      "slug": "day-293",
+      "sourcePath": "Blog/_posts/2026-11-30-day-293.md",
+      "contentPath": "/generated/posts/blog/293.json"
+    },
+    {
+      "day": 292,
+      "title": "Giving a Group Chat Agent the Timeline It Needs to Attribute Messages",
+      "summary": "I changed what my messaging assistant sees when it is addressed in a group. It had been treating praise meant for someone else as praise for me, and it repeated the mistake after another participant corrected it.",
+      "date": "2026-11-29",
+      "url": "https://juribuora.github.io/blog/2026/11/29/day-292.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "aiagents",
+        "contextmanagement",
+        "privacy",
+        "testing",
+        "learningprocess"
+      ],
+      "slug": "day-292",
+      "sourcePath": "Blog/_posts/2026-11-29-day-292.md",
+      "contentPath": "/generated/posts/blog/292.json"
+    },
+    {
+      "day": 291,
+      "title": "Correcting an Audit Copy That Named the Wrong Sender",
+      "summary": "I corrected the owner copy that shows me which message my assistant replied to. In a group conversation it could name the wrong person as the author of the original message.",
+      "date": "2026-11-28",
+      "url": "https://juribuora.github.io/blog/2026/11/28/day-291.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "auditlogs",
+        "integrity",
+        "messaging",
+        "testing",
+        "learningprocess"
+      ],
+      "slug": "day-291",
+      "sourcePath": "Blog/_posts/2026-11-28-day-291.md",
+      "contentPath": "/generated/posts/blog/291.json"
+    },
+    {
+      "day": 290,
+      "title": "Reducing False Alarms in a Video Integrity Check",
+      "summary": "I tuned the hourly check that confirms my camera recordings can actually be played. It had raised alarms for files that were fine, for two unrelated reasons.",
+      "date": "2026-11-27",
+      "url": "https://juribuora.github.io/blog/2026/11/27/day-290.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "monitoring",
+        "falsepositives",
+        "integrity",
+        "detectionengineering",
+        "learningprocess"
+      ],
+      "slug": "day-290",
+      "sourcePath": "Blog/_posts/2026-11-27-day-290.md",
+      "contentPath": "/generated/posts/blog/290.json"
+    },
+    {
+      "day": 289,
+      "title": "Fixing a Network Watchdog That Was Watching the Wrong Interface",
+      "summary": "I fixed a watchdog on my Linux server that was supposed to monitor Wi-Fi. After I added a wired adapter, its probes followed the cable instead, so a dead Wi-Fi link would have been reported as healthy.",
+      "date": "2026-11-26",
+      "url": "https://juribuora.github.io/blog/2026/11/26/day-289.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "networking",
+        "monitoring",
+        "linux",
+        "testing",
+        "learningprocess"
+      ],
+      "slug": "day-289",
+      "sourcePath": "Blog/_posts/2026-11-26-day-289.md",
+      "contentPath": "/generated/posts/blog/289.json"
+    },
+    {
       "day": 288,
       "title": "Checking for Missing Helpers in a Deployed Service Release",
       "summary": "A service release could start while two neighboring helper files were missing. I reviewed the check added after that packaging gap broke separate control functions, despite the main relay process still being available.",
@@ -61,8 +611,8 @@ export const jekyllSnapshot: LoadedPosts = {
       "day": 285,
       "title": "Keeping Repair Agents From Changing Their Own Verifier",
       "summary": "I reviewed the boundary between an agent that proposes a code repair and the mechanism that accepts it. A repair should not pass because the worker changed the test that was supposed to judge it.",
-      "date": "2026-11-20",
-      "url": "https://juribuora.github.io/blog/2026/11/20/day-285.html",
+      "date": "2026-11-19",
+      "url": "https://juribuora.github.io/blog/2026/11/19/day-285.html",
       "category": "blog",
       "tags": [
         "cybersecurity",
@@ -72,15 +622,15 @@ export const jekyllSnapshot: LoadedPosts = {
         "learningprocess"
       ],
       "slug": "day-285",
-      "sourcePath": "Blog/_posts/2026-11-20-day-285.md",
+      "sourcePath": "Blog/_posts/2026-11-19-day-285.md",
       "contentPath": "/generated/posts/blog/285.json"
     },
     {
       "day": 284,
       "title": "Signing Recovery Requests and Rejecting Replays",
       "summary": "I reviewed the authentication added to the control requests that let an Ubuntu service ask a Mac to launch, inspect, and verify recovery work. The lesson was how to bind an authenticated request to the operation it…",
-      "date": "2026-11-20",
-      "url": "https://juribuora.github.io/blog/2026/11/20/day-284.html",
+      "date": "2026-11-18",
+      "url": "https://juribuora.github.io/blog/2026/11/18/day-284.html",
       "category": "blog",
       "tags": [
         "cybersecurity",
@@ -90,7 +640,7 @@ export const jekyllSnapshot: LoadedPosts = {
         "learningprocess"
       ],
       "slug": "day-284",
-      "sourcePath": "Blog/_posts/2026-11-20-day-284.md",
+      "sourcePath": "Blog/_posts/2026-11-18-day-284.md",
       "contentPath": "/generated/posts/blog/284.json"
     },
     {
@@ -6801,8 +7351,10 @@ export const jekyllSnapshot: LoadedPosts = {
     "adversarialtesting",
     "agentsecurity",
     "aiagents",
+    "aioperations",
     "aios",
     "aisecurity",
+    "alertfatigue",
     "alerttriage",
     "api",
     "applicationsecurity",
@@ -6836,6 +7388,7 @@ export const jekyllSnapshot: LoadedPosts = {
     "business",
     "cachestaleness",
     "capabilityboundary",
+    "capacityplanning",
     "changecontrol",
     "changemanagement",
     "channelsecurity",
@@ -6847,6 +7400,7 @@ export const jekyllSnapshot: LoadedPosts = {
     "configurationmanagement",
     "consistency",
     "contentextraction",
+    "contextmanagement",
     "continuousimprovement",
     "controlplaneconfusion",
     "costtracking",
@@ -6864,11 +7418,14 @@ export const jekyllSnapshot: LoadedPosts = {
     "datagovernance",
     "datahandling",
     "dataintegrity",
+    "dataleakage",
     "datalifecycle",
+    "datalossprevention",
     "dataprivacy",
     "dataprotection",
     "dataprovenance",
     "dataquality",
+    "dataretention",
     "datascoping",
     "debugging",
     "decommissioning",
@@ -6880,6 +7437,10 @@ export const jekyllSnapshot: LoadedPosts = {
     "deploymentsecurity",
     "detectionengineering",
     "devsecops",
+    "digitalevidence",
+    "disasterrecovery",
+    "dkim",
+    "dmarc",
     "dns",
     "dnsrebinding",
     "documentation",
@@ -6966,6 +7527,7 @@ export const jekyllSnapshot: LoadedPosts = {
     "mcp",
     "memorysecurity",
     "messageintegrity",
+    "messaging",
     "mitre",
     "mobilesecurity",
     "monitoring",
@@ -6974,6 +7536,7 @@ export const jekyllSnapshot: LoadedPosts = {
     "networkresilience",
     "networksecurity",
     "nist",
+    "nodejs",
     "nonrepudiation",
     "oauth",
     "observability",
@@ -6992,6 +7555,7 @@ export const jekyllSnapshot: LoadedPosts = {
     "packets",
     "parallels",
     "pasta",
+    "patchmanagement",
     "pathtraversal",
     "patternrecognition",
     "performanceengineering",
@@ -7019,10 +7583,12 @@ export const jekyllSnapshot: LoadedPosts = {
     "raceconditions",
     "rag",
     "ransomware",
+    "ratelimiting",
     "rbenv",
     "recovery",
     "recoverytesting",
     "redteaming",
+    "regex",
     "reliability",
     "remediation",
     "remoteaccess",
@@ -7035,14 +7601,17 @@ export const jekyllSnapshot: LoadedPosts = {
     "resilience",
     "resourcelimits",
     "resourcemanagement",
+    "restic",
     "riskassessment",
     "riskmanagement",
     "riskscoring",
     "rollback",
+    "rootcauseanalysis",
     "routingpolicy",
     "rss",
     "ruby",
     "runtimeverification",
+    "safetysystems",
     "scheduling",
     "secretredaction",
     "secretscanning",
@@ -7060,6 +7629,7 @@ export const jekyllSnapshot: LoadedPosts = {
     "skillcuration",
     "soc",
     "socialengineering",
+    "spf",
     "sql",
     "sqlinjection",
     "sqlite",

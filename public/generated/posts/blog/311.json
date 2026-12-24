@@ -1,0 +1,18 @@
+{
+  "day": 311,
+  "title": "Moving Camera Alerts to a Dedicated Bot With Honest Delivery Status",
+  "date": "2026-12-18",
+  "url": "https://juribuora.github.io/blog/2026/12/18/day-311.html",
+  "category": "blog",
+  "tags": [
+    "cybersecurity",
+    "alertfatigue",
+    "leastprivilege",
+    "secretsmanagement",
+    "auditlogs",
+    "learningprocess"
+  ],
+  "slug": "day-311",
+  "sourcePath": "Blog/_posts/2026-12-18-day-311.md",
+  "content": "# 🔄 Topic\n\nI reviewed the move of my camera alerts from the general assistant to a separate messaging bot. The same work corrected event records that said \"sent\" without checking whether the message had been accepted.\n\n# 🎯 Goal\n\nSeparate a noisy source from ordinary conversation, limit what each credential can do, and make the event log match what was delivered.\n\n# 🔍 Why Separate Them\n\nI counted about two and a half weeks of messages from the assistant. Of 1,602 messages, 1,320 were camera alerts: 82.4 percent. Everything else was competing for the remaining attention.\n\nSeparation also helps access control. The new bot only sends, and only to me. It does not read messages or accept commands. If its token were exposed, it would not give access to the assistant.\n\n# 🛠 What the Setup Enforces\n\n- The token is typed at a hidden prompt and stored in a file that only the service account can read. It is not in the source code, the shell history, or a chat.\n- Setup refuses a token that belongs to the existing assistant.\n- The new route becomes active only after a test message to the owner has been accepted.\n- If sending fails, media does not return silently to the old bot.\n\n# 🔍 The Status That Was Not True\n\nThe old code created a photo or clip, tried to send it, and wrote `sent` without looking at the answer. Those records cannot prove that anything arrived.\n\nNew records use `sent`, `partial`, or `unconfirmed`. A timeout is unconfirmed, and it is not sent again blindly, because the first attempt may have worked. I did not rewrite the old records. There is no evidence to correct them with.\n\n# 🧪 What I Verified\n\nText, a photo album, and a video were accepted in a test with synthetic images. The 18 tests for the route and the three for delivery status passed again when I re-ran them while writing this up.\n\n# ⚠ Limits\n\nAn accepted message has reached the platform. It does not show that I opened it.\n\n# 🧭 MITRE ATT&CK Techniques\n\nNo direct mapping claimed.\n\n# 📚 What I Learned\n\nCounting messages by source took a few minutes and settled a question I had been treating as a matter of taste.\n\n# 😄 TL;DR\n\nCamera alerts were 82 percent of my messages. They now have their own send-only bot, and \"sent\" means that the platform accepted them.\n"
+}

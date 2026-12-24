@@ -1,0 +1,18 @@
+{
+  "day": 291,
+  "title": "Correcting an Audit Copy That Named the Wrong Sender",
+  "date": "2026-11-28",
+  "url": "https://juribuora.github.io/blog/2026/11/28/day-291.html",
+  "category": "blog",
+  "tags": [
+    "cybersecurity",
+    "auditlogs",
+    "integrity",
+    "messaging",
+    "testing",
+    "learningprocess"
+  ],
+  "slug": "day-291",
+  "sourcePath": "Blog/_posts/2026-11-28-day-291.md",
+  "content": "# 🔄 Topic\n\nI corrected the owner copy that shows me which message my assistant replied to. In a group conversation it could name the wrong person as the author of the original message.\n\n# 🎯 Goal\n\nMake the audit copy identify the exact message that was answered, and leave the author blank when the author is not known.\n\n# 🛠 What Went Wrong\n\nThe assistant sends me a copy of each automatic reply with some context: who wrote, what they wrote, and what was answered. For group chats, the name came from a cached label attached to the conversation. That works in a one-to-one chat, where the conversation and the person are the same thing. In a group they are not.\n\nThe reply itself was unaffected. The record of the reply was wrong, which is easy to underestimate: I use that record to decide whether the assistant behaved correctly.\n\n# 🛠 What I Changed\n\n- The context is now built from the exact ID of the inbound message and the sender stored with it.\n- All reply paths use the same function to build it.\n- An older group message with no stored sender shows no name.\n- If the original message is no longer available, the copy does not quote a different one in its place.\n\n# 🧪 What I Verified\n\nNineteen tests covering the mirror and message history passed on both the Mac and the server. An integration test runs the bridge against a fake messaging client. With the old code it fails, because the wrong participant is named; with the new code it passes.\n\nNo test messages were sent to real people. The remaining evidence will come from ordinary use.\n\n# 🔍 Investigation Questions\n\n- Does this log field come from the event itself, or from a cache keyed on something broader?\n- What does the log show when the value is unknown?\n- Could two people share the identifier used for the lookup?\n\n# 🧭 MITRE ATT&CK Techniques\n\nNo direct mapping claimed. This was an attribution error in my own logging, not adversary activity.\n\n# 📚 What I Learned\n\nA blank field tells an investigator to look further. A confident wrong name sends the investigation to the wrong person.\n\n# 😄 TL;DR\n\nThe audit copy borrowed a name from the conversation instead of the message. It now follows the exact message ID and admits when it does not know.\n"
+}

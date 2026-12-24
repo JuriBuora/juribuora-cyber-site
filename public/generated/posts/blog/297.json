@@ -1,0 +1,18 @@
+{
+  "day": 297,
+  "title": "Giving a Guest User Agent Tools Behind a Fail-Closed Guard",
+  "date": "2026-12-04",
+  "url": "https://juribuora.github.io/blog/2026/12/04/day-297.html",
+  "category": "blog",
+  "tags": [
+    "cybersecurity",
+    "leastprivilege",
+    "aisecurity",
+    "accesscontrol",
+    "authorization",
+    "learningprocess"
+  ],
+  "slug": "day-297",
+  "sourcePath": "Blog/_posts/2026-12-04-day-297.md",
+  "content": "# 🔄 Topic\n\nI gave one approved guest limited access to my AI assistant's tools. The assistant runs with my own system account, so the difficult part was making sure the guest could not delete files or read credentials through it.\n\n# 🎯 Goal\n\nAllow useful actions such as web search, notes, and images, while refusing dangerous ones in code whatever the model decides to do.\n\n# 🛠 Where the Decision Sits\n\nHiding a tool from the model is not the same as denying it. The guard therefore runs inside the function that executes every tool call, after all other processing, on the final arguments.\n\n- A tool that is not on the list is refused. So is a call that causes an error inside the guard.\n- File paths are resolved to their real location first, so a link cannot disguise a protected file.\n- Credential files, databases, session records, and system folders are refused.\n- Existing files cannot be overwritten, and there is no general shell.\n- Each turn has one policy. An approved guest gets the guest policy, and any other contact gets no tools.\n\nRefusing the shell was deliberate. A shell can both delete files and read secrets, which would make every other rule decorative.\n\n# 🛠 Separate Memory\n\nIn the first version, the guest could still add entries to my assistant's shared memory and create skills that my own sessions read. I had recorded that as a residual risk, because text from outside could influence later behaviour. A second change the same day closed it: the guest now writes only to a separate memory store, and changes to skills are refused.\n\n# 🧪 What I Verified\n\nI checked the deployed code with the live configuration and without sending any message. Reads of protected files were refused, deletion was refused, and an ordinary note could be read and edited.\n\nNine altered versions of the guard are each caught by the tests. One of them survived at first, because a test folder had \"password\" in its name and was refused for the wrong reason. I fixed the test and added a positive control. The current guard and context tests also passed when I re-ran them while writing this up.\n\n# ⚠ Limits\n\nThe guard was checked with synthetic calls, not with a real guest conversation. The guest can still read ordinary, unprotected files, so where I keep private notes matters.\n\n# 🧭 MITRE ATT&CK Techniques\n\nNo direct mapping claimed. The design limits the impact of misuse, but no attack was observed.\n\n# 📚 What I Learned\n\nWhen an agent acts with my account, the guest's permissions are whatever the executor enforces. Everything above it is advice.\n\n# 😄 TL;DR\n\nA guest can use selected tools. Unknown tools, credentials, deletions, and shell access are refused at the point of execution.\n"
+}

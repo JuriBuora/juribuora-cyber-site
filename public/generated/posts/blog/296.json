@@ -1,0 +1,18 @@
+{
+  "day": 296,
+  "title": "Tuning a Bank Account Detector That Matched Ordinary Sentences",
+  "date": "2026-12-03",
+  "url": "https://juribuora.github.io/blog/2026/12/03/day-296.html",
+  "category": "blog",
+  "tags": [
+    "cybersecurity",
+    "datalossprevention",
+    "falsepositives",
+    "detectionengineering",
+    "regex",
+    "learningprocess"
+  ],
+  "slug": "day-296",
+  "sourcePath": "Blog/_posts/2026-12-03-day-296.md",
+  "content": "# 🔄 Topic\n\nI tuned a rule that detects international bank account numbers. It was so broad that ordinary Italian phrases containing a date were withheld as if they held a secret.\n\n# 🎯 Goal\n\nLet normal sentences through while still catching every valid account number, including formats made mostly of letters.\n\n# 🔍 Why It Matched Normal Text\n\nAn IBAN starts with two letters and two digits, followed by letters and digits that vary by country. People often write it with spaces. A pattern that allows all of this also matches parts of normal writing.\n\nA phrase such as \"per il 12 dicembre va bene\" (\"the 12th of December is fine\") contains two letters, two digits, and more letters once the spaces are ignored.\n\n# 🛠 What I Changed\n\nA generic match is now redacted only if one of these is true:\n\n1. The account part contains at least six digits.\n2. The text passes the IBAN mod-97 checksum.\n\nThe first condition is cheap and covers most countries. The second covers account numbers with many letters, which some countries allow and which a digit count alone would miss.\n\nI preferred two conditions to a single stricter pattern. Requiring many digits would have fixed the false positive and created a false negative.\n\n# 🧪 What I Verified\n\nThe test set includes ordinary phrases that must pass and valid account formats that must be caught, including letter-heavy ones. The suite passed when I re-ran it while writing this up: 10 tests. The examples are synthetic.\n\n# 🚨 Detection Opportunities\n\n- Pair a broad pattern with a validator when the data has a checksum.\n- Keep at least one unusual valid sample in the tests, not only the common format.\n- Record why something was withheld. Without a reason code, this false positive would have looked like a random failure.\n\n# ⚠ Limits\n\nA mistyped account number with few digits can now pass, because it fails both conditions. I accepted that: the alternative was a filter that blocked everyday messages.\n\n# 📚 What I Learned\n\nTuning means deciding which error is acceptable and writing it down. The checksum made that decision much easier, because it uses the structure of the data instead of a guess.\n\n# 😄 TL;DR\n\nA date in a sentence looked like a bank account. A digit count plus the official checksum fixed it without dropping unusual real formats.\n"
+}

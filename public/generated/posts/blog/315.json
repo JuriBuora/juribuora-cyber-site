@@ -1,0 +1,18 @@
+{
+  "day": 315,
+  "title": "Fixing a Race Condition Between a Cleanup Job and a Health Check",
+  "date": "2026-12-22",
+  "url": "https://juribuora.github.io/blog/2026/12/22/day-315.html",
+  "category": "blog",
+  "tags": [
+    "cybersecurity",
+    "raceconditions",
+    "python",
+    "monitoring",
+    "reliability",
+    "learningprocess"
+  ],
+  "slug": "day-315",
+  "sourcePath": "Blog/_posts/2026-12-22-day-315.md",
+  "content": "# 🔄 Topic\n\nI fixed a health check that crashed when another job deleted a recording at the wrong moment. The crash was rare, and it stopped every alert from that run.\n\n# 🎯 Goal\n\nLet the check continue when a file disappears normally, without hiding a real shortage of recordings.\n\n# 🔍 What Happened\n\nTwo correct programs share the same folder. The cleanup job deletes the oldest recordings when the disk is nearly full. The health check lists the recordings and then reads the age of each one.\n\nIf a file was deleted between the listing and the reading, Python raised `FileNotFoundError` and the program ended. The log showed two such crashes in the previous weeks. In each case, the cleanup had deleted files in the same second.\n\nThis type of bug is called time-of-check to time-of-use, or TOCTOU. The program checks something, acts on it later, and assumes that nothing has changed in between.\n\n# 🔍 Why a Rare Crash Mattered\n\nThe health check also sends a sign of life to an outside service. A crashed run sent neither camera alerts nor that signal. For that run, the monitoring itself was missing.\n\n# 🛠 What I Changed\n\nThe function that reads a file's age now returns \"no value\" if the file no longer exists. The two places that use it skip that file and continue with the rest.\n\nI did not wrap the whole check in a general error handler. That would also have hidden permission errors, disk faults, and an empty folder.\n\n# 🧪 What I Verified\n\nI first reproduced the crash with the old code. The new tests cover both places where it could happen, and the guard suite passed when I re-ran it while writing this up.\n\n# 🔗 Key Cybersecurity Connections\n\nTOCTOU is also a security weakness, listed as CWE-367. If a program checks a file's permissions and opens it afterwards, an attacker who can replace the file in between may bypass the check. My case was a reliability problem with no attacker, but the pattern is the same.\n\n# 🔍 Investigation Questions\n\n- Which other processes can change this data while it is being read?\n- What does the program do if an item disappears halfway through?\n- Would anyone notice if a monitoring run crashed?\n\n# 📚 What I Learned\n\nA folder listing describes the past. By the time each file is used, the list may already be wrong, and the code should treat that as normal.\n\n# 😄 TL;DR\n\nCleanup deleted a file while the health check was looking at it. A missing file is now skipped, and real errors are still reported.\n"
+}

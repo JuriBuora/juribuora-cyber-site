@@ -1,0 +1,18 @@
+{
+  "day": 289,
+  "title": "Fixing a Network Watchdog That Was Watching the Wrong Interface",
+  "date": "2026-11-26",
+  "url": "https://juribuora.github.io/blog/2026/11/26/day-289.html",
+  "category": "blog",
+  "tags": [
+    "cybersecurity",
+    "networking",
+    "monitoring",
+    "linux",
+    "testing",
+    "learningprocess"
+  ],
+  "slug": "day-289",
+  "sourcePath": "Blog/_posts/2026-11-26-day-289.md",
+  "content": "# 🔄 Topic\n\nI fixed a watchdog on my Linux server that was supposed to monitor Wi-Fi. After I added a wired adapter, its probes followed the cable instead, so a dead Wi-Fi link would have been reported as healthy.\n\n# 🎯 Goal\n\nMake each health check measure the interface it names, and make sure repairing a spare link can never take down a server that is still reachable.\n\n# 🛠 What Went Wrong\n\nThe old probes opened ordinary connections and let the routing table choose the path. That was correct while Wi-Fi was the only route. Once Ethernet became the preferred route, the same code kept returning success, but it was now testing a different link.\n\nNothing in the output changed. The check was green, the log was quiet, and the fallback I was relying on had no monitoring at all.\n\n# 🛠 What I Changed\n\n- Every probe is bound to the Wi-Fi interface, using `SO_BINDTODEVICE` for sockets and `ping -I` for ICMP.\n- The recovery ladder now knows whether a cable carries the default route. If it does, the ladder stops at a reconnect and one message. The reboot step is out of reach.\n- A broken spare and a real outage produce different messages, so the reader can tell whether the server was ever unreachable.\n\nThe second point matters most. Binding the probe alone would have been worse than the bug: the watchdog could have rebooted a healthy server to repair a link carrying no traffic.\n\n# 🧪 What I Verified\n\nThe watchdog suite has 39 passing tests. Working on them exposed two weaknesses in the tests themselves:\n\n- They mocked a function the code no longer called, so some had quietly started contacting my real router.\n- Restoring the original bug in the main program left every test green. The decision logic was covered, but the line feeding it was not. A new test closes that gap.\n\nRunning the deployed script then found a crash the unit tests had missed. It would have stopped the script before it saved its state, repeating the same alert every 30 seconds.\n\nI also unplugged the cable for real. Recording from my cameras resumed after 14 seconds on four of them and 39 seconds on the fifth.\n\n# 🚨 Detection Opportunities\n\n- A monitor whose target depends on routing, DNS, or a default account can change subject without any change to its code.\n- Any infrastructure change should trigger one question: which checks assumed the old path?\n\n# 📚 What I Learned\n\nA health check has a subject, and that subject can drift. Reviewing monitoring after a network change is part of the change, not an optional extra.\n\n# 😄 TL;DR\n\nThe watchdog said Wi-Fi was fine while testing Ethernet. Probes are now pinned to the right interface, and a broken spare can no longer reboot a working server.\n"
+}

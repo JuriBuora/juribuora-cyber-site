@@ -1,0 +1,18 @@
+{
+  "day": 316,
+  "title": "Building a Searchable Archive of AI Agent Work Without the Secrets",
+  "date": "2026-12-23",
+  "url": "https://juribuora.github.io/blog/2026/12/23/day-316.html",
+  "category": "blog",
+  "tags": [
+    "cybersecurity",
+    "dataretention",
+    "secretsmanagement",
+    "sqlite",
+    "integrity",
+    "learningprocess"
+  ],
+  "slug": "day-316",
+  "sourcePath": "Blog/_posts/2026-12-23-day-316.md",
+  "content": "# 🔄 Topic\n\nI reviewed a private archive made from months of AI coding sessions. The goal was to keep the decisions and evidence even if I stop using the tool that produced them.\n\n# 🎯 Goal\n\nCreate a copy that can be searched and checked without the original application or a network connection, and without preserving credentials that appeared in old sessions.\n\n# 🛠 What the Archive Contains\n\nThe process read 377 session files with 342,447 records. Credentials were removed before storage. Binary content was left out and marked as omitted, so a reader can see that something was there.\n\nThe result is a SQLite database with full-text search, a source index, and a written summary for each group of related sessions.\n\n# 🔍 Deleting Text Is Not Always Enough\n\nA full-text index keeps its own copy of the words it has seen. If a secret is removed from the main table after indexing, its text can remain in the index or in unused pages of the database file.\n\nAfter the filtering was improved, the index was rebuilt and the database was compacted with `VACUUM`. A final check then searched the finished files, not only the visible records.\n\n# 🧪 What Was Verified\n\n- Counts for sources, events, and messages were compared with the originals.\n- Search and verification ran with an empty home folder and no network access. This showed that the archive does not quietly depend on my normal setup.\n- Four synthetic tests covered secret removal, omitted binary content, and restoring without the source.\n\n# ⚠ Limits\n\nThe archive is on the same disk as the originals. It protects against losing the application, not against losing the laptop. It needs an independent copy before I can call it a backup.\n\nPattern-based filtering can also miss a secret with an unusual format, so the archive stays private.\n\nThe written summaries cover all session groups, but they are summaries. Not every tool result was read line by line.\n\n# 🔗 Key Cybersecurity Connections\n\nLog retention raises the same questions: what to keep, for how long, which sensitive data to remove, and whether anyone can still read it when the original product is gone.\n\n# 📚 What I Learned\n\nAn export becomes useful when it has been opened somewhere else. Removing data also has to include every copy that a database makes for its own convenience.\n\n# 😄 TL;DR\n\nMonths of agent work are now searchable offline with credentials filtered out. The archive works without the original tool, but it still needs a second location.\n"
+}

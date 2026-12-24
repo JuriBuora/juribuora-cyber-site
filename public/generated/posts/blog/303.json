@@ -1,0 +1,18 @@
+{
+  "day": 303,
+  "title": "Filling Gaps Left by Scheduled Jobs That Never Ran",
+  "date": "2026-12-10",
+  "url": "https://juribuora.github.io/blog/2026/12/10/day-303.html",
+  "category": "blog",
+  "tags": [
+    "cybersecurity",
+    "automation",
+    "monitoring",
+    "macos",
+    "logging",
+    "learningprocess"
+  ],
+  "slug": "day-303",
+  "sourcePath": "Blog/_posts/2026-12-10-day-303.md",
+  "content": "# 🔄 Topic\n\nI fixed a nightly activity report that had missing days. The job had not failed on those nights. It had never started, because the laptop was switched off.\n\n# 🎯 Goal\n\nRecover the missing days automatically and make a future gap visible.\n\n# 🔍 Why There Was No Error\n\nThe job runs at 02:45 through `launchd`, the macOS service manager. If the Mac is asleep at that time, `launchd` can run the job when it wakes. If the Mac is completely off, the run is lost.\n\nThree things made this hard to notice. The last recorded run was a success. There was no error log, because there was no run. And the job built only the previous day, so the next successful night did nothing about the gap behind it.\n\n# 🛠 What I Changed\n\nEach scheduled run now starts by checking the six days before yesterday. It builds any day without a record, then does its normal work. The limit keeps a long absence from turning into an unlimited job.\n\nThe check looks for the finished record, not for a note saying that the job ran. If the record exists, the day is left alone, so repeating the run is safe.\n\n# 🧪 What I Verified\n\nI started the installed job twice through the scheduler itself. The first run filled one missing day. The second found nothing to do. Later, the nightly job filled a longer gap without help from me.\n\nThe current test suite passed when I re-ran it while writing this up: 29 tests.\n\n# ⚠ Limits\n\nAn absence longer than the window leaves the oldest days empty. A rebuilt record also depends on the original data still being there, so it may be less complete than one made on the night.\n\n# 🚨 Detection Opportunities\n\n- Alert on the age of the newest expected result, not only on failed runs.\n- Compare the list of expected dates with the list of existing ones.\n- Treat a gap in logs as a question. The machine may have been off, or logging may have been stopped.\n\n# 📚 What I Learned\n\nA job that never starts cannot report its own absence. Something else has to know that a result was due.\n\n# 😄 TL;DR\n\nThe laptop was off, so the job never ran and never complained. It now looks back six days and fills what is missing.\n"
+}
