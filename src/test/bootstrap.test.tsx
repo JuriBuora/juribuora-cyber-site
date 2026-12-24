@@ -28,6 +28,10 @@ it.skipIf(!existsSync(shell))("hydrates a real post shell and activates controls
   const template = document.createElement("template");
   template.innerHTML = readFileSync(shell, "utf8");
   document.body.appendChild(template.content.querySelector("#root")!);
+  // Compare with what the shell itself says, never with fixed wording: posts get rewritten.
+  const shellText = document.querySelector(".prose")?.textContent?.trim() ?? "";
+  expect(shellText.length).toBeGreaterThan(200);
+  expect(document.querySelector("[id^='heading-']")).toBeNull();
   document.documentElement.className = "dark";
   window.history.replaceState(null, "", "/blog/243");
   const unavailableFetch = vi.fn().mockRejectedValue(new Error("JSON endpoint unavailable"));
@@ -39,14 +43,14 @@ it.skipIf(!existsSync(shell))("hydrates a real post shell and activates controls
     await act(async () => { await import("@/main"); });
     // SSR buttons already exist before React is ready. Heading IDs are added by
     // the mounted TOC effect, so this checks actual hydration before interaction.
-    await waitFor(() => expect(document.querySelector(".prose h1")?.id).toBe("heading-0"));
+    await waitFor(() => expect(document.querySelector(".prose :is(h1, h2, h3)")?.id).toBe("heading-0"));
     const themeButton = document.querySelector<HTMLButtonElement>('[aria-label="Toggle theme"]')!;
     expect(mounted.root).toBeDefined();
     fireEvent.click(themeButton);
     await waitFor(() => expect(document.documentElement.classList.contains("light")).toBe(true));
     fireEvent.click(document.querySelector<HTMLButtonElement>('[aria-label="Open menu"]')!);
     await waitFor(() => expect(document.querySelector("#mobile-nav")).not.toBeNull());
-    expect(document.querySelector(".prose")?.textContent).toContain("I worked on a local Resolver");
+    expect(document.querySelector(".prose")?.textContent?.trim()).toBe(shellText);
     expect(unavailableFetch).not.toHaveBeenCalled();
     expect(mounted.errors).toEqual([]);
   } finally {
