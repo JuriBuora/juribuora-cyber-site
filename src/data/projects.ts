@@ -357,7 +357,7 @@ export const projects: Project[] = [
     reading: [
       { label: "Red-teaming my own chatbot (day 200)", to: "/blog/200" },
       { label: "A reply is a capability, not a suggestion (day 206)", to: "/blog/206" },
-      { label: "Lab 17: a minimal adversarial test harness", to: "/lab/17" },
+      { label: "Lab 17: asking a chatbot the same question 200 times", to: "/lab/17" },
     ],
     related: ["foresight", "hermes-gateway"],
   },
