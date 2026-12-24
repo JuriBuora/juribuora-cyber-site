@@ -24,7 +24,7 @@ Public React/Vite site for [juribuora.com](https://juribuora.com/). It presents 
 
 A post dated in the future can be pushed to the blog repository at any time. The content sync (`scripts/sync-jekyll-content.mjs`, rule in `scripts/release-date.mjs`) leaves out anything dated after today in Italy and prints what it held back, so the daily build publishes each post on its own date. To rehearse a later day locally: `SYNC_TODAY=2026-10-04 npm run build && npm test`, then run a normal build again before committing the generated files.
 
-The daily build cannot be trusted to happen: GitHub's schedule is best-effort and went three weeks without firing here. `scripts/release-due-posts.py` closes that gap from the author's Mac. Every half hour it compares the posts due today (from the published blog branch) with what the two live sites show, and starts the GitHub builds only when something is missing, at most three times a day per site. Install or update it with `scripts/install-release-agent.sh`, check it with `scripts/install-release-agent.sh --status`, and try it without side effects with `python3 scripts/release-due-posts.py --check`. Its tests: `python3 -m unittest scripts/test_release_due_posts.py`.
+The daily build cannot be trusted to happen: GitHub's schedule is best-effort and went three weeks without firing here. `scripts/release-due-posts.py` closes that gap from an always-on Linux server, so no personal computer has to be awake. Every half hour it compares the posts due today (from the published blog branch) with what the two live sites show, and starts the GitHub builds only when something is missing, at most three times a day per site. Setup and status are described under [Linux release scheduler](#linux-release-scheduler). Try it without side effects with `python3 scripts/release-due-posts.py --check`. Its tests: `python3 -m unittest scripts/test_release_due_posts.py`.
 
 ## Showcase pages
 
@@ -82,8 +82,8 @@ Snapshot modules remain lazy: only the current post module loads at startup. Tes
 
 ### Linux release scheduler
 
-`scripts/install-release-timer.sh` prepares an independent systemd timer on an always-on Linux host. Install GitHub CLI and authenticate as the owner with `gh auth login`, then run the installer as that owner (not root). It refuses activation until authentication and a read-only live check succeed. The system timer runs every half hour and catches up after downtime, without requiring a login session. Use `--status` to inspect enablement, execution and journal; `--uninstall` removes the units. Code is pinned to a committed release. Linux state lives in `~/.local/state/juribuora-release`; failures are recorded in the system journal.
+`scripts/install-release-timer.sh` installs the systemd timer that releases due posts. It runs on the always-on Linux server and is the active scheduler. To install or update it, set up GitHub CLI, authenticate as the owner with `gh auth login`, then run the installer as that owner (not root). It refuses activation until authentication and a read-only live check succeed. The system timer runs every half hour and catches up after downtime, without requiring a login session. Use `--status` to inspect enablement, execution and journal; `--uninstall` removes the units. Code is pinned to a committed release. Linux state lives in `~/.local/state/juribuora-release`; failures are recorded in the system journal.
 
-Keep the Mac scheduler active until a real systemd-started run and both GitHub builds have been verified. Then uninstall the Mac scheduler to avoid independent hosts racing to dispatch the same build. GitHub cron stays as backup.
+The earlier Mac scheduler is no longer installed. `scripts/install-release-agent.sh` remains as a fallback if the server is retired. Do not run both: two independent hosts could race to dispatch the same build. GitHub cron stays as backup.
 
-03-10-2026 23:30
+24-12-2026 15:30
