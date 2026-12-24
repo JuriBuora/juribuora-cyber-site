@@ -126,7 +126,6 @@ const PostPage = ({ initialContent }: { initialContent?: PostContentPayload }) =
   });
 
   const postPath = (entry: Post) => `/${entry.category}/${entry.day}`;
-  const inPortfolio = post.category === "portfolio" || post.category === "report";
 
   return (
     <div className="min-h-screen bg-background">
@@ -136,11 +135,11 @@ const PostPage = ({ initialContent }: { initialContent?: PostContentPayload }) =
       <main className="container mx-auto px-4 py-12 flex gap-8 max-w-5xl">
         <article className="min-w-0 flex-1 max-w-3xl">
           <Link
-            to={inPortfolio ? collectionPath(post.category) : "/"}
+            to={collectionPath(post.category)}
             className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:text-primary transition-colors mb-8"
           >
             <ArrowLeft className="w-3 h-3" />
-            {inPortfolio ? `Back to ${collectionLabel(post.category)}` : "Back to all posts"}
+            {post.category === "blog" ? "Back to all posts" : `Back to ${collectionLabel(post.category)}`}
           </Link>
 
           <header className="mb-10">

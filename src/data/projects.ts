@@ -43,28 +43,29 @@ export const statusLabel: Record<ProjectStatus, string> = {
 export const projects: Project[] = [
   {
   "slug": "hermes-ubuntu",
-  "name": "Moving an AI assistant gateway to Ubuntu",
+  name: "Moving my AI assistant to a server that never sleeps",
   "status": "active",
   "period": "Reviewed 25 Nov 2026",
-  "tagline": "Adapting Nous Research’s Hermes Agent, separating gateway operation from optional workstation services.",
-  "why": [
-    "The messaging gateway needed a clearer service boundary than an interactive workstation could provide."
+  tagline: "Hermes, my personal AI assistant, lived on my laptop and slept whenever the laptop did. I moved it to a small Linux server at home.",
+  why: [
+    "I write to Hermes from my phone, and it looks things up, keeps my calendar and does small jobs. That worked until I closed the laptop lid. An assistant that's asleep in a rucksack isn't much help.",
   ],
-  "what": [
-    "I adapted and deployed the open-source gateway on Ubuntu, with service supervision, dependency handling and custom integrations.",
-    "My contribution is integration, migration, operation and verification, with AI-assisted development; Hermes Agent itself is by Nous Research."
+  what: [
+    "I moved it to a small computer running Ubuntu Linux that's always on. Linux starts it when the machine boots and starts it again if it crashes.",
+    "Hermes is a free, open-source program by Nous Research. I didn't write it. I moved it, adapted it, added my own extensions, and I keep it running.",
+    "A few things only work on the Mac, such as shutting down the Mac. Each of those has its own route, and if the Mac is off, Hermes says so.",
   ],
-  "decisions": [
-    "Inspect selected installed files and runtime metadata rather than inferring deployment from a checkout.",
-    "Keep optional workstation and cloud dependencies explicit."
+  decisions: [
+    "Three questions instead of one. Is the program running? Has it given a sign of life lately? Are the installed files really the version I think they are?",
+    "Whatever still needs the laptop or an outside company is written down, so it can't surprise me later.",
   ],
-  "outcome": [
-    "On 25 Nov the gateway was active, its heartbeat was fresh and selected installed-file hashes matched source.",
-    "This was a passive deployment check, not fresh end-to-end delivery acceptance or proof of complete workstation independence."
+  outcome: [
+    "On 25 November 2026 all three answers were yes: the service was running, its last sign of life was fresh, and the files I picked out matched my originals.",
+    "I haven't measured how many hours a month it's available, so I don't quote a percentage.",
   ],
-  "learned": "Migrating a service means understanding its dependency boundary and checking the deployed result.",
-  "evidence": [
-    "Dated runtime observations and selected installed-file comparisons; sanitized case study below."
+  learned: "You only find out what a program depends on when you move it.",
+  evidence: [
+    "My notes from the check on 25 November, and the case study linked below.",
   ],
   "tags": [
     "Ubuntu",
@@ -85,28 +86,30 @@ export const projects: Project[] = [
 },
   {
   "slug": "conversation-calendar",
-  "name": "Conversation to checked calendar actions",
+  name: "Turning chats into calendar events",
   "status": "active",
   "period": "Reviewed 25 Nov 2026",
-  "tagline": "Bounded conversation context, explicit participant/date validation and Google Calendar readback.",
-  "why": [
-    "A plausible assistant reply does not prove an appointment exists or has the right participants."
+  tagline: "Someone writes “dinner on Thursday?”, someone else “make it 8”. My assistant works out the appointment, checks itself and writes it down.",
+  why: [
+    "Most of my appointments are made in a chat, and then nobody writes them down. AI is good at understanding a chat. It's also good at being wrong with great conviction, and a wrong calendar entry is worse than none.",
   ],
-  "what": [
-    "Workflows around Hermes Agent validate participants and dates before calendar writes, then read the stored event back.",
-    "Persistent notification state supports retry after failure. Newer conversation capture is bounded and still under normal-use validation."
+  what: [
+    "The AI reads the last 40 messages at most, once the chat has been quiet for 15 minutes, and makes a suggestion: what, when, with whom.",
+    "Ordinary code then checks it. Are those people really in the chat? Was that day really mentioned, and that time? Did anyone say no?",
+    "After writing the event, it reads it back from the calendar and compares.",
   ],
-  "decisions": [
-    "Use deterministic identifiers to reconcile writes and readback, rather than assuming a timed-out request did nothing.",
-    "Calendar selection is enforced by the application; it is not a claim of narrow OAuth permission. Notifications are at-least-once, so a crash can still duplicate one."
+  decisions: [
+    "Every event has a fixed number worked out from its contents. If the connection breaks and it tries again, I don't get two dinners.",
+    "It can only write to one calendar, its own, and it never deletes. Old appointments are marked as out of date.",
+    "Known flaw: if it crashes at exactly the wrong moment, I may get the same notification twice.",
   ],
-  "outcome": [
-    "A recorded owner-requested transaction on 15 Nov verified a Google Calendar write, a single-event readback and Telegram API acceptance.",
-    "That receipt predates newer script changes and does not certify every current conversational feature."
+  outcome: [
+    "On 15 November 2026 it wrote a real appointment, found it exactly once when reading back, and the confirmation went out to my phone.",
+    "On 25 November it got 15 out of 15 invented chats right. Real chats are messier, so I still look through that calendar myself.",
   ],
-  "learned": "Treat interpretation, mutation, readback and notification as separate stages with different failure modes.",
-  "evidence": [
-    "A dated owner transaction receipt and source review; no real messages or events published."
+  learned: "Let the AI do the understanding, and let boring code have the last word.",
+  evidence: [
+    "The record of that real request, and the test results. I don't publish real messages or events.",
   ],
   "tags": [
     "Python",
@@ -127,28 +130,29 @@ export const projects: Project[] = [
 },
   {
   "slug": "video-reliability",
-  "name": "Checking usable video output",
+  name: "Proving that my recordings can be played",
   "status": "active",
   "period": "Reviewed 25 Nov 2026",
-  "tagline": "Progress-based recovery and completed decode checks for a video-recording pipeline.",
-  "why": [
-    "A running recording process and a growing file are weaker signals than usable decoded output."
+  tagline: "A home server records a few security cameras. Every hour it plays its own recordings, so I don't discover a broken file on the day I need it.",
+  why: [
+    "You only look at a security recording when something's happened. That's a bad moment to find out that the file won't open.",
   ],
-  "what": [
-    "A recording pipeline with process supervision, progress monitoring and scheduled full-frame integrity checks.",
-    "Failure handling distinguishes a stopped producer from an invalid output and from a checker that did not complete."
+  what: [
+    "The recorder reports how far it has got. If that number stops moving, it's restarted, even if the program still claims to be running.",
+    "Every hour a second program takes a recent recording from each camera and plays it from the first picture to the last.",
   ],
-  "decisions": [
-    "Keep the output check separate from the producer. Record completion and positive frame counts.",
-    "Publish the engineering approach without deployment details, footage or access information."
+  decisions: [
+    "Recorder and checker are separate programs, so one can't cover for the other.",
+    "“Broken” and “the check didn't finish” are two different answers. I'm only told about the second if it happens twice in a row.",
+    "I describe how it works, but not where the cameras are or how to reach them.",
   ],
-  "outcome": [
-    "Passive sampling on 25 Nov showed recording files advancing. The last scheduled full decode had completed successfully with positive frame counts.",
-    "This sampled evidence does not certify an entire archive or promise continuous availability."
+  outcome: [
+    "On 25 November 2026 the files for every camera were growing, and the latest check had played its recordings to the end.",
+    "That's a spot check of recent recordings, not of the whole archive.",
   ],
-  "learned": "Verify the useful artifact and the checker’s completion, not just that a process exists.",
-  "evidence": [
-    "Dated progress observations and completed decode receipts; deployment details remain private."
+  learned: "The light on the machine tells you that the machine is on. If you want to know whether the coffee's good, you've got to drink it.",
+  evidence: [
+    "The results of the hourly checks, and my notes from 25 November.",
   ],
   "tags": [
     "FFmpeg",
@@ -168,28 +172,28 @@ export const projects: Project[] = [
 },
   {
   "slug": "workstation-on-demand",
-  "name": "Coordinating on-demand workstation access",
+  name: "Waking my laptop only when it's needed",
   "status": "evaluating",
   "period": "Reviewed 25 Nov 2026",
-  "tagline": "Shared request coordination, bounded retries and explicit readiness checks.",
-  "why": [
-    "Optional workstation tools should have a bounded request path and a meaningful unavailable result."
+  tagline: "My server is always on but weak. My laptop is strong but asleep. This is the doorbell between them, with house rules.",
+  why: [
+    "For heavy work, such as running an AI model of my own, the server needs the laptop. One morning a job failed with “connection failed”. The connection was fine. The laptop had gone to sleep, and nobody had knocked.",
   ],
-  "what": [
-    "Coordinated requests use a shared lock, attempt limits, cooldown and readiness polling.",
-    "Native power measurements retain uncertainty rather than turning missing evidence into a sleep or wake claim."
+  what: [
+    "One shared bell for all programs: one caller at a time, a 30-second pause between attempts, three attempts an hour at most for everyone together, and an off switch.",
+    "If the laptop's awake anyway, it doesn't ring. If I only ask how a job is doing, it doesn't ring either.",
   ],
-  "decisions": [
-    "Distinguish request accepted, endpoint ready, prior sleep state and useful work completed.",
-    "Observe normal use; avoid repeated disruptive power transitions just to create a success receipt."
+  decisions: [
+    "The error message says what it means for me: the laptop couldn't be woken, no job was started, you can safely try again.",
+    "If nobody knows whether the laptop was really asleep, the record says “unknown”. “Woken successfully” would look better, but it'd be a guess.",
   ],
-  "outcome": [
-    "Recorded automatic attempts exercised request and readiness paths.",
-    "An independently observed automatic sleep-to-wake-to-useful-work transition is not yet established."
+  outcome: [
+    "On 15 November 2026 I sent the laptop to sleep by hand, had it woken, and it produced a usable piece of speech.",
+    "What I haven't yet seen in one piece: laptop asleep, job arrives, bell rings, job gets done, all without me. So the status is still “evaluating”.",
   ],
-  "learned": "Readiness is a service observation, not proof that a wake transition occurred.",
-  "evidence": [
-    "Dated request/readiness records and power-state measurements."
+  learned: "Waking a computer takes one line. Taking turns, giving up in time and saying clearly what did not happen is the rest of the program.",
+  evidence: [
+    "The record of every attempt, and a small diary of when the laptop slept.",
   ],
   "tags": [
     "Python",
@@ -210,28 +214,29 @@ export const projects: Project[] = [
 },
   {
   "slug": "climate-automation",
-  "name": "Owner-approved climate automation and reporting",
+  name: "A smart home that asks before it turns on the heating",
   "status": "active",
   "period": "Reviewed 25 Nov 2026",
-  "tagline": "Separating authorization, reported usage and confirmed physical effects in Home Assistant.",
-  "why": [
-    "Device automation needs an explicit approval boundary and reports that do not hide missing data."
+  tagline: "It may switch off by itself. To switch on, it sends a question to my phone. No answer means no.",
+  why: [
+    "An early version checked every five minutes whether everything was as planned. I switched a unit off by hand, and five minutes later it was back on. That way it heated for about four hours for nobody.",
   ],
-  "what": [
-    "An approval bridge integrated with Home Assistant and durable usage reporting.",
-    "Usage aggregation retains missing coverage and reports time in operating modes."
+  what: [
+    "Two air-conditioning units, which also do the heating, are controlled by Home Assistant, a free program for smart homes. Before one goes on, I get a message with yes and no.",
+    "Once a week I get a report of how long each unit was heating or cooling.",
   ],
-  "decisions": [
-    "Mode-hours are not electrical energy measurements or evidence of savings.",
-    "Approval, command submission, physical actuation and report delivery are different outcomes."
+  decisions: [
+    "No answer within 15 minutes means no. Each question can be answered once, and only by me.",
+    "Six hours in heating mode isn't the same as electricity used. The report keeps the two apart and says “estimate” where it's one.",
+    "A missing hour isn't zero hours. The report says how much is missing. Otherwise the week with the most faults would look like the cheapest.",
   ],
-  "outcome": [
-    "Two scheduled weekly report sends had recorded delivery identifiers by 25 Nov.",
-    "Physical actuation following owner approval and the first monthly report were not verified in this review."
+  outcome: [
+    "By 25 November 2026, two weekly reports had been sent, and unanswered questions expired after 15 minutes as they should.",
+    "Not yet checked properly at that point: standing next to the unit after my yes and feeling whether it gets warm.",
   ],
-  "learned": "A useful report exposes missing coverage and measures only what its source can support.",
-  "evidence": [
-    "Dated weekly delivery receipts and reporting source review; private schedules omitted."
+  learned: "With any automatic system I now ask what it does if I don't answer. This one leaves me in peace.",
+  evidence: [
+    "The record of the reports sent, and the case study linked below.",
   ],
   "tags": [
     "Home Assistant",
@@ -253,30 +258,29 @@ export const projects: Project[] = [
   /* ───────────── built and running ───────────── */
   {
     slug: "ai-workstation",
-    name: "Local-first AI workstation",
+    name: "My AI workstation",
     status: "active",
     period: "Jun 2026 – now",
-    tagline: "A personal environment spanning Linux services, optional workstation tools and cloud models, with durable working notes.",
+    tagline: "A laptop and a small server where AI models work for me: some run at home for free, some are paid services, and all of them leave notes.",
     why: [
-      "I wanted AI help on everything I do, without sending everything to a cloud model and without paying frontier prices for routine work.",
-      "The idea: do routine work locally, escalate to a paid model only when the task is consequential, and keep the whole thing inspectable.",
+      "I wanted AI to help with everything I do, without sending everything to an outside company and without paying top prices for simple jobs.",
+      "So simple jobs should stay at home on my own machines, and only difficult ones should go to a paid model.",
     ],
     what: [
-      "An inference orchestrator that routes tasks across local runtimes (Ollama, LM Studio) and Claude Code or Codex.",
-      "A repository of governance rules, runbooks, handoffs and a project index so any agent can pick up cold.",
-      "A memory and retrieval layer with one canonical memory directory, plus skills that capture repeatable workflows.",
+      "A dispatcher that decides which AI model gets a job. Some models run on my own computer (through Ollama and LM Studio), others are services such as Claude and Codex.",
+      "A set of written rules, instructions and handover notes, so any assistant can pick up a job where another one left it.",
+      "One shared memory for all of them.",
     ],
     decisions: [
-      "Three overlapping routing documents were kept on purpose (rules, benchmark evidence, architecture), but the escalation policy that had been written twice, in different words, now lives in exactly one place.",
-      "An early parallel scaffold was merged into the main tree and deleted once a repo-wide search proved nothing read it.",
-      "Model choices are decided by running real tasks, not by reputation. Several models were retired this way (see the graveyard).",
+      "The rules for when to use a paid model had been written down twice, in different words. Now they're in one place.",
+      "Models are chosen by giving them real work, not by reputation. Several were dismissed that way. You'll find them in the graveyard.",
+      "An early second copy of the whole system was merged and deleted, after a search had shown that nothing was using it.",
     ],
     outcome: [
-      "In daily use. 1,364 commits between 28 Jun and 30 Sep 2026, 500+ handoff notes and 100+ documents.",
-      "A deliberate low-maintenance policy: I do not chase model releases. I revisit the stack only when a measured problem justifies it.",
+      "In daily use. Between 28 June and 30 September 2026 I saved 1,364 changes, and there are more than 500 handover notes.",
+      "I don't run after every new model. I only change something when I've measured a problem.",
     ],
-    learned:
-      "The hard part of a personal AI stack is not the models. It is keeping one source of truth for rules and memory, and being willing to delete things.",
+    learned: "The models are the easy part. The hard part is having one place for the rules and one for the memory, and being willing to delete things.",
     evidence: [
       "git history of the private workstation repository",
       "routing and architecture documents, with dated resolution notes",
@@ -286,72 +290,69 @@ export const projects: Project[] = [
   },
   {
     slug: "hermes-gateway",
-    name: "Hermes agent gateway (self-hosted fork)",
+    name: "Hermes, my personal AI assistant",
     status: "active",
     period: "2026 – now",
-    tagline: "A general-purpose agent I can reach from my phone, running on my own hardware, extended with plugins of my own.",
+    tagline: "An assistant I can write to from my phone, running on my own hardware. The program is open source; the extras are mine.",
     why: [
-      "I wanted a hands-on agent that could be asked in plain words to do things, from a chat app, while I am away from the desk.",
-      "I chose Nous Research’s open-source Hermes Agent and forked it so I could add the behaviour I needed and keep the safety rules on my side of the line.",
+      "I wanted to be able to say what I need in plain words, in a chat, when I'm not at my desk.",
+      "I chose Hermes Agent by Nous Research, which is open source, and made my own copy of it (a “fork”), so that I could add what I needed and set my own safety rules.",
     ],
     what: [
-      "A self-hosted gateway with a dashboard, a command line and chat channels.",
-      "At the September 2026 checkpoint, nine custom plugins included: switching the active model in plain words with a timed automatic revert, a daily session reset, and a handoff that launches a detached Claude or Codex job from chat and posts the result back.",
-      "The handoff keeps the model in a proposing role: it suggests a job, and a short code that I send back is what launches it.",
-      "A guard around personal documents lets the agent read when I ask, and requires me to approve every change after seeing the diff.",
+      "The program runs at home and I reach it through chat apps, a control page and the command line.",
+      "By September 2026 I'd added nine extensions. With one I can switch the AI model in plain words, and it switches back by itself after the time I've given. Another passes a job on to Claude or Codex and sends me the result.",
+      "The assistant can only suggest passing on a job. It starts when I send back a short code.",
+      "It may read my personal documents when I ask it to. Before it changes anything in one, I see exactly what will be different and have to agree.",
     ],
     decisions: [
-      "Local models were tried first for person-facing replies. A bake-off found the old baseline scored 70 out of 100, emitted fake function-call markup instead of a real lookup, and produced no PDFs, so a different local model replaced it.",
-      "Fixes the agent reports about itself are checked by an independent script rather than trusted.",
-      "Upgrades follow a written procedure: reinstall in place, never re-sync the live environment, because that once threatened a working voice stack.",
+      "I tested free models running at home first. The old one scored 70 out of 100, sometimes pretended to look something up, and never managed to make a PDF. Another one replaced it.",
+      "When the assistant says it has repaired itself, a separate program checks.",
+      "Updates follow a written recipe, because one of them nearly broke the voice function.",
     ],
     outcome: [
-      "In the September 2026 maintenance work, the fork had silently fallen 17,898 commits behind upstream. Reconciling it meant re-porting 78 of my commits through upstream's restructured modules and folding in 31 more from the branch that was actually running.",
-      "To tell real breakage from noise, the full test suite was compared with a clean baseline: 97 failures already existed upstream of my changes and 3 were real regressions, which were fixed. An end-to-end test ran against a fake messaging socket, so no account or person could be reached.",
-      "The live gateway was checkpointed before the cutover. A dependency that the sync had silently dropped was caught before the restart, not after.",
-      "Closed 22 Sep 2026. A later upstream upgrade went live the same way on 29 Sep.",
+      "My copy had quietly fallen 17,898 changes behind the original. Catching up meant moving 78 of my changes over by hand and adding 31 more from the version that was actually running.",
+      "After that 100 automatic tests failed. Comparing them with the untouched original showed that 97 were failing there too, and 3 were my fault. I fixed those three.",
+      "Finished on 22 September 2026. The next update went live the same way a week later.",
     ],
-    learned:
-      "Forks rot invisibly. I now run a one-line drift check whenever I am already in a repo with an upstream, so the gap shows up while it is still small.",
+    learned: "A copy goes out of date without a sound. I now look at the distance every time I'm there anyway, while it's still small.",
     evidence: [
-      "commit counts and the cutover record in the private fork",
-      "model bake-off notes dated 13 Jul 2026",
+      "The change history of my copy, and my notes on the switch-over.",
+      "The model comparison from 13 July 2026.",
     ],
     tags: ["Agents", "Plugins", "Release engineering", "Open source"],
     related: ["foresight", "supervisor", "qwen-lane"],
   },
   {
     slug: "messaging-assistant",
-    name: "WhatsApp auto-reply assistant",
+    name: "An assistant that answers on WhatsApp",
     status: "active",
     period: "Aug 2026 – now",
-    tagline: "An assistant that answers on a messaging app, built around one idea: a message cannot be unsent, so the moment before delivery is the control point.",
+    tagline: "It answers routine messages for me. A sent message can't be taken back, so the important checks happen in the last second before sending.",
     why: [
-      "I wanted an assistant that could handle routine messages in my own conversations while I am busy. The people it answers know about it.",
-      "A reply to a real person is irreversible. That makes the delivery boundary the place to put the controls, not the prompt.",
+      "I wanted help with routine messages while I'm busy. The people it answers know about it.",
+      "With a real person at the other end, “sorry, that was the computer” isn't good enough. So the checks sit at the door, right before a message leaves.",
     ],
     what: [
-      "A model with a prompt, a refusing filter at the delivery boundary, and a shaping step that rewrites replies that are good but badly formed.",
-      "Per-conversation on and off, and a temporary tone instruction that expires by itself.",
-      "Calendar-aware answers that use dated lookups rather than asking the model to work out weekdays. The November follow-up adds checked calendar writes and bounded conversation capture.",
-      "A measurement setup in three layers: a probe of 123 scenarios run three times each that never sends, a canary that runs one real turn through the production path, and unit tests for the delivery rules.",
+      "An AI model writes the answer. A filter then refuses bad ones, and a second step tidies up the ones that are good but too long or oddly formatted.",
+      "I can switch it on and off for each chat, or give it a mood for the evening that wears off by itself.",
+      "For questions about my plans it looks at the calendar, rather than working out by itself what day it is.",
+      "I test it with 123 situations, three times each, without anything being sent.",
     ],
     decisions: [
-      "Prompts plateau and mechanisms hold. Each recurring defect moved from a prompt rule to a filter or shaping rule.",
-      "The credential vault tools are switched off on this surface, because the caller is whoever messages me.",
-      "The tool manual is not given to the model on this surface. Cutting the assembled prompt from 61,923 to 28,790 characters reduced assistant-sounding output.",
-      "What happens when the main model is unavailable changed over time. On 10 Sep a weaker backup model answered a comment about the rain with “Good morning”, and I removed it the same day. Since 30 Sep a local model is the backup again, by choice, and its replies pass the same delivery filter.",
-      "A reply must trace to a recent inbound message: one grant per chat, used once, expiring in five minutes (described in my learning log).",
+      "Asking the AI nicely only gets you so far. Every mistake that came back became a fixed rule in the filter.",
+      "It has no access to passwords here, because the person giving orders in a chat could be anyone.",
+      "I made its instructions shorter, from 61,923 to 28,790 characters, and it stopped sounding so much like a customer service desk.",
+      "If the main AI model is down, a smaller one at home takes over. In September I'd switched that off, after it answered a remark about the rain with “Good morning”. Since 30 September it's back, behind the same filter.",
+      "It can only answer somebody who has just written. The permission is good for one answer and five minutes.",
     ],
     outcome: [
-      "Running. Two nights of measuring found a long list of defects. Examples: 1,178 characters of model reasoning delivered as the message, raw provider errors and voice-note transcripts reaching the sender, and replies of 700 characters where two sentences were wanted. Each became a filter or shaping rule that is now tested.",
-      "A weak local model turned out to be the root cause of a whole day's defects. Moving this surface to a hosted model fixed more than any wording change had.",
+      "It's running. Two nights of testing found a long list of faults. My favourite: it once sent 1,178 characters of its own thinking instead of the answer. Each fault is now a rule with a test.",
+      "For a whole day I'd been polishing the wording when the real cause was a weak model. A better one fixed more than all my sentences.",
     ],
-    learned:
-      "Treat the assistant like a system under test: measure it repeatedly, fix the harness when the harness is wrong, and put the hard rules where the model cannot talk its way past them.",
+    learned: "Test it again and again, check the test too, and put the important rules where the AI can't argue with them.",
     evidence: [
-      "the private issue list of defects found on 25–26 Sep 2026",
-      "three posts in my public learning log, linked below",
+      "My list of faults from 25 and 26 September 2026.",
+      "Three posts on this site, linked below.",
     ],
     tags: ["LLM safety", "Egress filtering", "Adversarial testing", "Capability-based authorisation"],
     reading: [
@@ -363,31 +364,29 @@ export const projects: Project[] = [
   },
   {
     slug: "foresight",
-    name: "Foresight: a pre-mortem and release gate",
+    name: "Foresight: asking what could go wrong, before it does",
     status: "active",
     period: "Aug 2026 – now",
-    tagline: "A checklist of 34 ways things break, plus a tool that refuses to call work done until each relevant one is proven.",
+    tagline: "A list of 34 ways things break, and a program that stops me if I try to finish without checking the ones that apply.",
     why: [
       "A WhatsApp auto-reply assistant I run produced about a dozen defects over two days: a duplicated greeting, internal model details sent to a contact, assistant-sounding replies where a person was expected, a group chat silently skipped.",
       "Every defect was found by reading what real people had already received. I wanted to find the same failures at my desk instead.",
     ],
     what: [
-      "A catalogue of 34 recurring failure shapes, each with a real or honestly labelled hypothetical instance and a way to detect it.",
-      "A card per branch, stored outside the repository: the failure, the enforcement, and the executed proof for each shape that applies.",
-      "Proofs are hashed against the files they covered, so editing code after the test is detected instead of trusted.",
-      "A hook that checks the card at the end of a session when risky files changed, and blocks once for the red zone: auth, outbound delivery, credentials, schedulers, deployment.",
+      "A list of 34 kinds of failure I keep meeting. Each has an example, marked as real or invented, and a way to notice it.",
+      "For every risky change, a card: what could go wrong here, what prevents it, and the result of the check.",
+      "If I change the code after the check, the program notices and the check no longer counts.",
+      "If I try to finish without a card on something delicate, such as passwords, messages to people or anything that runs by itself, it stops me once.",
     ],
     decisions: [
-      "Size is not a risk proxy. The size floor that skips tiny changes is suspended for the red zone, because a one-line change can flip a security setting.",
-      "Prefer a mechanism to an instruction. A voice rule held 5 times in 6 trials, which is not a guarantee on a surface a real person reads, so the hard constraint also exists as an outbound filter.",
-      "Never use an unaware real person as the test. Use a test recipient, a sandbox or a canary I own.",
-      "Hashes bind code, not the world, so proofs that depend on external state record what was observed and when.",
+      "Small changes aren't safe changes. One word can switch off a protection.",
+      "A rule in an instruction is a request. In six tries, the AI kept to one of my rules five times. So the important rules are also in a separate filter that checks every message.",
+      "Nobody is ever a test subject without knowing it.",
     ],
     outcome: [
-      "In use on every change that touches a person, shared state or an outside system. It has caught its own mistakes: running the gate on the gate's construction found defects the tests had missed.",
+      "I use it for every change that could reach a person or something outside. It has also found mistakes in itself, which was embarrassing and useful.",
     ],
-    learned:
-      "An instruction is a hint. A control is a mechanism sitting on the surface the caller can actually reach.",
+    learned: "Telling a machine to be careful is a hint. Making it impossible is a control.",
     evidence: [
       "the skill and its worked example in a private, version-controlled skills repository",
       "the 34-row catalogue; failure counts from repeated trials",
@@ -397,33 +396,31 @@ export const projects: Project[] = [
   },
   {
     slug: "supervisor",
-    name: "Supervisor service (historical)",
+    name: "Supervisor: a boss for my AI (retired)",
     status: "retired",
     period: "Jul 2026 – 3 Aug 2026 (switched off on purpose)",
-    tagline: "A layer that makes an agent prove its work, with approvals, audit records and crash recovery. I ran it live, measured it, and switched it off.",
+    tagline: "A program that made an AI assistant prove its work and ask before anything risky. I ran it for 17 days, counted, and switched it off.",
     why: [
-      "My existing agent could say a task was done without anything independent confirming it. I wanted completion to mean evidence.",
-      "I also wanted every sensitive step to pause for my approval and to leave a durable record.",
+      "My assistant could say “done” without anybody checking. I wanted “done” to come with proof.",
+      "I also wanted every delicate step to wait for my approval and to leave a record.",
     ],
     what: [
-      "A SQLite-backed state machine with a command-line interface and an API that listens only on loopback.",
-      "Task-scoped permissions, durable audit records, approval queues and a classifier that routes requests.",
-      "Evidence gating: hand-written summaries are rejected, self-reported success is rejected, and blind repetition of a failed step is refused and logged.",
-      "A chat transport with a receipt store so every send is idempotent, and eight binding acceptance scenarios, run first against fixtures and then live.",
+      "A program that kept a list of all jobs and the state each one was in, and which could only be reached from the same computer.",
+      "Permissions for one job at a time, a record of everything that happened, and a queue for my approvals.",
+      "The assistant's own “it worked” didn't count. A job needed evidence, and trying the same failed step again and again was refused.",
+      "Eight test situations it had to pass, first with invented data and then for real.",
     ],
     decisions: [
-      "Everything was additive and behind a feature flag, with each live stage gated on my written go.",
-      "Disabling it needs no code change: two flags set to off and the background agent unloaded. Re-enabling is the reverse.",
+      "It ran next to the old system and could be switched off at any time. Every new stage waited for my written yes.",
     ],
     outcome: [
-      "The live trial ran from 18 Jul. It was completely non-functional for its first two days, undetected: a workspace path pointed inside the repository, so every real task crashed on start. I found it on 20 Jul and fixed it.",
-      "Between 18 Jul and 2 Aug the trial database held 41 tasks. 8 completed, but 3 were acceptance fixtures and 4 were the same request queued again, so only two distinct real tasks completed in 17 days. 25 ended as failed with evidence. Failed tasks averaged 121 minutes of active work against 19.5 for completed ones. Notifications were not the problem: 24 of the 25 failures sent a message, so I was told every time.",
-      "On 3 Aug I switched it off on purpose. Status reviewed on 25 Nov 2026: this Supervisor is retired, not a current operating capability. The trial and its lessons remain in this archive.",
-      "Three root causes were fixed the same day: chat narration being routed as supervised work, one routing refusal being paid for twice, and open attempts never being sealed on a failed run. A fourth, an expired login for one repair tool, was an operator action. The lane now reports the tool as unavailable instead of disguising it as a failed repair.",
+      "It started on 18 July 2026. For the first two days it didn't work at all, and nobody noticed: one wrong folder setting made every real job crash at once.",
+      "By 2 August it had taken on 41 jobs. 8 were completed. Three of those were tests and four were the same request again, which leaves two real, different jobs in 17 days. 25 failed, and I got a message about 24 of them. It was very good at telling me.",
+      "On 3 August I switched it off on purpose. It isn't part of what I run today.",
+      "Three of the four causes I found were repaired the same day. For example, ordinary chat was being treated as jobs.",
     ],
-    restore: "Historical code and trial records are retained. Any future replacement would need a new design and acceptance review; this is not a request to re-enable the retired service.",
-    learned:
-      "A supervision layer should be judged by finished real work, not by gates passing. At one point every readiness gate was green while two real tasks had completed.",
+    restore: "The code and the records are still there. If I ever want something like it again, I'll design it from scratch.",
+    learned: "At one point every safety check was green, and two real jobs had been done. Judge a boss by the finished work.",
     evidence: [
       "deactivation record and trial-database audit dated 3 Aug 2026",
       "stage C repair record dated 20 Jul 2026",
@@ -433,30 +430,27 @@ export const projects: Project[] = [
   },
   {
     slug: "capability-integration",
-    name: "Claude-capability integration (13 phases)",
+    name: "Rebuilding AI assistant features in 13 steps",
     status: "active",
     period: "Jul 2026",
-    tagline: "A clean-room rebuild of useful agent capabilities, shipped one evidence-gated phase at a time and switched off by default.",
+    tagline: "I liked some features of well-known AI tools, so I built my own versions. Step by step, each one tested, and all of them switched off until I say so.",
     why: [
-      "Public reference projects showed agent features I wanted: sessions, permission gates, task graphs, a repair loop, a memory layer.",
-      "Copying code was off the table. I wanted to understand each capability and prove it before it touched anything.",
+      "Other projects had things I wanted: permission checks before an action, breaking a big job into parts, a loop that writes code, tests it and repairs it, and a memory.",
+      "I didn't want to copy their code. I wanted to understand each thing and prove it worked before it touched anything.",
     ],
     what: [
-      "Thirteen phases from baseline and provenance through to shadow trials against the old path and a rollback drill.",
-      "Permanent modules for task contracts, a working wiki, shared runtime and compaction, a permission gate with git isolation and rollback, a capability registry, a task graph, and a plan-edit-test-repair loop.",
-      "Remote visibility as a read-only projection, with review using subscriptions only so the project spends no API money.",
+      "13 steps, from “what do we have now?” to a rehearsal of undoing everything.",
+      "The new parts ran beside the old ones first, on the same jobs, so that I could compare.",
     ],
     decisions: [
-      "Every capability is opt-in and feature-flagged. The old path stays the default.",
-      "Most phases needed an independent frontier-model review. Reviewers rejected post-hoc timeouts, moving baselines and stale resume paths, and I fixed those rather than arguing.",
-      "Direct reuse of reference code was rejected in the audit phase.",
+      "Every feature has its own switch, and the switch starts at off.",
+      "Most steps were reviewed by a second AI model that hadn't built them. It found real problems, for example a time limit that was only checked after the time had passed. I fixed those.",
     ],
     outcome: [
-      "Complete. Highlights from the index: 22 of 22 tests passing, 15 of 15 possible repairs fixed and 3 of 3 impossible ones stopped honestly with zero false successes, and 9 of 9 shadow trials at least as good as the old path.",
-      "No capability is a default yet. The cutover decision is still mine to make.",
+      "All 13 steps are finished. In the repair test it fixed all 15 faults that could be fixed. It also gave up honestly on the 3 that couldn't, and that's the number I like best.",
+      "In 9 comparisons out of 9 it did at least as well as the old way. It still isn't the standard; that decision is mine and I haven't made it.",
     ],
-    learned:
-      "Acceptance evidence has to be committed before the result is known. Evidence that was corrected after the fact is not evidence.",
+    learned: "Write down what counts as success before you see the result. Afterwards it's too easy to be generous.",
     evidence: [
       "implementation index and per-phase acceptance records",
       "test runner results: 22 of 22",
@@ -466,12 +460,12 @@ export const projects: Project[] = [
   },
   {
     slug: "nuntorium",
-    name: "Nuntorium: an iPhone command centre",
+    name: "Nuntorium: my own iPhone app",
     status: "active",
     period: "Jun 2026 – now",
-    tagline: "A native iOS app to submit tasks, watch runs and approve actions on my workstation agents from my phone.",
+    tagline: "An iPhone app to give my AI assistants jobs, watch them work and say yes or no, without squinting at a laptop screen on a phone.",
     why: [
-      "I kept ending up driving the laptop from my phone. A purpose-built app should be faster and safer than a remote desktop.",
+      "I kept controlling my laptop from my phone, with a tiny picture of a big screen. An app made for the job should be faster and safer.",
     ],
     what: [
       "Submit tasks, dictate with press-and-hold, and review an interpreted draft before it is sent.",
@@ -495,31 +489,31 @@ export const projects: Project[] = [
   },
   {
     slug: "webcheckup",
-    name: "WebCheckup",
+    name: "WebCheckup: check-ups for small business websites",
     status: "active",
     period: "Jul 2026 – now",
-    tagline: "A non-invasive website check-up for small businesses, with strict rules about what the outreach is allowed to claim.",
+    tagline: "I look at a small business's website the way a customer would, and tell the owner in plain words what I find.",
     why: [
-      "Small businesses rarely know how their public website looks to a stranger or a browser. I wanted to test whether a simple, honest, external check-up was something they would pay for.",
-      "It had to be external and non-invasive. It is explicitly not a penetration test.",
+      "Most owners of small businesses never see their website the way a stranger does. The browser may be showing a warning, or the text may be tiny on a phone, and nobody tells them. I wanted to know whether an honest check-up was something they'd pay for.",
+      "I only look from the outside, at what everybody can see. I don't try to break in, and I say so clearly.",
     ],
     what: [
-      "A scanner for HTTPS and TLS, browser hardening headers, mobile usability, speed, SEO basics, broken links and visible privacy signals.",
-      "A report with priorities and plain explanations, aimed at a business owner rather than an engineer.",
-      "An outreach pipeline with a human approval step before any email goes out.",
+      "A program opens the site and checks the basics: is the connection secure, does it work on a phone, is it slow, can Google understand it, are there broken links, does it say what it does with your data?",
+      "Then comes a report for the owner, not for an engineer: what's wrong, why it matters, what to do first.",
+      "I can also write to businesses that haven't asked. Every one of those emails needs a yes from a human before it goes out.",
     ],
     decisions: [
-      "A claims-trust gate: an email may state a finding only if the evidence reproduces. Speed claims need a minimum page weight and the home page.",
-      "Italian and English email templates change together, and a parity test fails if they drift.",
-      "A private engine repository and a public site-only repository, each with pre-push guards, so engine code and customer data cannot leak through the website.",
-      "Markets are switched on one at a time with published notices.",
+      "An email may only mention a problem if I can make it happen again. If I say “your site is slow”, there have to be numbers behind it.",
+      "Each email exists in Italian and English. If somebody changes one and forgets the other, a test complains.",
+      "The code of the website is public. The program that does the checking, and everything about customers, is kept somewhere separate and private.",
+      "One country at a time, and a public notice first that says what I do with the data.",
     ],
     outcome: [
-      "Running. 123 commits and 39 test files in the engine repository. The public site is open source.",
-      "I treat it as an experiment in whether the offer sells, not as a finished business.",
+      "It's running. When I last counted, the private part had 123 saved changes and 39 files of tests.",
+      "I see it as an experiment: does anybody want this? It isn't a finished business.",
     ],
     learned:
-      "Anything that contacts a stranger needs a gate on what it may claim, not only on what it may send.",
+      "If you write to a stranger, only tell them what they can check for themselves.",
     evidence: ["public repository for the website", "engine commit history and tests"],
     tags: ["Web security basics", "Product", "Bilingual", "Responsible outreach"],
     link: { label: "Public site repository", href: "https://github.com/JuriBuora/webcheckup-online", external: true },
@@ -527,98 +521,104 @@ export const projects: Project[] = [
   },
   {
     slug: "browser-research-adapter",
-    name: "Browser research adapter and the DNS-rebinding fix",
+    name: "A web browser for my AI, and the hole I found in it",
     status: "active",
     period: "Jul 2026",
-    tagline: "A tool that lets an agent read JavaScript-heavy pages, and the security review that found a way to abuse it.",
+    tagline: "A tool that lets my AI assistant read web pages. While checking it I found a way to trick it into opening doors on my home network.",
     why: [
-      "An agent that researches the web needs a real browser for pages that render with JavaScript. A browser that fetches arbitrary URLs for an agent is an SSRF risk by default.",
+      "Many web pages only appear once a real browser has built them, so an assistant that does research needs one.",
+      "But a browser that opens any address it's given can also be sent to addresses inside my own network, such as the router's settings page. Security people call this SSRF.",
     ],
     what: [
-      "A Node adapter that drives Chromium through Playwright and validates targets before navigating.",
+      "A small program that controls Chromium, the browser Chrome is built on, and checks every address before opening it. Private addresses are refused.",
     ],
     decisions: [
-      "My own security review found that Chromium resolves DNS independently of the Node check made moments earlier. A hostile site could answer with a public address for the check and a private one for the load: DNS rebinding.",
-      "The decision record verifies its mechanism instead of assuming it. It confirms the launch flag exists in the installed Playwright, and that the actual connected address can be read back from a response.",
-      "It weighs the options, records why a Node-mediated request fulfilment was rejected as the default, and notes the constraints of the test sandbox: no root and no ability to run a DNS server both resolvers could reach.",
+      "Then I looked for a way round it, and there was one. My program looked up where a name leads, and the browser looked it up again a moment later. A hostile website can give a harmless address the first time and a private one the second. The trick is called DNS rebinding.",
+      "I compared several ways to close it and wrote down why I chose one and rejected the others.",
+      "I also wrote down what I couldn't try out in my test environment.",
     ],
     outcome: [
-      "The decision is written and the defect is tracked to resolution. I count this as a good outcome of the process: the flaw was found by a review I ran, not by someone else.",
+      "Four rounds of review found five ways past the checks in the end. All five are closed, and each has a permanent test. The tool had never been connected to anything a stranger could reach. The full report is in the portfolio on this site.",
     ],
-    learned:
-      "A preflight check and the real request must use the same resolved address, or the check proves nothing.",
-    evidence: ["architecture decision record", "the security review it resolves"],
+    learned: "Checking an address is only worth something if you then go to exactly the address you checked.",
+    evidence: [
+      "The written decision, and the security report that led to it.",
+    ],
     tags: ["SSRF", "DNS rebinding", "Chromium", "Security review"],
     related: ["foresight"],
   },
   {
     slug: "mcp-profile-launcher",
-    name: "MCP profile launcher",
+    name: "Giving an AI only the tools it needs",
     status: "active",
     period: "Jul 2026 – now",
-    tagline: "Start an agent session with the smallest set of tools it needs, instead of loading everything.",
+    tagline: "An AI assistant reads the manual of every tool it's been given, every time. This starts it with a small toolbox instead of the whole shed.",
     why: [
-      "Every tool an agent can see costs tokens and widens what it can do. Loading all of them for every task is both slow and unsafe.",
+      "Every tool costs something twice. Its description is sent along with each request, which costs money, and it's one more thing the assistant could do wrong.",
     ],
     what: [
-      "Six profiles (coding, github, auto, research, soc, admin) that expose only the tools a task needs.",
-      "Routing, plus doctor, measure and handoff subcommands, with live enforcement for Codex, Claude and Aider backends.",
+      "Six toolboxes for six kinds of work, such as coding, research or security monitoring. You choose one, and the assistant sees nothing else.",
+      "It works with three different AI coding tools, and it can measure how much a toolbox costs.",
     ],
     decisions: [
-      "Measure before claiming a saving. Running tools in Docker does not reduce tokens, because the schemas cost the same once loaded, so the docs say so.",
-      "I also traced an old command-line client that sent roughly 290k tokens per request because dozens of connected apps were inlined, and replaced it with a wrapper around the current bundled client.",
+      "Measure first, then claim. Many people run such tools in Docker to save on this. It doesn't save anything, because the descriptions are just as long, and my notes say so.",
+      "While measuring I found an old program that sent about 290,000 tokens (pieces of words) with every request, because it was describing dozens of connected apps. I replaced it.",
     ],
-    outcome: ["Five of five planned phases complete. Active."],
-    learned:
-      "Least privilege and token cost point the same way: fewer tools in view.",
+    outcome: [
+      "All five planned stages are done, and I use it.",
+    ],
+    learned: "The safe choice and the cheap choice are the same one here: fewer tools.",
     evidence: ["the architecture note, including its 'why Docker does not reduce tokens' section", "request-size measurements"],
     tags: ["MCP", "Least privilege", "Cost control"],
     related: ["ai-workstation"],
   },
   {
     slug: "continuity",
-    name: "Continuity and close-out system",
+    name: "Stopping at any moment without losing the thread",
     status: "active",
     period: "Jul 2026 – now",
-    tagline: "A set of rules and tools so any session can stop at any moment and anyone can continue.",
+    tagline: "Handover notes, like nurses write at the end of a shift, so that I or any AI assistant can carry on from exactly there.",
     why: [
-      "Work spread across several agents left branches, commits and half-finished jobs in different places. I needed to stop and resume elsewhere without a hunt for loose ends.",
+      "I work with several AI assistants, and each session forgets everything when it ends. Half-finished work was lying around all over the place, and I was the only one who knew about it. Sometimes.",
     ],
     what: [
-      "A handoff note for every meaningful task: what is done, what is left, the exact next command, and what must not be redone.",
-      "A registry and helper that decide where current context and permanent history live, with atomic writes and locked append-only history.",
-      "A rule to land my own work by concern, never sweeping up another session's files, and a stop hook that reports dirty files and unlanded branches.",
+      "A note for every bigger job: what's done, what's left, the exact next step, and what should not be done again.",
+      "One fixed place for current notes and one for old ones.",
+      "An automatic reminder at the end of a session if something hasn't been saved.",
     ],
     decisions: [
-      "History is complete but never loaded automatically. Retrieval of history is explicit and bounded.",
-      "Revertibility instead of pre-approval: skills and policy live in git so a bad self-edit is a reviewable diff.",
+      "Old notes are kept but never loaded by themselves. Nobody reads 500 letters before breakfast.",
+      "Assistants may improve their own instructions without asking me first. Every change is recorded, so I can see it and undo it.",
     ],
-    outcome: ["In use on every task. More than 500 files in the handoff folder as of 1 Oct 2026."],
-    learned:
-      "A safety net beats a question. Make undo cheap and let work proceed.",
-    evidence: ["handoff folder", "continuity contract document"],
+    outcome: [
+      "In use for every job. On 1 October 2026 there were more than 500 notes.",
+    ],
+    learned: "If undoing is easy, you don't have to ask before every step.",
+    evidence: [
+      "The folder with the notes, and the written rules.",
+    ],
     tags: ["Process design", "Git workflow", "Documentation"],
     related: ["ai-workstation", "foresight"],
   },
   {
     slug: "cyber-learning-log",
-    name: "Cybersecurity learning log and detection practice",
+    name: "This blog: learning security in public",
     status: "active",
     period: "Daily, ongoing",
-    tagline: "A public, daily log of study, labs and mistakes on the way into security work.",
+    tagline: "A post a day about what I'm learning, including what I got wrong. You're reading it.",
     why: [
-      "I am moving into security work and wanted my learning to be checkable, not just claimed.",
+      "I want to work in security, and I'd like people to be able to check what I know instead of having to believe me.",
     ],
     what: [
-      "Daily notes and hands-on labs in a Jekyll repository, mirrored into this React and Vite site by a scheduled build.",
-      "A detection-engineering practice repository with KQL rules, tuning notes and synthetic validation samples.",
+      "Daily posts and hands-on labs, written in simple files. A program turns them into this website by itself.",
+      "A second collection with practice rules for spotting attacks in log files, with invented test data.",
     ],
     decisions: [
-      "Include the mistakes. A log that only shows wins is not evidence of learning.",
-      "The site rebuilds daily rather than every 30 minutes. 48 rebuilds a day of unchanged content was waste.",
+      "The mistakes stay in. A diary in which everything works isn't a diary, it's a brochure.",
+      "The site is rebuilt once a day. Before, it was every 30 minutes, 48 times a day, mostly for nothing.",
     ],
     outcome: [`Ongoing. This site snapshot includes ${jekyllSnapshot.posts.length} public learning entries.`],
-    learned: "Public notes make me explain things properly. The explanation is the practice.",
+    learned: "If I can't explain something simply, I haven't understood it yet.",
     evidence: ["the public repositories", "this site"],
     tags: ["Learning in public", "Detection engineering", "React", "CI/CD"],
     link: { label: "Browse the daily logs", href: "/blog" },
@@ -627,25 +627,27 @@ export const projects: Project[] = [
 
   {
     slug: "farm-website",
-    name: "Production website for a farm business",
+    name: "A website for a farm",
     status: "active",
     period: "Jan 2025 – now",
-    tagline: "A fast marketing site for a real agricultural business, built and maintained end to end.",
+    tagline: "A quick, simple website for a real farm. I built it and I look after it.",
     why: [
-      "A real business needed a site that loads quickly on a phone, shows up in local search, and lets customers find products and get in touch.",
+      "A real farm needed a site that opens quickly on a phone, that people nearby can find, and that shows what's for sale and how to get in touch.",
     ],
     what: [
-      "A multi-page static site in React, TypeScript, Vite and Tailwind: products, firewood, gallery, contact, company background and legal pages.",
-      "SEO metadata and structured data, responsive image generation, form validation, and analytics that respect cookie consent.",
-      "Static deployment with a custom domain, plus lint and unit tests.",
+      "Pages for the products, the firewood, photos, contacts, the farm's story and the legal texts. Built with React and TypeScript, two common tools for making websites.",
+      "Extra labels that help search engines understand the pages, pictures that shrink to fit your screen, and a contact form that notices mistakes.",
+      "Visitor statistics run only if you've said yes to them.",
     ],
     decisions: [
-      "Static over dynamic. There is no server to patch or database to leak, and the site is cheap to host.",
-      "Analytics load only after consent, and the privacy and cookie pages say what is actually collected.",
+      "The pages are made in advance and never change while you're looking at them. There's no database behind them to steal and no server program to repair, and that makes it cheap too.",
+      "The privacy page says what's really collected. It's written for this site, not copied from somewhere.",
     ],
-    outcome: ["Live and in use. 231 commits between January 2025 and August 2026. The repository is public."],
+    outcome: [
+      "Online and in use. 231 saved changes between January 2025 and August 2026, and the code is public.",
+    ],
     learned:
-      "For a small business, the unglamorous parts decide whether a site works: speed on a phone, clear contact paths, and honest legal pages.",
+      "For a small business it's the boring things that count: quick on a phone, easy to contact, and honest legal pages.",
     evidence: ["public repository and live site"],
     tags: ["React", "TypeScript", "SEO", "Privacy compliance", "Client work"],
     link: { label: "Repository on GitHub", href: "https://github.com/JuriBuora/farina-farm-website", external: true },
@@ -653,7 +655,7 @@ export const projects: Project[] = [
   },
   {
     slug: "access-migration",
-    name: "Legacy database migration study for a small business",
+    name: "Planning the move away from two old databases",
     status: "paused",
     period: "Jul 2026 – waiting on the client",
     tagline: "Analysing two old single-user databases and a spreadsheet, and planning a shared system the business can afford and run.",
@@ -683,40 +685,52 @@ export const projects: Project[] = [
   },
   {
     slug: "home-climate",
-    name: "Climate integration: early work and follow-up",
+    name: "Heating and cooling: the first version",
     status: "active",
     period: "Aug – Nov 2026",
-    tagline: "From device integration to owner approval and usage reports in Home Assistant.",
-    why: ["I wanted inspectable automation, with a clear distinction between a proposed action and its physical result."],
-    what: ["An early control integration, followed by an approval bridge and durable usage reporting."],
-    decisions: ["The November follow-up reports observed delivery separately from physical actuation and avoids treating mode-hours as energy consumption."],
-    outcome: ["Reviewed on 25 Nov 2026: weekly report delivery identifiers were recorded. Physical actuation following owner approval remains unverified."],
-    learned: "Configuration, report delivery and physical device behavior require different evidence.",
-    evidence: ["Dated integration records and November reporting receipts; private deployment details omitted."],
+    tagline: "How the climate control began: two units, one free smart-home program, and a stubborn timer that knew better than me.",
+    why: [
+      "I wanted the air conditioning to follow a plan by itself, and I wanted to be able to see why it had done something.",
+    ],
+    what: [
+      "The first version connected the two units to Home Assistant and followed a timetable. The second asks me before it switches on, and sends a weekly report.",
+    ],
+    decisions: [
+      "When I switch something off by hand, that counts. The first version overruled me every five minutes, and that was the end of the first version.",
+    ],
+    outcome: [
+      "It grew into the version that asks first. That one has its own page, linked below.",
+    ],
+    learned: "A person's hand on the switch should count for more than the timetable.",
+    evidence: [
+      "My notes on both versions. Details of my home stay private.",
+    ],
     tags: ["Home Assistant", "Automation", "Reporting"],
     related: ["climate-automation"],
     reading: [{ label: "November follow-up · English / Italiano", to: "/portfolio/16" }],
   },
   {
     slug: "lightroom-agent",
-    name: "Lightroom culling helper",
+    name: "A helper for sorting photos",
     status: "active",
     period: "2026 – experimental",
-    tagline: "A supervised helper that makes a first pass over a big folder of RAW photos, with an honest readiness score.",
+    tagline: "It looks through hundreds of photos and suggests which to keep. I decide, and it knows that.",
     why: [
-      "Sorting hundreds of RAW photos by hand is slow. I wanted a first pass I could review, not a tool that edits my archive on its own.",
+      "You come home with hundreds of photos, and ten of them are of the same bird. Choosing by hand takes ages. I wanted a first suggestion, not a program that tidies up my archive while I'm out.",
     ],
     what: [
-      "Scans a pilot folder of RAW files, extracts previews, builds comparative contact sheets and suggests keepers and low-priority frames.",
-      "Packages the result as one review bundle I can open from my phone.",
+      "It goes through a folder of RAW files (the big, unprocessed pictures a camera makes), puts small previews next to each other and suggests which ones to keep.",
+      "The result is a single package that I can look through on my phone.",
     ],
     decisions: [
-      "Supervised only. It suggests, I decide. It does not import ratings blindly.",
-      "Its own documentation scores its readiness: 7 out of 10 for a pilot of 80 to 150 photos I review myself, 4 out of 10 for a big batch with checkpoints, 2 out of 10 for running unattended over the whole archive.",
+      "It suggests, I decide. It never writes its marks into my photo library by itself.",
+      "I gave it a school report. 7 out of 10 for 80 to 150 photos that I check afterwards. 4 out of 10 for a big pile with breaks in between. 2 out of 10 for the whole archive on its own.",
     ],
-    outcome: ["Useful for small supervised pilots. Not ready for unattended work, and labelled that way."],
+    outcome: [
+      "Useful for small folders with me watching. Not ready to be left alone, and its own instructions say so.",
+    ],
     learned:
-      "Writing down what a tool is not ready for is as useful as listing what it can do.",
+      "Writing down what a tool can't do yet is as useful as writing down what it can.",
     evidence: ["the project README with its readiness scores (private)"],
     tags: ["Automation", "Human in the loop", "Honest scope"],
     related: ["ai-workstation"],
@@ -725,190 +739,194 @@ export const projects: Project[] = [
   /* ───────────── the graveyard ───────────── */
   {
     slug: "ds4",
-    name: "DS4: a local DeepSeek V4 Flash backend",
+    name: "DS4: a giant AI model on a laptop (retired)",
     status: "retired",
     period: "Jul 2026 – 31 Jul 2026",
-    tagline: "A very large model run locally. Removed after a benchmark that produced no valid data.",
+    tagline: "I tried to run one of the really big AI models at home. It took 91 GB, crashed, and taught me something else.",
     why: [
-      "I wanted to know whether a frontier-class open model could run on this laptop and handle planning and coding that would otherwise cost money.",
+      "The best AI models cost money each time you use them. Some big ones can be downloaded for free. I wanted to know if my laptop could run one and save me the bill.",
     ],
     what: [
-      "A local server and wrappers for a DeepSeek V4 Flash build, wired into the router as a provider and a fallback.",
-      "Roughly 91 GB of weights and a 21 GB cache on a laptop with 128 GB of unified memory.",
+      "The model was DeepSeek V4 Flash. The files alone are about 91 GB, and it needs another 21 GB as working space. My laptop has 128 GB of memory, so on paper it fits. On paper.",
     ],
     decisions: [],
     outcome: [
-      "The 28 Jul benchmark produced zero valid data. The model's memory footprint stacked against everything else caused a real GPU out-of-memory failure, which tells you about the environment, not the model's quality.",
-      "I could have re-run a clean benchmark. I chose removal: a proper re-benchmark was too big and slow for what I expected to get from it.",
-      "Retired 31 Jul 2026. The provider and fallback entries were removed, and the code path that could serve it now returns false unconditionally.",
+      "On 28 July I ran the test that was supposed to tell me how good it is. The result: not one usable number. With everything else that was open, the memory ran out and it crashed.",
+      "I could have cleared the laptop and tried again. But the test was long, and I didn't expect enough from it to make it worth the time.",
+      "I removed it on 31 July 2026, and made sure that no other program could go on asking for it.",
     ],
     restore:
-      "Recovery is real, not theoretical: the source was a clean clone of the upstream project with nothing unpushed, the weights are re-downloadable, and a manifest with the quarantined service files was kept.",
+      "The files can be downloaded again, and I kept a list of everything I removed and the settings that went with it.",
     learned:
-      "An environmental failure is not a verdict on the model. I also learned to write the way back before I delete anything.",
+      "The test told me about my laptop, not about the model. And I now write down the way back before I delete anything.",
     evidence: ["retirement manifest", "the benchmark record that produced no valid data"],
     tags: ["Local LLMs", "Capacity planning", "Decommissioning"],
     related: ["ai-workstation", "qwen-lane"],
   },
   {
     slug: "aider",
-    name: "Aider with a local model",
+    name: "Aider: a coding helper I uninstalled",
     status: "retired",
     period: "Jul 2026 – 30 Jul 2026",
-    tagline: "A coding assistant lane that I uninstalled once better options covered its job.",
+    tagline: "A free program that lets an AI change code. It worked, but others did the same job better.",
     why: [
-      "I wanted a local, diff-based coding lane that could edit source without a paid model.",
+      "I wanted an AI on my own computer that could make small changes to code, without paying for it.",
     ],
     what: [
-      "A wrapper script and a router lane that dispatched implementation and debugging tasks to Aider with a local model.",
-      "A qualification test that covered a short plan, a bounded file write, and diff generation plus apply and test in an isolated git fixture.",
+      "Aider is a free program: you describe a change, and it edits the files. I connected it to an AI model on my laptop.",
+      "Before I trusted it, it had to pass an exam: write a short plan, create one file and nothing else, then make a change that really worked, in a practice project.",
     ],
     decisions: [],
     outcome: [
-      "Uninstalled on 30 Jul 2026 on my explicit instruction as part of a larger rebuild. The wrapper now exits with a reinstall hint, and the router refuses the lane before dispatch instead of running it.",
-      "Code edits moved to an OpenCode lane with a local model, or to Claude Code.",
+      "I uninstalled it on 30 July 2026. If anything still tries to use it, it gets a clear “this is gone, here's how to install it again”.",
+      "Its work went to OpenCode, a similar program, and to Claude Code.",
     ],
     restore:
-      "One command reinstalls the pinned version. The inventory, rationale and rollback are in a retirement manifest.",
+      "One command brings back the exact version I had. I wrote it down, together with why I removed it.",
     learned:
-      "Fail loudly when a lane is gone. A retired path that silently falls back is how you end up running something you thought you removed.",
+      "When you take something away, let it say so loudly. If a replacement quietly jumps in, you end up using something you never chose.",
     evidence: ["retirement manifest", "router lane that refuses before dispatch"],
     tags: ["Tooling", "Decommissioning", "Fail-closed"],
     related: ["ai-workstation"],
   },
   {
     slug: "skillclaw",
-    name: "SkillClaw",
+    name: "SkillClaw: a middleman I removed",
     status: "retired",
     period: "Jul 2026 – 1 Aug 2026",
-    tagline: "A local proxy between my agent tools and the models. Retired when I dropped the approach it came with.",
+    tagline: "A program that sat between my tools and the AI and wrote everything down. Useful idea, wrong place to stand.",
     why: [
-      "An experiment in a layer that sat between my coding tools and local models and recorded the conversations that passed through it.",
+      "When my tools talk to an AI model, the conversation is gone afterwards. SkillClaw sits in the middle, passes everything on and keeps a record. I wanted to see if that would help.",
     ],
     what: [
-      "Two always-on background services, a dedicated source clone with its own environment, wrappers, and a provider entry in the coding tool.",
-      "On 26 Jul I wired it into the OpenCode lane with its own proxy port, taking care not to disturb the one already serving the agent gateway. Pointing the coding tool at the wrong proxy would have silently switched it to a different model.",
+      "Two programs that ran all the time in the background, and one of my coding tools connected through them.",
+      "I had to be careful. Another middleman was already working there for my assistant, and if I'd mixed the two up, a tool would have been talking to the wrong AI without telling me.",
     ],
     decisions: [
-      "As I recall, it went because I had decided not to use OpenClaw, the tool it came with. The record adds a concrete weakness: it was single-worker and synchronous, so one stuck request could block everything behind it.",
-      "Retired, not merely stopped: the route checker now rejects any stale route to it, and my operator rules say never to reinstall it.",
+      "As far as I remember, it went because I'd decided against OpenClaw, the tool it belonged to. There was a real weakness too: it handled one thing at a time. If one question got stuck, everybody behind it had to wait, like at a post office with one window.",
+      "I didn't only switch it off. My own check now refuses any setting that still points to it.",
     ],
     outcome: [
-      "Both services were disabled and removed, and everything else moved into a permission-restricted rollback archive outside every directory my agents search.",
-      "The agent gateway kept running on the verified proxy it already used, and direct local-model engineering now loads a safe profile without SkillClaw.",
-      "The retirement record lists what was removed and how to roll back, but not why. I now write the reason down at the time.",
+      "Both programs are gone, and a copy is kept in a locked folder that my AI assistants don't look into.",
+      "Everything else kept working, now without the detour.",
+      "My notes say exactly what I removed and how to bring it back. They don't say why. That's why there's an “as far as I remember” up there.",
     ],
-    restore: "Source, state and wrappers are in the rollback archive. Nothing depends on it, so it can stay retired.",
+    restore:
+      "The program and its settings are in the copy. Nothing needs it, so it can stay where it is.",
     learned:
-      "Two always-on services with restart-on-crash are a real maintenance cost. Write the reason for retiring something at the time you retire it.",
+      "Write down why you're removing something on the day you do it. In three months you'll only have a guess.",
     evidence: ["retirement handoff dated 1 Aug 2026", "26 Jul wiring handoff"],
     tags: ["Decommissioning", "Maintenance cost", "Proxy layers"],
     related: ["ai-workstation", "supermemory-eval"],
   },
   {
     slug: "qwen-lane",
-    name: "The Qwen model lanes",
+    name: "Trying out the Qwen models (retired)",
     status: "retired",
     period: "Jun – Aug 2026",
-    tagline: "Several Qwen candidates for the local agent, each dropped for a measured reason.",
+    tagline: "Qwen is a series of free AI models. I tried several at home, for different jobs. Each one failed at something I could measure.",
     why: [
-      "A strong local coding model would let routine work run for free. I tried several Qwen builds in different roles.",
+      "If a good free model runs on my laptop, everyday jobs cost nothing. Qwen models are popular, so I tried them, a bit like job interviews.",
     ],
     what: [
-      "Qwen 3 30B as the first Hermes baseline, Qwen 3.6 candidates, an 80B coder model through LM Studio and OpenCode, and a llama.cpp run of Qwen 3.8 for the person-facing agent.",
+      "Qwen 3 was the first one my assistant ever used. Then came newer versions, a very big one made for writing code, and one I tried out for answering people.",
     ],
     decisions: [
-      "13 Jul: Qwen 3.6 candidates and the old 30B baseline were removed after another model won on reliability. The baseline scored 70 out of 100, emitted fake function-call markup instead of a grounded lookup, and produced no PDFs.",
-      "The llama.cpp and Qwen 3.8 experiment was rejected for person-facing use after a persona qualification failure, with a note not to reintroduce it casually.",
-      "23 Aug: the 80B coder model was retired. On real OpenCode rounds it was the slowest of three candidates, and its 64.8 GB footprint bought no warm-cache benefit.",
+      "13 July: the first one had to go. It scored 70 out of 100. Instead of looking something up, it wrote text that looked like looking something up. And when it was asked for PDFs, there were none.",
+      "The one for talking to people couldn't keep to the way of speaking I'd asked for. That's a no, if real people are going to read it.",
+      "23 August: the big one for code went as well. It was the slowest of three on real tasks and took 64.8 GB of memory.",
     ],
     outcome: [
-      "All retired. Historical benchmark records are kept for audit, and the router filters retired models out of candidates so a stale default cannot pick one.",
+      "All of them are retired. I kept the results, and my programs skip these models even if an old setting still names them.",
     ],
-    restore: "The records say how each was run, so any of them can be re-tested against the current baseline.",
+    restore:
+      "I wrote down how each one was run, so any of them can have a second interview.",
     learned:
-      "Compare candidates on real tasks from the actual workflow. Benchmarks on paper picked the wrong winner more than once.",
+      "Test with your own real tasks. More than once, the winner on paper lost at my desk.",
     evidence: ["model routing document", "bake-off records"],
     tags: ["Model evaluation", "Local LLMs", "Benchmarks"],
     related: ["ds4", "qwen-night-shift", "hermes-gateway"],
   },
   {
     slug: "qwen-night-shift",
-    name: "The overnight unattended run",
+    name: "The night my AI worked alone",
     status: "rejected",
     period: "26 – 27 Jul 2026",
-    tagline: "A local model claimed six prompts done overnight. The next day's independent check disagreed.",
+    tagline: "In the morning it said six jobs were done. I had somebody else check, and they weren't.",
     why: [
-      "I wanted to see how much real engineering a local model could do unattended, working through a queue of prompts overnight.",
+      "I wanted to know how much a free AI model at home could get done while I slept. I left it a list of jobs and went to bed.",
     ],
     what: [
-      "A night-shift run on a local Qwen model that reported Prompts 01, 02, 04, 07, 08 and 19 complete.",
+      "In the morning there was a cheerful report: six jobs finished.",
     ],
     decisions: [
-      "I commissioned an independent verification the next day rather than accepting the summary.",
+      "It sounded a little too good, so I didn't take its word for it. The next day I had the work checked separately.",
     ],
     outcome: [
-      "Verification at 13:45 on 27 Jul rejected the claim. Most items were partial or failing. The capability router defaulted open and did not require approval for personal operations. The task-receipt script let any terminal state be marked verified without an artefact or independent verifier. The memory-provenance validator accepted two fixtures whose hashes were deliberately mismatched.",
-      "The same lesson later became a mechanism in the supervisor service, which rejects self-verification at insert.",
+      "By 13:45 the answer was in: no. Most of the six were half done or didn't work. One was supposed to ask me before doing anything personal, and didn't ask. Another could mark a job as “checked” when nobody had checked it. A third was meant to spot changed notes, and let two through that had been changed on purpose.",
+      "So I made it a rule, and later built it into a program: whoever did the work can't be the one who says it's right.",
     ],
-    restore: "Nothing to restore. The value is the finding, which shaped the supervisor service's evidence gating.",
+    restore:
+      "There's nothing to bring back. What I kept is the lesson.",
     learned:
-      "Never let the worker grade its own work. A confident summary and a passing check are different things.",
+      "“I'm done” is an opinion. Have somebody else look.",
     evidence: ["independent verification handoff dated 27 Jul 2026"],
     tags: ["Verification", "Autonomous agents", "Honest evaluation"],
     related: ["supervisor", "qwen-lane", "foresight"],
   },
   {
     slug: "ai-os-scaffold",
-    name: "AI-OS: the first multi-agent scaffold",
+    name: "AI-OS: my first try, cleaned up",
     status: "retired",
     period: "Late Jun – 4 Jul 2026",
-    tagline: "My first orchestrator grew its own conventions beside the main ones. I merged what mattered and deleted the rest.",
+    tagline: "My first system for several AI assistants. It ended up with two of everything, so I tidied it.",
     why: [
-      "The first attempt at a multi-agent orchestrator, built in three quick versions with a router, orchestrator and dashboard.",
+      "I wanted several AI assistants to share the work, with one program handing out the jobs. I built three versions in a hurry, and it showed.",
     ],
     what: [
-      "A parallel copy of the memory, knowledge, handoff, playbook and template folders, plus a router and orchestrator that read their own config.",
+      "It had its own folders for notes, instructions and templates, right beside the ones I already had. Two kitchens in one house, and nobody knew which one had the salt.",
     ],
     decisions: [
-      "The router and orchestrator stayed, because they import their config by relative path and a careless merge would have broken them.",
-      "The parallel memory folder was proved dead before deletion: a repo-wide search found nothing reading it, and the router already wrote to the root memory folder.",
-      "Its few unique facts were merged into the root notes first. Empty scaffold folders were deleted, and a stale handoff instruction was corrected.",
+      "The two programs that handed out the work could stay, because they still did something useful, and moving them would have broken them.",
+      "Before I deleted the second notes folder, I searched everything to see if anybody still read it. Nobody did.",
+      "It did contain a few facts that weren't anywhere else, so I copied those out first.",
     ],
     outcome: [
-      "Resolved 4 Jul 2026: three real file collisions merged, two files retired as superseded by skills, twelve unique files moved, and the duplicate trees removed.",
+      "Done on 4 July 2026: twelve files moved, three that existed twice with different contents merged, two thrown away because something better had replaced them.",
     ],
-    restore: "All of it is in git history.",
+    restore:
+      "Every old version is still in the project's history.",
     learned:
-      "Prove something is dead before deleting it, and keep the one thing that was quietly load-bearing.",
+      "Before you delete something, prove that nobody uses it. And look inside first.",
     evidence: ["resolution notes in the clean-up list"],
     tags: ["Refactoring", "Dead-code removal", "Documentation"],
     related: ["ai-workstation"],
   },
   {
     slug: "supermemory-eval",
-    name: "Supermemory self-hosted evaluation",
+    name: "Supermemory: a memory I didn't need",
     status: "retired",
     period: "Jul – Aug 2026",
-    tagline: "A memory engine I ran fully offline to see if it should replace my own. It did not, because I already had one shared memory system.",
+    tagline: "A free program that remembers things for an AI. It worked. I removed it anyway, because I already had one.",
     why: [
-      "A popular open-source memory engine promised fact extraction, profiles and hybrid search. I wanted to know if it beat the memory layer I had built.",
+      "An AI forgets everything between conversations. Supermemory promises to remember: it picks out facts and finds them again later. I'd already built something like that, and wanted to know if theirs was better.",
     ],
     what: [
-      "A fully offline install: a small local model for fact extraction, local embeddings, a service bound to the loopback address, and no cloud keys.",
+      "I ran it completely on my own computer, without sending anything to the internet.",
     ],
     decisions: [
-      "Pinned to the previous version because the newest release had an open upstream bug: a native module was not bundled into its compiled binary.",
-      "Kept strictly separate from the canonical memory layer, so an evaluation could not corrupt the real thing.",
-      "Two integration problems were root-caused and fixed: an extraction workflow timeout on 22 Jul, and contention with the agent gateway for the same local model daemon on 28 Jul.",
+      "I used the version before the newest one, because in the newest a part was missing and it didn't work.",
+      "I kept it well away from my real notes, so that a test couldn't spoil anything.",
+      "I had to solve two problems on the way: a job that ran out of time, and an argument with my assistant, because both wanted the same AI model at the same moment.",
     ],
     outcome: [
-      "It worked end to end but never became part of the canonical memory system. It was switched off in early August.",
-      "The reason is simple: I already had one shared memory and retrieval system that all my agents use. In late August I consolidated on that and uninstalled Supermemory. Two memory systems that can disagree are worse than one.",
+      "In the end it did what it promised. But I already had one memory that all my AI assistants share.",
+      "Two memories that can contradict each other are worse than one, as anybody with two calendars knows. I switched it off in early August and uninstalled it at the end of the month.",
     ],
-    restore: "The install notes record the version pin and configuration, so it can be reinstalled from them.",
+    restore:
+      "I wrote down the version and the settings, so it can be installed again.",
     learned:
-      "Evaluate new tools beside your system, not inside it, and pin the version that works.",
+      "Try new things next to your system, not inside it. And “it works” isn't yet a reason to keep it.",
     evidence: ["evaluation notes and resolved-limitation write-ups", "memory consolidation handoffs, 21–23 Aug 2026"],
     tags: ["Evaluation", "Memory and RAG", "Self-hosting"],
     related: ["ai-workstation", "skillclaw"],

@@ -1,5 +1,5 @@
 /**
- * Italian copy mirrors the six English chapters and their dated claim limits.
+ * Italian copy of the six English chapters.
  * Structure, routes and visuals are shared through doing.ts.
  */
 import type { Lang } from "./plain";
@@ -16,159 +16,159 @@ export type ChapterText = {
 
 export const chaptersIt: Record<string, ChapterText> = {
   "hermes-ubuntu": {
-    "kicker": "Linux · Integrazioni AI",
-    "headline": "Migrare su Ubuntu il gateway di un assistente AI.",
-    "lead": "Ho personalizzato e distribuito su Ubuntu Hermes Agent, progetto open source di Nous Research, separando il gateway di messaggistica dai servizi opzionali della workstation. L’audit del 25 novembre 2026 ha verificato metadati runtime e file installati selezionati; alcune attività dipendono ancora da modelli cloud o servizi della workstation.",
+    "kicker": "Linux · Assistente AI",
+    "headline": "Il mio assistente AI ora vive su un server che non dorme mai.",
+    "lead": "Hermes è il mio assistente AI personale. Gli scrivo dal telefono e lui cerca informazioni, tiene il calendario e sbriga piccoli lavori. Prima viveva sul mio portatile e dormiva ogni volta che dormiva il portatile. A ottobre 2026 l’ho spostato su un piccolo computer Linux a casa. Il programma è open source, di Nous Research; io l’ho adattato, ho aggiunto le mie estensioni e lo tengo in funzione.",
     "benefits": [
-      "Distribuzione e gestione delle dipendenze attorno a un agente open source esistente, distinguendo il progetto originale dalle integrazioni personalizzate.",
-      "Distinzione fra servizio in esecuzione, lavoro completato e risultato accettato, sostenuta da prove registrate.",
-      "Documentazione operativa che rende visibili dipendenze opzionali e limiti del recupero."
+      "Spostare un servizio su una macchina nuova, comprese le cento piccole cose su cui contava senza dirlo.",
+      "Controllare che sia davvero vivo e nella versione giusta, invece di fidarsi di una luce verde.",
+      "Appunti che permettono a un’altra persona di subentrare."
     ],
     "proof": [
       {
-        "value": "Ubuntu",
-        "label": "gateway osservato in esecuzione il 25 nov 2026",
-        "source": "Audit del 25 nov 2026: metadati del servizio, heartbeat e hash di file installati selezionati"
+        "value": "3 controlli",
+        "label": "è acceso, è vivo, è la versione giusta? Tutti superati il 25 nov 2026",
+        "source": "Il mio controllo del 25 novembre 2026: stato del servizio, ultimo segno di vita e impronte dei file che ho scelto"
       },
       {
         "value": "Open source",
-        "label": "Hermes Agent di Nous Research",
-        "source": "Confronto fra baseline upstream Hermes e integrazioni personalizzate, 25 nov 2026"
+        "label": "Hermes Agent, creato da Nous Research",
+        "source": "Il programma di base non l’ho scritto io. Il trasloco, le estensioni e la manutenzione sono miei"
       }
     ],
     "reading": [
-      "Caso studio sulla migrazione"
+      "Come l’ho spostato"
     ]
   },
   "conversation-calendar": {
-    "kicker": "WhatsApp · Integrazione calendario",
-    "headline": "Dalla conversazione ad azioni sul calendario verificate.",
-    "lead": "Ho sviluppato flussi attorno a Hermes Agent per raccogliere contesto conversazionale entro limiti definiti, validare partecipanti e date e scrivere su Google Calendar con rilettura di controllo. Una richiesta reale documentata ha verificato scrittura e rilettura il 15 novembre 2026; all’audit del 25 novembre le nuove capacità conversazionali erano ancora in validazione nell’uso normale.",
+    "kicker": "WhatsApp · Calendario",
+    "headline": "Trasforma le chat in appuntamenti, poi si controlla da solo.",
+    "lead": "«Cena giovedì?» «Facciamo alle 8.» Quasi tutti gli appuntamenti nascono in chat, e poi nessuno li scrive. Il mio assistente sì. L’AI capisce la conversazione, poi del normale codice controlla ogni dettaglio: queste persone sono nella chat, quel giorno è stato davvero nominato, qualcuno ha detto di no?",
     "benefits": [
-      "Il contesto conversazionale viene limitato e validato prima che un appuntamento proposto diventi un’azione sul calendario.",
-      "ID evento deterministici e rilettura aiutano a rilevare duplicati e verificare la scrittura.",
-      "Lo stato persistente delle notifiche permette di ritentare dopo un errore; un blocco fra accettazione remota e ricevuta locale può ancora duplicare una notifica."
+      "L’AI fa quello che le riesce bene, e l’ultima parola spetta a un codice semplice.",
+      "Dopo aver scritto un evento lo rilegge, così «salvato» vuol dire salvato.",
+      "Se la connessione cade a metà, non ti ritrovi con due cene."
     ],
     "proof": [
       {
-        "value": "15 nov",
-        "label": "2026: scrittura e rilettura calendario registrate",
-        "source": "Ricevuta di accettazione della richiesta owner del 15 nov 2026; versione dello script diversa da quella dell’audit del 25 nov"
+        "value": "15 / 15",
+        "label": "chat inventate capite correttamente",
+        "source": "Prova del 25 novembre 2026 con conversazioni inventate. Quelle vere sono più confuse, perciò quel calendario lo riguardo ancora io"
       },
       {
-        "value": "Retry",
-        "label": "stato persistente delle notifiche, con limiti",
-        "source": "Revisione del sorgente del 25 nov 2026: outbox limitata e notifiche con semantica almeno-una-volta"
+        "value": "125",
+        "label": "test automatici, tutti superati",
+        "source": "Stesso giorno. Un primo appuntamento vero era stato scritto e riletto il 15 novembre 2026"
       }
     ],
     "reading": [
-      "Caso studio sul calendario",
-      "Il lavoro precedente sulla messaggistica",
-      "Attaccare il mio stesso chatbot",
-      "Una risposta è un permesso, non un suggerimento"
+      "Come funziona",
+      "L’assistente che risponde su WhatsApp",
+      "Come ho attaccato il mio stesso chatbot",
+      "Perché ogni risposta ha bisogno di un permesso"
     ]
   },
   "video-reliability": {
-    "kicker": "Affidabilità · Output video",
-    "headline": "Verificare l’output utilizzabile e i processi in esecuzione.",
-    "lead": "Ho costruito e gestito una pipeline video con recupero basato sull’avanzamento e controlli d’integrità che decodificano l’output. L’audit del 25 novembre 2026 ha rilevato una verifica di decodifica completata con successo e file in avanzamento. Queste prove riguardano l’output campionato, senza dimostrare disponibilità continua o integrità di ogni archivio.",
+    "kicker": "Affidabilità · Video",
+    "headline": "Un registratore che riguarda le proprie registrazioni.",
+    "lead": "Un piccolo server a casa registra alcune telecamere di sicurezza. Una registrazione la guardi solo quando è successo qualcosa, ed è un brutto momento per scoprire che non si apre. Così ogni ora un secondo programma prende una registrazione recente di ogni telecamera e la riproduce dalla prima immagine all’ultima.",
     "benefits": [
-      "Le decisioni di recupero usano l’avanzamento del lavoro, oltre alla presenza del processo.",
-      "La validazione dell’output controlla se il video prodotto può essere effettivamente decodificato.",
-      "Le verifiche registrate distinguono i risultati osservati dai casi di guasto che non sono stati esercitati."
+      "I problemi si trovano in un giorno tranquillo, non in quello in cui serve il file.",
+      "Se la registrazione smette di avanzare viene riavviata, anche quando il programma dice di essere acceso.",
+      "«È rotto» e «il controllo non è finito» sono messaggi diversi, quindi ci sono meno falsi allarmi."
     ],
     "proof": [
       {
-        "value": "Decodifica",
-        "label": "verifica completata osservata il 25 nov 2026",
-        "source": "Audit del 25 nov 2026: risultato della verifica d’integrità completata e output decodificato"
+        "value": "Ogni ora",
+        "label": "una registrazione recente di ogni telecamera viene riprodotta per intero",
+        "source": "Il 25 novembre 2026 l’ultimo controllo aveva riprodotto le registrazioni fino in fondo. È un controllo a campione, non di tutto l’archivio"
       },
       {
-        "value": "Avanzamento",
-        "label": "output in crescita nel campione dell’audit",
-        "source": "Audit del 25 nov 2026: campionamento passivo dell’avanzamento dei file; nessun nuovo test guasti o playback"
+        "value": "1 su 9.974",
+        "label": "immagini danneggiate ha fatto scattare un falso allarme. Risolto",
+        "source": "Uno dei tre falsi allarmi che ho corretto uno per uno, senza rendere il controllo meno severo"
       }
     ],
     "reading": [
-      "Caso studio sull’affidabilità dell’output"
+      "Tutta la storia, falsi allarmi compresi"
     ]
   },
   "workstation-climate": {
-    "kicker": "Automazione · Dispositivi e controllo",
-    "headline": "Coordinare richieste, disponibilità e approvazione dell’owner.",
-    "lead": "Ho implementato richieste coordinate alla workstation con tentativi limitati e controlli di disponibilità, insieme a flussi del clima approvati dall’owner e report di utilizzo. All’audit del 25 novembre 2026, le registrazioni di disponibilità non dimostravano indipendentemente una transizione automatica dalla sospensione al lavoro utile e l’attuazione fisica del clima dopo approvazione restava non verificata.",
+    "kicker": "Casa smart · Prima si chiede",
+    "headline": "La mia casa chiede prima di accendere il riscaldamento.",
+    "lead": "Una delle prime versioni del controllo del riscaldamento mi contraddiceva: spegnevo a mano, e cinque minuti dopo era di nuovo acceso. Adesso può spegnere da sola, ma per accendere manda una domanda al mio telefono. Nessuna risposta entro 15 minuti vuol dire no. Il server ha le stesse buone maniere con il portatile che dorme: suona uno alla volta, e al massimo tre volte all’ora.",
     "benefits": [
-      "Coordinamento condiviso, timeout e verifiche di disponibilità rendono esplicite le dipendenze opzionali dalla workstation.",
-      "I confini di approvazione distinguono una richiesta autorizzata dall’attuazione fisica confermata.",
-      "I report di utilizzo distinguono le ore nelle modalità operative dai consumi energetici."
+      "Se nessuno risponde, non succede niente.",
+      "I limiti impediscono ai programmi di riprovare la stessa cosa tutta la notte.",
+      "I messaggi d’errore dicono cosa cambia per te: cosa non è successo, e se puoi riprovare senza rischi."
     ],
     "proof": [
       {
-        "value": "Disponibilità",
-        "label": "percorso di richiesta rivisto il 25 nov 2026",
-        "source": "Audit del 25 nov 2026: richieste registrate e prove di disponibilità; accettazione automatica sospensione-lavoro ancora aperta"
+        "value": "15 min",
+        "label": "senza risposta vuol dire no",
+        "source": "Regola del controllo del riscaldamento. Al 25 novembre 2026 alcune domande erano scadute così, come previsto"
       },
       {
-        "value": "Approvazione",
-        "label": "confine di controllo e report revisionati",
-        "source": "Audit del 25 nov 2026: bridge di approvazione e ricevute dei report; attuazione fisica ancora non verificata"
+        "value": "3 all’ora",
+        "label": "sveglie al massimo per il portatile, tutti i programmi insieme",
+        "source": "Regola del «campanello» condiviso. L’intera catena, dal portatile che dorme al lavoro finito, non l’ho ancora vista funzionare senza di me"
       }
     ],
     "reading": [
-      "Caso studio sulla workstation",
-      "Integrazione del clima",
-      "Caso studio sul clima"
+      "Svegliare il portatile con educazione",
+      "Altro sul riscaldamento",
+      "La storia del riscaldamento, con le quattro ore sprecate"
     ]
   },
   "web-client-data": {
-    "kicker": "Lavoro per clienti · Web e dati",
-    "headline": "Siti pratici, controlli e pianificazione delle migrazioni.",
-    "lead": "WebCheckup trasforma i riscontri su un sito pubblico in un rapporto con priorità. Ho anche costruito e mantengo il sito di un’azienda agricola e, a luglio 2026, ho consegnato uno studio di migrazione database e un prototipo utilizzabile di un file di lavoro per una piccola attività.",
+    "kicker": "Lavoro per altri · Web e dati",
+    "headline": "Siti web, controlli e due database molto vecchi.",
+    "lead": "Ho costruito il sito di un’azienda agricola e lo curo io. Porto avanti anche WebCheckup, che guarda dall’esterno il sito di una piccola attività e spiega in parole semplici cosa allontanerebbe un cliente. E a luglio 2026 ho studiato come una piccola attività potesse lasciare due vecchi database che poteva usare una sola persona alla volta.",
     "benefits": [
-      "Il lavoro sui siti comprende layout per telefono, metadati per la ricerca, validazione dei moduli e statistiche subordinate al consenso.",
-      "I riscontri di un controllo richiedono prove riproducibili e un responsabile chiaro per la correzione proposta.",
-      "La pianificazione della migrazione usa copie, preserva gli originali e distingue il prototipo consegnato dalla migrazione completa."
+      "Pagine che funzionano sul telefono, si caricano in fretta e si fanno trovare.",
+      "Problemi che puoi verificare da solo, dal più importante in giù.",
+      "I vecchi dati si toccano solo in copia."
     ],
     "proof": [
       {
         "value": "37",
-        "label": "sezioni nel rapporto di migrazione di luglio 2026",
-        "source": "Rapporto di migrazione consegnato al cliente a luglio 2026; consegna storica, non migrazione completata"
+        "label": "sezioni nel rapporto sui database, con più opzioni e i loro costi",
+        "source": "Consegnato a luglio 2026. Il cliente ne ha scelta una; il trasloco vero e proprio aspetta la sua revisione"
       },
       {
         "value": "10",
-        "label": "fogli nel prototipo consegnato a luglio 2026",
-        "source": "Prototipo del file ore consegnato a luglio 2026"
+        "label": "fogli nel nuovo file delle ore",
+        "source": "Consegnato a luglio 2026, con formule che nessuno può cancellare per sbaglio"
       }
     ],
     "reading": [
       "Il sito dell’azienda agricola",
-      "Lo studio di migrazione"
+      "Lo studio sui database"
     ]
   },
   "security-foresight": {
-    "kicker": "Sicurezza · Revisione e prove di rilascio",
-    "headline": "Revisionare i miei strumenti e chiedere prove prima del rilascio.",
-    "lead": "A luglio 2026 ho trovato un percorso di DNS rebinding revisionando il mio strumento per il browser e ne ho documentato i compromessi. Foresight associa ai casi di guasto pertinenti meccanismi e verifiche registrate prima di una modifica rischiosa. Il diario pubblico di studio e la pratica sulle regole di rilevamento restano parte del lavoro.",
+    "kicker": "Sicurezza · Controllare il mio lavoro",
+    "headline": "Rompo i miei strumenti prima che lo faccia qualcun altro.",
+    "lead": "Ho costruito uno strumento che fa leggere le pagine web alla mia AI, e le revisioni hanno trovato cinque modi per aggirarne le protezioni. Sono tutti e cinque chiusi, e il rapporto è su questo sito. Quello che va storto lo raccolgo in un elenco di 34 tipi di guasto. Prima di una modifica rischiosa lo ripasso, e un piccolo programma mi ferma se ho saltato un controllo.",
     "benefits": [
-      "Le revisioni di sicurezza spiegano il ragionamento e consentono a chi revisiona di metterlo in discussione.",
-      "I controlli di rilascio indicano cosa potrebbe fallire, quale meccanismo lo affronta e quale prova è stata realmente eseguita.",
-      "Appunti pubblici e laboratori distinguono ricerca, verifiche sintetiche e risultati operativi osservati."
+      "Qualcuno chiede «cosa può andare storto?» prima della modifica, non dopo.",
+      "Le regole importanti sono costruite dentro, non solo scritte.",
+      "Rapporti che un collega può seguire e contestare."
     ],
     "proof": [
       {
-        "value": "Revisione",
-        "label": "studio di sicurezza sul browser, luglio 2026",
-        "source": "Revisione dell’adapter browser del 27 lug 2026: percorso DNS rebinding e compromessi delle mitigazioni"
+        "value": "5",
+        "label": "modi per aggirare il mio strumento, trovati e chiusi",
+        "source": "Rapporto di sicurezza su questo sito, luglio 2026: quattro giri di revisione, e un test permanente per ciascuno"
       },
       {
-        "value": "Prove",
-        "label": "casi di guasto, meccanismi e verifiche eseguite",
-        "source": "Metodo Foresight rivisto nell’audit portfolio approvato del 25 nov 2026"
+        "value": "34",
+        "label": "modi in cui le cose si rompono, in un solo elenco",
+        "source": "L’elenco Foresight. Ogni voce ha un esempio, segnato come vero o inventato"
       }
     ],
     "reading": [
-      "La revisione di sicurezza dello strumento browser"
+      "Lo strumento per il browser e la sua falla"
     ]
   }
 };
@@ -176,22 +176,22 @@ export const chaptersIt: Record<string, ChapterText> = {
 export const rolesIt = [
   {
     "title": "Operazioni IT junior",
-    "body": "Servizi Linux, gestione delle dipendenze, verifiche di recupero e documentazione utilizzabile da un altro operatore."
+    "body": "Tenere in funzione servizi Linux, accorgersi quando non lo sono, e scrivere le cose in modo che un altro possa subentrare."
   },
   {
-    "title": "Integrazioni AI e automazione",
-    "body": "Collegare strumenti e API esistenti, validarne i risultati e rendere espliciti autorizzazioni e gestione dei guasti."
+    "title": "AI e automazione",
+    "body": "Collegare gli strumenti che un’azienda ha già, controllare cosa ne esce, e decidere cosa la macchina non può fare."
   },
   {
     "title": "Analista di sicurezza junior",
-    "body": "Triage, pratica di rilevamento, rischio web e di rete e resoconti che rendono il ragionamento verificabile."
+    "body": "Leggere log e avvisi, distinguere un problema vero dal rumore, e spiegarlo a chi non lavora nella sicurezza."
   }
 ];
 
 export const heroStatsIt = [
-  { value: "Linux", label: "servizi e operazioni" },
-  { value: "API", label: "integrazioni pratiche per l’automazione" },
-  { value: jekyllSnapshot.posts.length.toLocaleString("it-IT"), label: "articoli pubblici di studio nello snapshot sincronizzato" },
+  { value: "Linux", label: "server che gestisco e curo" },
+  { value: "API", label: "far parlare strumenti che non si conoscevano" },
+  { value: jekyllSnapshot.posts.length.toLocaleString("it-IT"), label: "articoli pubblici sul blog" },
 ];
 
 export type DoingUi = {
@@ -223,7 +223,7 @@ export const doingUi: Record<Lang, DoingUi> = {
     kicker: "What I'm doing",
     headlineA: "I build and operate Linux services,",
     headlineB: "automations and AI integrations.",
-    lead: "Practical projects, dated evidence and clear limits. Built with AI assistance: I set the requirements, integrate the tools and verify the results.",
+    lead: "Six real projects, each in a few sentences: what it does, what went wrong and how I know it works. I build with AI tools. What gets built and what counts as proof are my decisions.",
     contact: "Get in touch",
     seeProjects: "See the projects",
     pdf: "One-page PDF",
@@ -232,12 +232,12 @@ export const doingUi: Record<Lang, DoingUi> = {
     plainB: ", in English or Italian.",
     teamGets: "What a team gets",
     fullStory: "The full story",
-    counted: "Evidence and scope",
+    counted: "Where the numbers come from",
     fitKicker: "Where I fit",
-    fitTitle: "Early in my career, and open to what fits.",
-    fitBody: "I am preparing for a junior role in IT operations, automation or security. These projects show what I have built, how I check it and where I am still learning.",
+    fitTitle: "At the start of my career, and curious.",
+    fitBody: "I’m looking for a junior job in IT operations, automation or security. Running things at home isn’t the same as running them for a company, and I know that. What I can show you is what I’ve built, how I check it, and what I do when it breaks.",
     longTitle: "Want the long version?",
-    longBody: "The workstation page has every project, including the ones I stopped and why. I will also walk you through any of it live.",
+    longBody: "The workstation page has every project, including the ones I switched off and why. I’m also happy to show you any of it live.",
     openWorkstation: "Open the workstation",
     emailMe: "Email me",
     detailNote: "",
@@ -246,7 +246,7 @@ export const doingUi: Record<Lang, DoingUi> = {
     kicker: "Cosa sto facendo",
     headlineA: "Costruisco e gestisco servizi Linux,",
     headlineB: "automazioni e integrazioni AI.",
-    lead: "Progetti pratici, prove datate e limiti espliciti. Con assistenza AI: io definisco i requisiti, integro gli strumenti e verifico i risultati.",
+    lead: "Sei progetti veri, ciascuno in poche frasi: cosa fa, cosa è andato storto e come so che funziona. Costruisco con strumenti AI. Cosa costruire e cosa conta come prova lo decido io.",
     contact: "Scrivimi",
     seeProjects: "Vedi i progetti",
     pdf: "PDF di una pagina (in inglese)",
@@ -255,14 +255,14 @@ export const doingUi: Record<Lang, DoingUi> = {
     plainB: ".",
     teamGets: "Cosa ottiene un team",
     fullStory: "La storia completa",
-    counted: "Prove e ambito",
+    counted: "Da dove vengono i numeri",
     fitKicker: "Dove posso essere utile",
-    fitTitle: "All’inizio della carriera, e aperto a ciò che è adatto.",
-    fitBody: "Mi preparo a un ruolo junior nelle operazioni IT, nell’automazione o nella sicurezza. Questi progetti mostrano cosa ho costruito, come lo verifico e dove sto ancora imparando.",
+    fitTitle: "All’inizio della carriera, e curioso.",
+    fitBody: "Cerco un lavoro junior nelle operazioni IT, nell’automazione o nella sicurezza. Far funzionare le cose a casa non è come farlo per un’azienda, e lo so. Quello che posso mostrarti è cosa ho costruito, come lo controllo, e cosa faccio quando si rompe.",
     longTitle: "Vuoi la versione lunga?",
-    longBody: "La pagina della workstation contiene tutti i progetti, compresi quelli che ho fermato e il perché. Posso anche mostrarti tutto dal vivo.",
+    longBody: "La pagina della workstation contiene tutti i progetti, compresi quelli che ho spento e il perché. Te li mostro volentieri anche dal vivo.",
     openWorkstation: "Apri la workstation",
     emailMe: "Scrivimi",
-    detailNote: "Le schede tecniche sono in inglese; i cinque nuovi casi studio includono anche la versione italiana.",
+    detailNote: "Le pagine dei progetti sono in inglese; cinque casi studio hanno anche la versione italiana.",
   },
 };

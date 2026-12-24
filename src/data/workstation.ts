@@ -16,27 +16,27 @@ export type Stat = {
 export const stats: Stat[] = [
   {
     value: "1,364",
-    label: "commits in 13 weeks",
+    label: "saved changes (commits) in 13 weeks",
     source: "git rev-list --count HEAD, private workstation repo, 28 Jun – 30 Sep 2026",
   },
   {
     value: "34",
-    label: "documented failure shapes in my release gate",
+    label: "ways things break, on my checklist",
     source: "numbered rows in the foresight skill catalogue",
   },
   {
     value: "100+",
-    label: "reusable agent skills, version-controlled",
+    label: "written recipes my AI assistants can follow",
     source: "entries in the git-tracked skills library (own work plus vetted third-party)",
   },
   {
     value: "9",
-    label: "custom plugins on a self-hosted agent gateway",
+    label: "extensions I added to my assistant",
     source: "custom plugin folders in the gateway's user plugin directory",
   },
   {
     value: "500+",
-    label: "handoff notes so any session can resume cold",
+    label: "handover notes, so work can stop and go on",
     source: "files in the workstation repo's handoff/ folder",
   },
 ];
@@ -78,26 +78,26 @@ export const architecture: Layer[] = [
     tone: "plain",
   },
   {
-    name: "Gateway and routing",
-    note: "Ubuntu gateway, optional workstation services",
-    items: ["Hermes Agent by Nous Research", "Custom integrations", "Dependency handling", "Scheduled jobs"],
+    name: "The assistant",
+    note: "The assistant itself, on a small server that's always on",
+    items: ["Hermes Agent by Nous Research", "My own extensions", "Scheduled jobs"],
     tone: "plain",
   },
   {
     name: "Models",
-    note: "Chosen per task; cloud dependencies are explicit",
+    note: "The AI: some at home, some from outside companies",
     items: ["Ollama", "LM Studio", "Claude", "GPT"],
     tone: "plain",
   },
   {
     name: "Guardrails",
-    note: "Mechanisms, not instructions",
+    note: "What it can't do, even if it wants to",
     items: ["Foresight gate", "Outbound content filter", "Approval queues", "Hard-stop boundary"],
     tone: "guard",
   },
   {
     name: "Memory and state",
-    note: "Durable records, checked for freshness",
+    note: "What it writes down, because it forgets",
     items: ["Git everywhere", "Handoff notes", "Skills library", "Append-only history"],
     tone: "plain",
   },
@@ -120,54 +120,54 @@ export const caseStudies: CaseStudy[] = [
     id: "foresight",
     slug: "foresight",
     kicker: "Release gate",
-    title: "Foresight: find the failure at the desk, not on a real person",
+    title: "A checklist for everything that could go wrong",
     problem:
-      "A WhatsApp auto-reply assistant I run sends messages to real people. Over two days its output produced about a dozen defects: a duplicated greeting, internal model details sent to a contact, assistant-sounding replies in a personal chat, and a group chat silently skipped. Every one was found by reading what people had already received.",
+      "My assistant answers WhatsApp messages to real people. In two days it made about a dozen mistakes. It said good morning twice, it sent somebody technical details about itself, and it forgot a whole group chat. I only noticed by reading what people had already received.",
     lesson:
-      "Where a failure would reach a person, build a mechanism. A written rule is a quality hint, not a control.",
+      "If a mistake would reach a person, make it impossible. Telling the machine to be careful isn't enough.",
     skills: ["Risk analysis", "Change control", "Defence in depth", "Verification design"],
   },
   {
     id: "fork",
     slug: "hermes-gateway",
-    kicker: "Maintenance at scale",
-    title: "Reconciling a fork that was 17,898 commits behind",
+    kicker: "Maintenance",
+    title: "Catching up on 17,898 missed updates",
     problem:
-      "I run my own fork of an open-source agent gateway. Nothing warned me it was drifting. By the time I tried to merge one small fix, the fork had fallen 17,898 commits behind upstream, and upstream had restructured its largest files.",
+      "My assistant is my own copy of an open-source program. The original kept getting better, and my copy didn't. Nothing warned me. When I wanted to add one small repair, I was 17,898 changes behind.",
     lesson:
-      "Staleness is invisible from inside normal work. The cost scales with how long nobody looked, so make looking cheap and routine.",
+      "A copy goes out of date without a sound. Look often, while the gap is still small.",
     skills: ["Git at scale", "Release engineering", "Rollback planning", "Incident learning"],
   },
   {
     id: "ubuntu",
     slug: "hermes-ubuntu",
     kicker: "Linux operations",
-    title: "Moving the assistant gateway to Ubuntu",
-    problem: "A gateway coupled to an interactive workstation made dependencies difficult to reason about. I separated the always-on gateway from optional workstation services and checked selected installed files against source.",
-    lesson: "A running gateway and a fresh heartbeat are useful evidence. They do not prove every downstream workflow completed.",
+    title: "Moving my assistant to a server that never sleeps",
+    problem: "My assistant lived on my laptop. When I closed the lid, it was asleep in a rucksack. I moved it to a small Linux computer that's always on, and had to find everything it had quietly relied on.",
+    lesson: "Ask three questions, not one. Is it running? Is it alive? Is it the version I think it is?",
     skills: ["Linux", "systemd", "Dependency handling", "Runtime verification"],
   },
   {
     id: "webcheckup",
     slug: "webcheckup",
     kicker: "Product",
-    title: "WebCheckup: a non-invasive website check-up service",
+    title: "WebCheckup: a check-up for small business websites",
     problem:
-      "I wanted to test whether small businesses would buy a simple, honest check-up of their public website, without building a SaaS or running anything intrusive.",
+      "Many small businesses don't know what a visitor sees on their website: a browser warning, say, or a page that's tiny on a phone. I look from the outside, like a customer would, and never try to break in. I wanted to find out if anybody would pay for that.",
     lesson:
-      "Anything that contacts a stranger needs a gate on what it is allowed to claim, not just on what it is allowed to send.",
+      "If you write to a stranger, only say what they can check for themselves.",
     skills: ["Web security basics", "Product thinking", "Responsible outreach", "Bilingual copy"],
     link: { label: "Public site repository", to: "https://github.com/JuriBuora/webcheckup-online", external: true },
   },
   {
     id: "continuity",
     slug: "continuity",
-    kicker: "Operating discipline",
-    title: "Close-out contract: any session can stop and anyone can continue",
+    kicker: "Handover notes",
+    title: "Stopping at any moment without losing the thread",
     problem:
-      "Work spread across several AI agents and many sessions left branches, commits and half-finished jobs scattered. I needed to stop at any moment and resume elsewhere without hunting for loose ends.",
+      "I work with several AI assistants, and each one forgets everything at the end. Half-finished jobs were lying around all over the place. Now every bigger job ends with a note, like a nurse's at the end of a shift.",
     lesson:
-      "A safety net beats a question. Make the undo cheap, then let work proceed.",
+      "If undoing is easy, you don't have to ask before every step.",
     skills: ["Git workflow", "Documentation", "Process design", "Operational hygiene"],
   },
 ];
@@ -175,21 +175,21 @@ export const caseStudies: CaseStudy[] = [
 export const proves = [
   {
     title: "Security judgement",
-    body: "I look for what can go wrong before building, and I put the control where the caller cannot walk around it.",
+    body: "I ask what can go wrong before I build, and I put the lock on the door people really use.",
   },
   {
     title: "Operational discipline",
-    body: "Version control, handoffs, restore paths and verification of what is actually running, not what the config says.",
+    body: "Everything's recorded, everything can be undone, and I check what's really running, not what the settings say.",
   },
   {
     title: "Fluent with AI tooling",
-    body: "I route work across local and cloud models, write the skills they follow, and measure where they fail.",
+    body: "I know what AI models are good at, what they're bad at, and I count how often.",
   },
 ];
 
 export const honestScope = [
-  "Built with AI pair-programming (Claude Code and Codex). I set the goals, constraints and review bar; the models write much of the code under them.",
-  "Solo, personal and after hours, with some services used daily. This is not enterprise or team-scale operations experience.",
-  "Most repositories are private because they hold personal data. Numbers come from git and are reproducible on request, in a live walkthrough.",
-  "Public work you can open today: this site, the WebCheckup site, a production website for a farm business, and my detection-engineering practice repository.",
+  "I build with AI coding tools (Claude Code and Codex). They write much of the code. I decide what gets built, what it may not do, and when it's good enough.",
+  "I do this alone, at home, in my free time. I use some of it every day, but it isn't the same as running systems for a company.",
+  "Most of the code is private, because my personal data is in it. If you'd like to see where the numbers come from, I'll show you live.",
+  "What you can open today: this site, the WebCheckup site, a farm's website, and my practice project for writing security alerts.",
 ];

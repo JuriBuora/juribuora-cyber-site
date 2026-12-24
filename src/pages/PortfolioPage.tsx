@@ -16,18 +16,18 @@ const OPERATED_CASES = [12, 13, 14, 15, 16];
 const principles = [
   {
     icon: BadgeCheck,
-    title: "Evidence-led",
-    body: "Each item starts with an outcome that can be explained and checked.",
+    title: "The whole story",
+    body: "What the problem was, what I did, whether it worked, and what I'd do differently.",
   },
   {
     icon: ClipboardCheck,
-    title: "Security judgement",
-    body: "The focus is the decision, the trade-off, and the control behind the tool.",
+    title: "Written for people",
+    body: "You don't need to work in IT to read these. Technical words are explained the first time.",
   },
   {
     icon: FileCheck2,
-    title: "Honest scope",
-    body: "Feature-gated, test-only and training-scenario work is labelled as such, never presented as live production capability.",
+    title: "No showing off",
+    body: "A training exercise is called a training exercise. If I haven't tested something, it says so.",
   },
 ];
 
@@ -54,7 +54,7 @@ const Entry = ({ post }: { post: Post }) => (
       to={`/${post.category}/${post.day}`}
       className="mt-5 inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
     >
-      Read the evidence
+      Read it
       <ArrowRight className="h-4 w-4" />
     </Link>
   </article>
@@ -77,11 +77,11 @@ const PortfolioPage = () => {
           <div className="inline-flex items-center justify-center rounded-full border border-primary/20 bg-primary/10 p-3">
             <ShieldCheck className="h-5 w-5 text-primary" />
           </div>
-          <p className="mt-5 font-mono text-xs uppercase tracking-[0.24em] text-primary">Selected Evidence</p>
+          <p className="mt-5 font-mono text-xs uppercase tracking-[0.24em] text-primary">Portfolio</p>
           <h1 className="mt-3 text-3xl font-bold text-foreground sm:text-4xl">Linux, Automation & Security</h1>
           <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Systems I built and operated, followed by security reports and training labs. Each case separates implementation,
-            observed results and what remains unverified. For the wider picture of what I build, see{" "}
+            Things I built and keep running, security reports, and a few labs to try yourself. If you only want the short
+            version, have a look at{" "}
             <Link to="/what-im-doing" className="text-primary underline underline-offset-4">
               what I'm doing
             </Link>
@@ -103,7 +103,7 @@ const PortfolioPage = () => {
 
         <section className="mt-10" aria-labelledby="built-operated">
           <h2 id="built-operated" className="font-mono text-xs uppercase tracking-[0.24em] text-primary">Built and operated</h2>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">Dated case studies on Linux services, API workflows and reliability. English and Italian in each article. Personal projects, developed with AI assistance.</p>
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">An assistant, a calendar, some cameras, a sleepy laptop and the heating. My own projects at home, built with AI tools. Each one is in English and Italian.</p>
           <div className="mt-5 grid gap-4">{operated.map((post) => <Entry key={post.day} post={post} />)}</div>
         </section>
 
@@ -113,7 +113,7 @@ const PortfolioPage = () => {
               Reports
             </h2>
             <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-              Finished documents written for someone to act on: findings, evidence, priorities and what was fixed.
+              Written the way you'd hand them to a colleague: what was found, how bad it is, and what to do about it.
             </p>
             <div className="mt-5 grid gap-4">
               {reports.map((post) => (

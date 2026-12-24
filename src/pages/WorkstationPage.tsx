@@ -28,9 +28,9 @@ const WorkstationPage = () => {
             built after hours<span className="text-primary">_</span>
           </h1>
           <p className="mt-5 max-w-2xl text-base leading-relaxed text-muted-foreground">
-            Since June 2026 I have been building and running my own AI workstation: local and cloud models, a chat-driven
-            assistant, a library of skills, and controls at consequential boundaries. The gateway now runs on Ubuntu, with optional workstation services. This page is the short version
-            of what I built, what broke, and what I changed because of it.
+            Since June 2026 I’ve been building this in the evenings: a laptop and a small server where AI models work for me.
+            I write to an assistant from my phone, it does the job, and a few locks stop it from doing the wrong one.
+            Here’s what I built, what broke, and what I changed.
           </p>
           <div className="mt-6 flex flex-wrap gap-3 text-sm">
             <a
@@ -56,7 +56,7 @@ const WorkstationPage = () => {
 
       <main className="container mx-auto max-w-4xl space-y-16 px-4 py-12">
         <section aria-labelledby="numbers">
-          <p id="numbers" className={eyebrow}>Historical snapshot · {asOf}</p>
+          <p id="numbers" className={eyebrow}>Counted on {asOf}</p>
           <dl className="mt-5 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-5">
             {stats.map((s) => (
               <div key={s.label} className="flex flex-col-reverse justify-end bg-card p-4">
@@ -86,7 +86,7 @@ const WorkstationPage = () => {
           <div className="flex items-center gap-2">
             <ShieldAlert className="h-4 w-4 text-primary" aria-hidden="true" />
             <h2 id="scope" className="font-mono text-xs uppercase tracking-[0.24em] text-primary">
-              Read this first: honest scope
+              Read this first: what this is, and isn’t
             </h2>
           </div>
           <ul className="mt-3 space-y-2 text-sm leading-relaxed text-foreground">
@@ -101,7 +101,7 @@ const WorkstationPage = () => {
 
         <section aria-labelledby="how">
           <p id="how" className={eyebrow}>How it fits together</p>
-          <h2 className="mt-3 text-2xl font-bold text-foreground">A logical view, five layers</h2>
+          <h2 className="mt-3 text-2xl font-bold text-foreground">Five layers, from my message to its memory</h2>
           <div className="mt-5">
             <ArchitectureStack />
           </div>
@@ -181,8 +181,8 @@ const WorkstationPage = () => {
           <p id="graveyard-title" className={eyebrow}>The graveyard</p>
           <h2 className="mt-3 text-2xl font-bold text-foreground">What I stopped, and why</h2>
           <p className="mt-3 max-w-2xl text-sm leading-relaxed text-muted-foreground">
-            Knowing when to stop is part of the job. These were retired, switched off or rejected on evidence, and each page says
-            what the evidence was and how to bring it back.
+            Knowing when to stop is part of the job. Each page says what I tried,
+            why it had to go, and how I could bring it back.
           </p>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             {otherProjects.map((p) => (
@@ -206,8 +206,8 @@ const WorkstationPage = () => {
         <section aria-labelledby="contact" className="border border-border bg-card p-6 text-center">
           <h2 id="contact" className="text-xl font-bold text-card-foreground">Want to see it running?</h2>
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">
-            I am looking for a junior security or AI-operations role. I will walk you through any of this live and show the
-            commits behind the numbers.
+            I’m looking for a first job in IT operations, automation or security. I’ll gladly show you any of this live,
+            including the parts that broke.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3 text-sm">
             <a
@@ -234,7 +234,7 @@ const WorkstationPage = () => {
             </a>
           </div>
           <p className="mt-4 text-xs text-muted-foreground">
-            More security-specific evidence lives on the{" "}
+            The security reports are on the{" "}
             <Link to="/portfolio" className="text-primary underline underline-offset-4">portfolio page</Link>.
           </p>
         </section>

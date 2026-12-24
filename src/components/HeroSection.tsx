@@ -41,19 +41,19 @@ const HeroSection = () => {
         </div>
         <h1 className="text-4xl md:text-6xl font-bold mb-6 text-foreground">
           Linux, automation{" "}
-          <span className="text-primary text-glow">& security</span>
+          <span className="text-primary text-glow">&amp;&nbsp;security</span>
         </h1>
         <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 leading-relaxed">
-          I build and operate Linux services, practical automations and AI integrations,
-          with a focus on security and checking that the result actually works.
-          Preparing for a junior role in IT operations, automation or security.
+          I’m learning cybersecurity and writing about it every day, in words anyone can follow.
+          At home I run a small Linux server with a personal AI assistant on it, which breaks
+          often enough to be a good teacher. I’m looking for a first job in IT operations, automation or security.
         </p>
         <div className="mb-8 flex flex-wrap justify-center gap-4 text-sm">
-          <Link to="/portfolio" className="rounded-full bg-primary px-5 py-2.5 font-medium text-primary-foreground hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">Explore selected work</Link>
+          <Link to="/portfolio" className="rounded-full bg-primary px-5 py-2.5 font-medium text-primary-foreground hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">See what I’ve built</Link>
           <Link to="/what-im-doing" className="rounded-full border border-border px-5 py-2.5 text-foreground hover:bg-secondary focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">What I’m doing · EN / IT</Link>
         </div>
         <div className="flex flex-wrap gap-3 justify-center font-mono text-sm text-terminal-dim">
-          <span className="border border-border rounded px-3 py-1">{posts.length} daily logs</span>
+          <span className="border border-border rounded px-3 py-1">{posts.length} daily posts</span>
           <span className="border border-border rounded px-3 py-1">{labs.length} labs</span>
           {range && <span className="border border-border rounded px-3 py-1">{range}</span>}
         </div>

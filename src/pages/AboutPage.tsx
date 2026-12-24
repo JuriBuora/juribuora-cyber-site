@@ -17,10 +17,10 @@ const skills = [
   { category: "Documentation", items: ["Technical Writing", "Incident Reports", "Structured Logging"] },
 ];
 
-const certifications = [
+const certifications: { name: string; status: string; detail?: string; icon: string }[] = [
   { name: "CompTIA Security+", status: "In Progress", icon: "🎯" },
   { name: "TryHackMe Learning Paths", status: "Active", icon: "🔬" },
-  { name: "Google Cybersecurity Certificate", status: "In Progress", icon: "📋" },
+  { name: "Google Cybersecurity Certificate", status: "In Progress", detail: "Five courses finished", icon: "📋" },
 ];
 
 const AboutPage = () => {
@@ -52,17 +52,16 @@ const AboutPage = () => {
             Linux, automation and security · early career
           </p>
           <p className="text-muted-foreground leading-relaxed max-w-xl mx-auto">
-            I build and operate Linux services, practical automations and AI integrations, and document
-            how I check the results. I’m preparing for a junior role in IT operations, automation or security,
-            alongside daily study and hands-on security labs.
+            I’m learning cybersecurity, and I write down how it’s going, every day, in words anyone can follow.
+            I’m looking for a first job in IT operations, automation or security.
           </p>
           <p className="text-muted-foreground leading-relaxed max-w-xl mx-auto mt-4">
-            Alongside the study I build and run real systems, including an Ubuntu agent gateway, calendar workflows and video output checks. The short
-            version is on{" "}
+            I also build things and keep them running: a personal AI assistant on a small Linux server, a calendar that
+            fills itself in from my chats, cameras that check their own recordings. The short version is on{" "}
             <Link to="/what-im-doing" className="text-primary underline underline-offset-4">
               what I'm doing
             </Link>
-            ; the case studies and security evidence are in the{" "}
+            ; the full stories are in the{" "}
             <Link to="/portfolio" className="text-primary underline underline-offset-4">
               portfolio
             </Link>
@@ -96,21 +95,21 @@ const AboutPage = () => {
               <Target className="w-5 h-5 text-primary mb-3" />
               <h3 className="text-sm font-semibold text-card-foreground mb-1">Foundations First</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Solid understanding of networking, operating systems, and web technologies before jumping into offensive security.
+                First how networks, computers and websites work. Then how they’re attacked. In the other order it’s only tricks.
               </p>
             </div>
             <div className="border border-border rounded-lg p-5 bg-card">
               <Terminal className="w-5 h-5 text-primary mb-3" />
               <h3 className="text-sm font-semibold text-card-foreground mb-1">Hands-On Labs</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                Security labs complement operating services: I compare the requested result with files, readbacks and completed checks.
+                I try things out myself and look at what really happened. “The program said OK” doesn’t count.
               </p>
             </div>
             <div className="border border-border rounded-lg p-5 bg-card">
               <BookOpen className="w-5 h-5 text-primary mb-3" />
               <h3 className="text-sm font-semibold text-card-foreground mb-1">Public Documentation</h3>
               <p className="text-xs text-muted-foreground leading-relaxed">
-                I publish technical lessons and limitations while keeping personal information and deployment details private.
+                I publish what I learn, mistakes included. Private things about me and other people stay private.
               </p>
             </div>
           </div>
@@ -158,7 +157,7 @@ const AboutPage = () => {
                 <span className="text-2xl">{cert.icon}</span>
                 <div className="flex-1">
                   <h3 className="text-sm font-semibold text-card-foreground">{cert.name}</h3>
-                  <p className="text-xs text-muted-foreground">{cert.status}</p>
+                  {cert.detail && <p className="text-xs text-muted-foreground">{cert.detail}</p>}
                 </div>
                 <span
                   className={`inline-flex items-center px-2 py-0.5 rounded-full text-xs font-mono ${
@@ -182,7 +181,7 @@ const AboutPage = () => {
         <div className="container mx-auto px-4 py-16 max-w-3xl text-center">
           <h2 className="text-xl font-bold text-foreground mb-3">Let's Connect</h2>
           <p className="text-sm text-muted-foreground mb-6">
-            I welcome thoughtful conversations, feedback, and collaboration around cybersecurity and the work documented here.
+            Questions, corrections or a job? Write to me. I’m glad about all three.
           </p>
           <div className="flex flex-wrap items-center justify-center gap-3">
             <a

@@ -5,6 +5,8 @@ import { useTheme } from "@/hooks/use-theme";
 
 const navLinks = [
   { to: "/", label: "Home", end: true },
+  { to: "/blog", label: "Blog" },
+  { to: "/labs", label: "Labs" },
   { to: "/what-im-doing", label: "What I'm doing" },
   { to: "/in-plain-words", label: "In plain words" },
   { to: "/workstation", label: "Workstation" },
@@ -46,7 +48,7 @@ const BlogHeader = () => {
         </Link>
 
         <div className="flex items-center gap-1">
-          <nav aria-label="Main" className="hidden md:flex items-center gap-1">
+          <nav aria-label="Main" className="hidden lg:flex items-center gap-1">
             {navLinks.map((l) => (
               <NavLink key={l.to} to={l.to} end={l.end} className={linkClass}>
                 {l.label}
@@ -60,7 +62,7 @@ const BlogHeader = () => {
           >
             {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
           </button>
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden xl:flex items-center gap-1">
             {socialLinks.map(({ href, icon: Icon, label }) => (
               <a
                 key={label}
@@ -76,7 +78,7 @@ const BlogHeader = () => {
           </div>
           <button
             onClick={() => setOpen((v) => !v)}
-            className="md:hidden p-2 rounded-md text-muted-foreground hover:text-primary hover:bg-secondary transition-colors"
+            className="lg:hidden p-2 rounded-md text-muted-foreground hover:text-primary hover:bg-secondary transition-colors"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             aria-controls="mobile-nav"
@@ -87,7 +89,7 @@ const BlogHeader = () => {
       </div>
 
       {open && (
-        <nav id="mobile-nav" aria-label="Main" className="md:hidden border-t border-border bg-background">
+        <nav id="mobile-nav" aria-label="Main" className="lg:hidden border-t border-border bg-background">
           <ul className="container mx-auto px-4 py-2">
             {navLinks.map((l) => (
               <li key={l.to}>

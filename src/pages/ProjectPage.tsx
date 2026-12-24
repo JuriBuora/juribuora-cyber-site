@@ -125,7 +125,7 @@ const ProjectPage = () => {
 
         {project.reading && project.reading.length > 0 && (
           <section aria-labelledby="reading">
-            <h2 id="reading" className={eyebrow}>From my learning log</h2>
+            <h2 id="reading" className={eyebrow}>Read more on this site</h2>
             <ul className="mt-3 space-y-2 text-sm">
               {project.reading.map((r) => (
                 <li key={r.to}>

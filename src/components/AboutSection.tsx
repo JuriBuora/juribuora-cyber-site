@@ -1,10 +1,10 @@
 import { Target, Eye, BookOpen, MessageSquare } from "lucide-react";
 
 const items = [
-  { icon: Target, title: "The Goal", text: "A junior role in Linux / IT operations, automation or security, supported by systems I can explain and evidence I can show." },
-  { icon: Eye, title: "The Approach", text: "Foundations first, hands-on labs, rigorous documentation, understanding flows over memorizing definitions." },
-  { icon: BookOpen, title: "What You'll Find", text: "Selected Linux and automation projects, security reports and a daily learning diary. AI-assisted development, with my role and the limits made explicit." },
-  { icon: MessageSquare, title: "Feedback Welcome", text: "Bad assumptions? Weak mental models? Corrections are welcome — better early than confidently wrong later." },
+  { icon: Target, title: "The Goal", text: "A first job in Linux and IT operations, automation or security. I’d rather show you how I work than tell you I’m motivated." },
+  { icon: Eye, title: "The Approach", text: "Basics first, then try it, then explain it. If I can’t say it in simple words, I haven’t understood it yet." },
+  { icon: BookOpen, title: "What You'll Find", text: "A short post a day, labs you can try yourself, security reports, and the bigger projects from start to finish. I build with AI tools, and I say so." },
+  { icon: MessageSquare, title: "Feedback Welcome", text: "Did I get something wrong? Tell me. Being corrected early is better than being wrong with confidence for years." },
 ];
 
 const AboutSection = () => {

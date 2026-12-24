@@ -5,6 +5,9 @@ import { Progress } from "@/components/ui/progress";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { goalProgress } from "@/lib/goal";
 
+/** Tags nearly every post carries, so they say nothing about what a post covers. */
+const GENERIC_TAGS = new Set(["learningprocess", "cybersecurity", "labs"]);
+
 const ProgressTimeline = () => {
   const { posts } = usePosts();
   const [hoveredDay, setHoveredDay] = useState<number | null>(null);
@@ -20,26 +23,13 @@ const ProgressTimeline = () => {
   const totalDays = sortedPosts.length;
   const goal = goalProgress(totalDays);
 
-  // Group by week for the weekly breakdown
-  const weeks = useMemo(() => {
-    const w: { week: number; posts: typeof sortedPosts }[] = [];
-    for (const post of sortedPosts) {
-      const weekNum = Math.ceil(post.day / 7);
-      let entry = w.find((x) => x.week === weekNum);
-      if (!entry) {
-        entry = { week: weekNum, posts: [] };
-        w.push(entry);
-      }
-      entry.posts.push(post);
-    }
-    return w;
-  }, [sortedPosts]);
-
   // Collect unique tags with counts
   const topTags = useMemo(() => {
     const map = new Map<string, number>();
     for (const p of sortedPosts) {
-      for (const t of p.tags) map.set(t, (map.get(t) || 0) + 1);
+      for (const t of p.tags) {
+        if (!GENERIC_TAGS.has(t.toLowerCase())) map.set(t, (map.get(t) || 0) + 1);
+      }
     }
     return Array.from(map.entries())
       .sort((a, b) => b[1] - a[1])
@@ -118,7 +108,7 @@ const ProgressTimeline = () => {
         <div className="space-y-2">
           {topTags.map(([tag, count]) => (
             <div key={tag} className="flex items-center gap-3">
-              <span className="font-mono text-[11px] text-muted-foreground w-24 text-right shrink-0">
+              <span className="font-mono text-[11px] text-muted-foreground w-36 truncate text-right shrink-0">
                 {tag}
               </span>
               <div className="flex-1 h-2 bg-secondary rounded-full overflow-hidden">
@@ -130,27 +120,6 @@ const ProgressTimeline = () => {
               <span className="font-mono text-[11px] text-muted-foreground w-6">{count}</span>
             </div>
           ))}
-        </div>
-      </div>
-
-      {/* Weekly breakdown */}
-      <div className="mt-8">
-        <h3 className="font-mono text-[11px] text-muted-foreground mb-3 uppercase tracking-wider">
-          Weekly Breakdown
-        </h3>
-        <div className="flex items-end gap-1 h-20">
-          {weeks.map((w) => (
-            <div
-              key={w.week}
-              className="flex-1 bg-primary/60 hover:bg-primary rounded-t transition-colors cursor-default"
-              style={{ height: `${(w.posts.length / 7) * 100}%` }}
-              title={`Week ${w.week}: ${w.posts.length} posts`}
-            />
-          ))}
-        </div>
-        <div className="flex justify-between font-mono text-[10px] text-muted-foreground mt-1">
-          <span>W1</span>
-          <span>W{weeks.length}</span>
         </div>
       </div>
     </section>

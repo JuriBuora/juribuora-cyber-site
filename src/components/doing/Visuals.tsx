@@ -1,4 +1,4 @@
-import { AlertTriangle, ArrowRight, Check, ShieldCheck } from "lucide-react";
+import { ArrowRight, Check, ShieldCheck } from "lucide-react";
 import type { Lang } from "@/data/plain";
 
 /**
@@ -12,59 +12,59 @@ const text = {
   en: {
     illustrative: "Illustrative example",
     report: {
-      aria: "Illustrative migration review: source, install, runtime and downstream result",
-      title: "Service review",
+      aria: "Example of a health check for a service, with five questions and their answers",
+      title: "Is it all right?",
       rows: [
-        ["Source identity", "ok", "Selected files compared"],
-        ["Dependencies", "warn", "Optional services explicit"],
-        ["Runtime", "ok", "Heartbeat observed"],
-        ["Downstream outcome", "warn", "Requires a separate acceptance test"],
-        ["Evidence date", "ok", "Record the observation time"],
+        ["Is it running?", "ok", "The service is active"],
+        ["Is it alive?", "ok", "Last sign of life: a minute ago"],
+        ["Is it the right version?", "ok", "Files match my originals"],
+        ["Does it need the laptop?", "warn", "For a few jobs, still yes"],
+        ["Is the backup recent?", "fix", "Nobody has looked in a while"],
       ] as [string, State, string][],
       state: { ok: "Good", warn: "Improve", fix: "Fix first" },
     },
     shapes: {
-      aria: "Four failure shapes from the September 2026 Foresight catalogue",
-      title: "4 failure shapes · Sep 2026",
+      aria: "Four of the 34 ways things break, from my checklist",
+      title: "4 of the 34 ways things break",
       rows: [
-        ["Two writers, one surface", "Two jobs greet the same person"],
-        ["Exit code is not the outcome", "Command says success, nothing changed"],
-        ["Internal messages on external surfaces", "Debug text reaches a customer"],
-        ["Backup exists, restore does not", "Copy made, never proven restorable"],
+        ["Two programs, one job", "The same person gets “good morning” twice"],
+        ["It says “done”, and it isn't", "The command reports success, nothing changed"],
+        ["Inside talk gets outside", "An error message lands in a customer's chat"],
+        ["A backup nobody has tried", "The copy is there, but does it open?"],
       ],
-      done: "mechanism + proof recorded",
-      caption: "Names are from the real catalogue; examples are paraphrased",
+      done: "what prevents it, and how I checked",
+      caption: "From my real list, in simpler words",
     },
     pipeline: {
-      aria: "Illustrative calendar workflow: interpret, validate, write, read back.",
-      steps: ["Interpret", "Validate", "Write", "Read back"],
-      caught: "Checks before the action",
-      stops: ["Participants are explicit", "Dates resolved with a timezone", "Stored event compared with the request"],
-      caption: "Illustrative workflow; no real conversation",
+      aria: "Example: from chat to calendar in four steps, understand, check, write, read back.",
+      steps: ["Understand", "Check", "Write", "Read back"],
+      caught: "Questions before anything is written",
+      stops: ["Are these people in the chat?", "Was that day really mentioned?", "Did anyone say no?"],
+      caption: "Example, not a real conversation",
     },
     funnel: {
-      aria: "Illustrative video checks: producer progress, completed decode, positive frames and a dated receipt",
-      title: "Useful output checks",
-      rows: ["Producer is making progress", "Decode actually completed", "Decoded frames are present", "Result carries a timestamp"],
-      caption: "Illustrative checklist, not an operational dashboard",
+      aria: "Example of four questions about a recording, from is it running to does it play to the end",
+      title: "Four questions, from easy to useful",
+      rows: ["Is the recorder switched on?", "Is the file getting longer?", "Does the video open?", "Does it play to the last picture?"],
+      caption: "Example, not a live display",
     },
     rebind: {
-      aria: "Illustrative device workflow: authorize, request, verify the physical result",
+      aria: "Example: the home asks, I answer or not, and what happens then",
       steps: [
-        ["1. Authorize", "The owner approves the intended action."],
-        ["2. Request", "A bounded request waits for service readiness."],
-        ["3. Verify", "Readiness, physical effect and useful work need different evidence."],
+        ["1. It asks", "“It’s 17 degrees. Shall I turn on the heating?”"],
+        ["2. I answer, or not", "Yes, no, or 15 minutes of silence."],
+        ["3. Silence means no", "Nothing is switched on, and it doesn’t ask again and again."],
       ],
-      caption: "Illustrative workflow; physical acceptance is separate",
+      caption: "Example with an invented message",
     },
     deliverables: {
       aria: "Five client deliverables: four shipped or delivered, the migration itself paused",
       title: "Deliverables",
       rows: [
-        ["Production website", "Live, public repository", "Shipped"],
+        ["Farm website", "Online, code is public", "Shipped"],
         ["Database analysis", "Two legacy databases, on copies", "Delivered"],
         ["Migration report", "37 sections, costed options", "Delivered"],
-        ["Timesheet workbook", "10 sheets, protected formulas", "Delivered"],
+        ["Timesheet workbook", "10 sheets, formulas locked", "Delivered"],
         ["Database migration", "Waiting for the client's review", "Paused"],
       ],
       caption: "Real deliverables and their status",
@@ -73,56 +73,56 @@ const text = {
   it: {
     illustrative: "Esempio illustrativo",
     report: {
-      aria: "Revisione illustrativa di una migrazione: sorgente, installazione, runtime e risultato",
-      title: "Revisione del servizio",
+      aria: "Esempio di controllo di un servizio, con cinque domande e le risposte",
+      title: "Va tutto bene?",
       rows: [
-        ["Identità sorgente", "ok", "File selezionati confrontati"],
-        ["Dipendenze", "warn", "Servizi opzionali espliciti"],
-        ["Runtime", "ok", "Heartbeat osservato"],
-        ["Risultato finale", "warn", "Serve una prova di accettazione separata"],
-        ["Data della prova", "ok", "Annotare quando è stato osservato"],
+        ["È acceso?", "ok", "Il servizio è attivo"],
+        ["È vivo?", "ok", "Ultimo segno di vita: un minuto fa"],
+        ["È la versione giusta?", "ok", "I file sono uguali ai miei originali"],
+        ["Gli serve il portatile?", "warn", "Per qualche lavoro ancora sì"],
+        ["Il backup è recente?", "fix", "Nessuno guarda da un po’"],
       ] as [string, State, string][],
       state: { ok: "Bene", warn: "Da migliorare", fix: "Da sistemare subito" },
     },
     shapes: {
-      aria: "Quattro tipi di guasto dal catalogo Foresight di settembre 2026",
-      title: "4 tipi di guasto · set 2026",
+      aria: "Quattro dei 34 modi in cui le cose si rompono, dal mio elenco",
+      title: "4 dei 34 modi in cui le cose si rompono",
       rows: [
-        ["Due autori, una sola superficie", "Due processi salutano la stessa persona"],
-        ["Il codice di uscita non è il risultato", "Il comando dice riuscito, niente è cambiato"],
-        ["Messaggi interni su canali esterni", "Un testo di diagnostica arriva a un cliente"],
-        ["Il backup c’è, il ripristino no", "Copia fatta, mai dimostrata recuperabile"],
+        ["Due programmi, un solo compito", "La stessa persona riceve due «buongiorno»"],
+        ["Dice «fatto», e non è vero", "Il comando segnala successo, niente è cambiato"],
+        ["Le cose interne finiscono fuori", "Un messaggio d’errore arriva nella chat di un cliente"],
+        ["Un backup mai provato", "La copia c’è, ma si apre?"],
       ],
-      done: "meccanismo + prova registrati",
-      caption: "I nomi vengono dal catalogo reale; gli esempi sono parafrasati",
+      done: "cosa lo impedisce, e come l’ho controllato",
+      caption: "Dal mio elenco vero, in parole più semplici",
     },
     pipeline: {
-      aria: "Percorso illustrativo calendario: interpretare, validare, scrivere, rileggere.",
-      steps: ["Interpreta", "Valida", "Scrivi", "Rileggi"],
-      caught: "Controlli prima dell’azione",
-      stops: ["Partecipanti espliciti", "Date risolte con un fuso orario", "Evento salvato confrontato con la richiesta"],
-      caption: "Flusso illustrativo; nessuna conversazione reale",
+      aria: "Esempio: dalla chat al calendario in quattro passi, capire, controllare, scrivere, rileggere.",
+      steps: ["Capisci", "Controlla", "Scrivi", "Rileggi"],
+      caught: "Domande prima di scrivere qualcosa",
+      stops: ["Queste persone sono nella chat?", "Quel giorno è stato davvero nominato?", "Qualcuno ha detto di no?"],
+      caption: "Esempio, non una conversazione vera",
     },
     funnel: {
-      aria: "Controlli video illustrativi: avanzamento, decodifica completata, frame e ricevuta datata",
-      title: "Controlli sull’output utile",
-      rows: ["Il processo avanza", "La decodifica è completata", "Ci sono frame decodificati", "Il risultato ha una data"],
-      caption: "Lista illustrativa, non un pannello operativo",
+      aria: "Esempio di quattro domande su una registrazione, da è acceso a si vede fino in fondo",
+      title: "Quattro domande, dalla facile all’utile",
+      rows: ["Il registratore è acceso?", "Il file si allunga?", "Il video si apre?", "Si vede fino all’ultima immagine?"],
+      caption: "Esempio, non uno schermo dal vivo",
     },
     rebind: {
-      aria: "Flusso dispositivi illustrativo: autorizza, richiedi, verifica il risultato fisico",
+      aria: "Esempio: la casa chiede, io rispondo o no, e cosa succede dopo",
       steps: [
-        ["1. Autorizza", "L’owner approva l’azione prevista."],
-        ["2. Richiedi", "Una richiesta limitata attende la disponibilità del servizio."],
-        ["3. Verifica", "Disponibilità, effetto fisico e lavoro utile richiedono prove diverse."],
+        ["1. Chiede", "«Ci sono 17 gradi. Accendo il riscaldamento?»"],
+        ["2. Rispondo, oppure no", "Sì, no, o 15 minuti di silenzio."],
+        ["3. Il silenzio vuol dire no", "Non si accende niente, e non continua a chiedere."],
       ],
-      caption: "Flusso illustrativo; accettazione fisica separata",
+      caption: "Esempio con un messaggio inventato",
     },
     deliverables: {
       aria: "Cinque consegne per clienti: quattro pubblicate o consegnate, la migrazione in pausa",
       title: "Consegne",
       rows: [
-        ["Sito di produzione", "Online, repository pubblico", "Pubblicato"],
+        ["Sito dell’azienda agricola", "Online, codice pubblico", "Pubblicato"],
         ["Analisi dei database", "Due vecchi database, su copie", "Consegnata"],
         ["Rapporto di migrazione", "37 sezioni, opzioni con i costi", "Consegnato"],
         ["Foglio ore", "10 fogli, formule protette", "Consegnato"],
@@ -147,7 +147,7 @@ const stateStyle: Record<State, string> = {
   fix: "bg-destructive/15 text-destructive",
 };
 
-/* WebCheckup: a report card, not a real client */
+/* A service health check */
 export const ReportMock = ({ lang }: Props) => {
   const t = text[lang].report;
   return (
@@ -233,8 +233,7 @@ export const PipelineMock = ({ lang }: Props) => {
   );
 };
 
-/* Supervisor: real numbers */
-
+/* Recordings: four questions */
 export const FunnelMock = ({ lang }: Props) => {
   const t = text[lang].funnel;
   return (
@@ -254,7 +253,7 @@ export const FunnelMock = ({ lang }: Props) => {
   );
 };
 
-/* Security: the rebinding race */
+/* The home asks first */
 export const RebindMock = ({ lang }: Props) => {
   const t = text[lang].rebind;
   return (
@@ -267,7 +266,7 @@ export const RebindMock = ({ lang }: Props) => {
               className={"rounded-2xl p-3 " + (i === 1 ? "border border-primary/30 bg-primary/5" : "bg-background")}
             >
               <p className="flex items-center gap-2 text-sm font-medium text-card-foreground">
-                {i === 1 && <AlertTriangle className="h-4 w-4 text-primary" aria-hidden="true" />}
+                {i === 1 && <ShieldCheck className="h-4 w-4 text-primary" aria-hidden="true" />}
                 {title}
               </p>
               <p className="mt-1 text-xs leading-relaxed text-muted-foreground">{body}</p>

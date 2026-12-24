@@ -24,7 +24,7 @@ const BlogFooter = () => {
 
           {/* Tagline */}
           <p className="text-xs text-muted-foreground text-center max-w-md">
-            Linux services, practical automation and security — built, checked and documented.
+            Learning cybersecurity in public, one readable post a day.
           </p>
 
           {/* Social Links */}
