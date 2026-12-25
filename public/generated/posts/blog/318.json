@@ -1,0 +1,18 @@
+{
+  "day": 318,
+  "title": "Found Out My Alarm Had Failed to Reach Me 1,765 Times",
+  "date": "2026-12-25",
+  "url": "https://juribuora.github.io/blog/2026/12/25/day-318.html",
+  "category": "blog",
+  "tags": [
+    "cybersecurity",
+    "incidentresponse",
+    "monitoring",
+    "alerting",
+    "python",
+    "learningprocess"
+  ],
+  "slug": "day-318",
+  "sourcePath": "Blog/_posts/2026-12-25-day-318.md",
+  "content": "\"If you can't hear me, please say so!\"\n\nIt's what you shout down the phone when the line's bad, and it's nonsense. Anyone who can hear it can hear you. And the other person's saying nothing, because he hasn't heard it.\n\nMy power-cut alarm did that for eight days. It's got two ways of raising the alarm: a siren at home, and a message to my phone. The message didn't work any more. So it tried to tell me that. By message.\n\n**1,765 times.**\n\n## The drawer\n\nHow did it come about? A tidy-up, as so often.\n\nThe alarm doesn't send its messages itself. It borrows a script from my camera system. In mid-December I'd divided this script into two files, for the sake of order. The second one's right next to the first, in the same folder.\n\nIf the camera system starts the script, then Python looks for the second file in the script's own folder, and finds it. Everything's fine.\n\nThe alarm, though, fetches the script from outside, by its complete address. And then Python *doesn't* look in the neighbouring drawer. \"Second file? Don't know it.\" `ModuleNotFoundError`.\n\nSo: same script, same computer, and with one it works and with the other it doesn't. The cameras never stopped working, so nothing looked wrong.\n\n## A diligent worker\n\nThe alarm had a rule for failed messages: put it back in the queue, try again later. That's a good rule if the internet's down for ten minutes.\n\nBut this wasn't a disruption that passes. It'd never have worked, not on the ten-thousandth attempt either. The alarm noted each time: \"not delivered, will try again\". A diligent, patient, completely pointless worker.\n\nAnd nobody had told it: if it doesn't work *a hundred times in a row*, then it's something else.\n\n## What's different now\n\nThe bug was repaired quickly: both sides are now told where the second drawer is.\n\nWhat's more important is that it can't happen so *quietly* again:\n\n- **It counts.** How many times in a row did it not work, and when was the last time it did? This is on the disk, so that a restart doesn't make it forget.\n- **It says so plainly.** If I ask for its status, I no longer get \"queue: 1\", but, in essence: *if the power failed now, you'd hear nothing on your phone. The siren would still sound.*\n- **It writes once a week.** \"Test, everything's in order.\" By exactly the same route as a real alarm.\n\nThe last one's my favourite, since it turns the logic round. Up to now, silence meant \"all's well\". Now, silence on the day of the test means: something's wrong. A message that *fails to come* can also be an alarm. It needs only one thing: that I notice it's missing. On this point the technology's relying on me, which I regard as brave.\n\nThe first of the scheduled ones hadn't gone out yet when I wrote this. I built six broken versions, and all six were caught.\n\n## The gap that remains\n\nIf the route's dead, then a message saying so can't arrive on it either. You can't get round that with cleverness, only with a *second* route. That's why there's a siren, and it doesn't depend on any of this.\n\nSmoke detectors do it better, incidentally. When the battery's running low, they don't send an email. They beep, in the middle of the night, until you hate them.\n\nI used to think that was bad design.\n"
+}

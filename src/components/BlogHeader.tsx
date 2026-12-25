@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Shield, Github, Sun, Moon, Linkedin, Facebook, Twitter, Mail, Menu, X } from "lucide-react";
+import { Shield, Github, Sun, Moon, Linkedin, Facebook, Mail, Menu, X } from "lucide-react";
 import { Link, NavLink } from "react-router-dom";
 import { useTheme } from "@/hooks/use-theme";
 
@@ -17,7 +17,6 @@ const navLinks = [
 const socialLinks = [
   { href: "https://www.linkedin.com/in/juri-buora/", icon: Linkedin, label: "LinkedIn" },
   { href: "https://www.facebook.com/Juri.Buora", icon: Facebook, label: "Facebook" },
-  { href: "https://x.com/JBuora", icon: Twitter, label: "Twitter/X" },
   { href: "https://github.com/JuriBuora", icon: Github, label: "GitHub" },
   { href: "mailto:juribuora@gmail.com", icon: Mail, label: "Email" },
 ];

@@ -1,6 +1,25 @@
 {
   "posts": [
     {
+      "day": 318,
+      "title": "Found Out My Alarm Had Failed to Reach Me 1,765 Times",
+      "summary": "For eight days my power-cut alarm couldn't send a single message to my phone. It knew. It just had no way of telling me, because the way of telling me was what was broken.",
+      "date": "2026-12-25",
+      "url": "https://juribuora.github.io/blog/2026/12/25/day-318.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "incidentresponse",
+        "monitoring",
+        "alerting",
+        "python",
+        "learningprocess"
+      ],
+      "slug": "day-318",
+      "sourcePath": "Blog/_posts/2026-12-25-day-318.md",
+      "contentPath": "/generated/posts/blog/318.json"
+    },
+    {
       "day": 317,
       "title": "Found Out Why My Emails Looked Like Forgeries: Technically, They Were",
       "summary": "I'd learned about email authentication from phishing examples. Then I checked a project of my own, and the suspicious sender in the report was me.",
@@ -7352,6 +7371,7 @@
     "aios",
     "aisecurity",
     "alertfatigue",
+    "alerting",
     "alerttriage",
     "api",
     "applicationsecurity",
