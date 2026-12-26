@@ -207,6 +207,7 @@ export type DoingUi = {
   contact: string;
   seeProjects: string;
   pdf: string;
+  pdfHref: string;
   plainA: string;
   plainLink: string;
   plainB: string;
@@ -232,6 +233,7 @@ export const doingUi: Record<Lang, DoingUi> = {
     contact: "Get in touch",
     seeProjects: "See the projects",
     pdf: "One-page PDF",
+    pdfHref: "/juri-buora-one-pager.pdf",
     plainA: "Not in tech?",
     plainLink: "Read it in plain words",
     plainB: ", in English or Italian.",
@@ -254,7 +256,8 @@ export const doingUi: Record<Lang, DoingUi> = {
     lead: "Sei progetti veri, ciascuno in poche frasi: cosa fa, cosa è andato storto e come so che funziona. Costruisco con strumenti AI. Cosa costruire e cosa conta come prova lo decido io.",
     contact: "Scrivimi",
     seeProjects: "Vedi i progetti",
-    pdf: "PDF di una pagina (in inglese)",
+    pdf: "PDF di una pagina",
+    pdfHref: "/juri-buora-one-pager-it.pdf",
     plainA: "Non sei del settore?",
     plainLink: "Leggilo in parole semplici",
     plainB: ".",

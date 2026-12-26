@@ -16,6 +16,7 @@ import plainPageSrc from "../pages/PlainWordsPage.tsx?raw";
 import aboutPageSrc from "../pages/AboutPage.tsx?raw";
 import ogSrc from "../../scripts/assets/og.html?raw";
 import onePagerSrc from "../../scripts/assets/one-pager.html?raw";
+import onePagerItSrc from "../../scripts/assets/one-pager-it.html?raw";
 import chartSrc from "../components/workstation/ActivityChart.tsx?raw";
 import stackSrc from "../components/workstation/ArchitectureStack.tsx?raw";
 import { caseStudies, stats, weeklyCommits, weeklyCommitsTotal } from "./workstation";
@@ -46,12 +47,24 @@ describe("workstation page content", () => {
     }
   });
 
+  it("the Italian PDF carries the same contacts, numbers and structure as the English one", () => {
+    const contact = (html: string) => html.match(/<p class="contact">(.*?)<\/p>/)?.[1];
+    const numbers = (html: string) => (html.slice(html.indexOf("<body>")).replace(/<[^>]+>/g, " ").match(/\d+/g) ?? []).sort();
+    const tags = (html: string) => html.slice(html.indexOf("<body>")).match(/<(h1|h2|h3|p|li)\b/g);
+    expect(contact(onePagerSrc)).toBeTruthy();
+    expect(contact(onePagerItSrc)).toBe(contact(onePagerSrc));
+    expect(numbers(onePagerItSrc)).toEqual(numbers(onePagerSrc));
+    expect(tags(onePagerItSrc)).toEqual(tags(onePagerSrc));
+    expect(doingUi.it.pdfHref).toBe("/juri-buora-one-pager-it.pdf");
+    expect(doingUi.en.pdfHref).toBe("/juri-buora-one-pager.pdf");
+  });
+
   it("every stat carries a source", () => {
     for (const s of stats) expect(s.source.length).toBeGreaterThan(10);
   });
 
   it("source files contain nothing private", () => {
-    const files = { dataSrc, projectsSrc, pageSrc, projectPageSrc, chartSrc, stackSrc, doingSrc, doingPageSrc, visualsSrc, ogSrc, onePagerSrc, plainSrc, plainPageSrc, plainRolesSrc, plainRolePageSrc, doingItSrc, plainRoleMoreSrc, aboutPageSrc };
+    const files = { dataSrc, projectsSrc, pageSrc, projectPageSrc, chartSrc, stackSrc, doingSrc, doingPageSrc, visualsSrc, ogSrc, onePagerSrc, onePagerItSrc, plainSrc, plainPageSrc, plainRolesSrc, plainRolePageSrc, doingItSrc, plainRoleMoreSrc, aboutPageSrc };
     for (const [name, text] of Object.entries(files)) {
       expect({ name, hits: scrub(text) }).toEqual({ name, hits: [] });
     }

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8" />
+<title>Juri Buora — una pagina</title>
+<style>
+  @page { size: A4; margin: 14mm 15mm; }
+  * { box-sizing: border-box; margin: 0; }
+  body { font-family: -apple-system, "SF Pro Text", "Helvetica Neue", Arial, sans-serif; color: #14181f; font-size: 9.6pt; line-height: 1.42; }
+  h1 { font-size: 25pt; letter-spacing: -0.02em; font-weight: 650; }
+  .role { color: #1a7f3c; font-weight: 600; margin-top: 1mm; font-size: 11pt; }
+  .contact { margin-top: 2mm; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 8.2pt; color: #4b5563; }
+  .summary { margin-top: 4mm; font-size: 10.4pt; max-width: 170mm; }
+  .where { margin-top: 2.5mm; max-width: 170mm; color: #374151; }
+  .nums { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 5mm; }
+  .nums div { border: 0.3mm solid #d9dee5; border-radius: 2.5mm; padding: 2.6mm 3mm; }
+  .nums strong { display: block; font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 15pt; color: #1a7f3c; }
+  .nums span { font-size: 7.8pt; color: #4b5563; }
+  h2 { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 7.8pt; letter-spacing: 0.16em; text-transform: uppercase; color: #1a7f3c; margin: 5.5mm 0 2mm; }
+  .work { display: grid; grid-template-columns: 1fr 1fr; gap: 2.6mm 6mm; }
+  .work h3 { font-size: 10pt; font-weight: 650; }
+  .work p { color: #374151; }
+  .cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5mm; }
+  .cols h3 { font-size: 9.6pt; font-weight: 650; margin-bottom: 0.8mm; }
+  .cols p, li { color: #374151; }
+  ul { padding-left: 4mm; }
+  .scope { margin-top: 5mm; border-top: 0.3mm solid #d9dee5; padding-top: 2.5mm; font-size: 8pt; color: #4b5563; }
+</style>
+<body>
+  <h1>Juri Buora</h1>
+  <p class="role">Sicurezza, automazione e AI · cerco il mio primo lavoro nell’IT</p>
+  <p class="contact">juribuora@gmail.com · juribuora.com · linkedin.com/in/juri-buora · github.com/JuriBuora</p>
+
+  <p class="summary">I computer mi piacciono da sempre, e adesso studio sicurezza informatica sul serio e ne scrivo ogni giorno in pubblico. Cerco il mio primo lavoro nell’IT: sicurezza, automazione, oppure costruire e sistemare software con l’aiuto dell’AI. Io pianifico e scelgo le funzioni, l’AI costruisce una versione che funziona, e io la provo a fondo. Prima di questo: ristoranti e bar in Italia, a Londra, Perth, Maiorca, in Florida e a Sydney, poi due anni sugli impianti di perforazione in Australia Occidentale.</p>
+  <p class="where"><strong>Dove:</strong> vivo in Italia. Da remoto, in sede nella zona di Ferrara (Mesola, Ostellato, Bando e dintorni), o all’estero per il lavoro giusto. Cittadino italiano e australiano: non mi serve un visto per lavorare nell’UE o in Australia.</p>
+
+  <h2>Alcuni lavori · al 25 novembre 2026</h2>
+  <div class="work">
+    <div><h3>Un assistente AI personale su Ubuntu Linux</h3><p>Ho spostato Hermes, l’assistente open source di Nous Research, da un portatile a un server sempre acceso, e ho aggiunto le mie estensioni. Controllato il 25 novembre: acceso, vivo e nella versione giusta. Per qualche lavoro serve ancora il portatile.</p></div>
+    <div><h3>WhatsApp e Google Calendar</h3><p>Trasforma gli appuntamenti presi in chat in eventi sul calendario. L’AI capisce la conversazione, del normale codice controlla chi, quando e se qualcuno ha detto di no, poi l’evento salvato viene riletto. 15 chat inventate su 15 capite bene; 125 test automatici.</p></div>
+    <div><h3>Registrazioni che si controllano da sole</h3><p>Un server a casa registra le telecamere di sicurezza. Ogni ora un secondo programma riproduce fino in fondo una registrazione recente di ognuna, così un file rotto si scopre prima che serva. È un controllo a campione, non una garanzia su tutto l’archivio.</p></div>
+    <div><h3>Una casa che prima chiede</h3><p>Riscaldamento con Home Assistant: prima di accendersi mi manda una domanda sul telefono, e nessuna risposta vuol dire no. Il server sveglia il portatile per i lavori pesanti, al massimo tre volte all’ora.</p></div>
+    <div><h3>WebCheckup e lavori per altri</h3><p>Controlli dei siti di piccole attività, con risultati che il titolare può verificare. Il sito dell’azienda agricola di mia sorella, costruito e curato da me. Uno studio in 37 sezioni per sostituire due vecchi database, e un nuovo file per le ore di lavoro.</p></div>
+    <div><h3>Sicurezza</h3><p>Le revisioni di un mio strumento per il browser hanno trovato cinque modi per aggirarne le protezioni: sono tutti chiusi e il rapporto è pubblico. Ho attaccato il mio stesso chatbot con prove ripetute. Un elenco di 34 modi in cui le cose si rompono. Laboratori che chiunque può rifare.</p></div>
+  </div>
+
+  <h2>Cosa porto</h2>
+  <div class="cols">
+    <div><h3>Sicurezza</h3><p>Basi di web e reti (TLS, header, SSRF, DNS), privilegi minimi, pratica con regole di rilevamento in KQL, laboratori Linux e SQL, e rapporti che si capiscono.</p></div>
+    <div><h3>Gestione dell’AI</h3><p>Ubuntu, systemd, servizi collegati tramite API, filtri su quello che un’AI manda fuori, e prove sul risultato invece che sulla promessa.</p></div>
+    <div><h3>Sviluppo</h3><p>Python, FFmpeg, Home Assistant, Git, React/TypeScript, SQL, Docker e GitHub Actions. Italiano e inglese.</p></div>
+  </div>
+
+  <h2>Come lavoro</h2>
+  <ul>
+    <li>Prima di costruire mi chiedo cosa può andare storto, e metto la serratura sulla porta che si usa davvero.</li>
+    <li>Controllo cosa sta girando davvero, non cosa dicono le impostazioni, e riporto anche i numeri che non mi fanno fare bella figura.</li>
+    <li>Lascio appunti con cui chiunque può continuare: cosa è fatto, cosa manca e il prossimo passo.</li>
+  </ul>
+
+  <p class="scope">Per chiarezza: sono progetti miei, fatti da solo e con strumenti di programmazione AI. Non è come avere esperienza nel reparto IT di un’azienda, e Hermes non l’ho scritto io. Mostro volentieri tutto dal vivo. Le storie complete: juribuora.com/portfolio (in inglese) · In italiano: juribuora.com/what-im-doing</p>
+</body>
+</html>

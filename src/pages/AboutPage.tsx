@@ -274,6 +274,14 @@ const AboutPage = () => {
               One-page PDF
               <ExternalLink className="w-4 h-4" />
             </a>
+            <a
+              href="/juri-buora-one-pager-it.pdf"
+              hrefLang="it"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-border text-foreground text-sm font-medium hover:bg-secondary transition-colors"
+            >
+              <span lang="it">PDF in italiano</span>
+              <ExternalLink className="w-4 h-4" />
+            </a>
           </div>
         </div>
       </section>

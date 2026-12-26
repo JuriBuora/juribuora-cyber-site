@@ -58,7 +58,7 @@ const WhatImDoingPage = () => {
                 {ui.seeProjects} <ArrowRight className="h-4 w-4" />
               </a>
               <a
-                href="/juri-buora-one-pager.pdf"
+                href={ui.pdfHref}
                 className={`inline-flex items-center gap-2 rounded-full border border-border px-5 py-2.5 font-medium text-foreground hover:bg-secondary ${focus}`}
               >
                 <FileDown className="h-4 w-4" /> {ui.pdf}
