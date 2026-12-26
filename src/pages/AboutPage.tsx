@@ -50,10 +50,16 @@ const story: { title: string; body: ReactNode }[] = [
   {
     title: "What I’m looking for",
     body: (
-      <p>
-        A first job where I can learn from people who are good at this. I really like building things, and finding and
-        fixing bugs with AI’s help. Ethical hacking and red teaming are where I’d love to end up.
-      </p>
+      <>
+        <p>
+          A first job where I can learn from people who are good at this. I really like building things, and finding and
+          fixing bugs with AI’s help. Ethical hacking and red teaming are where I’d love to end up.
+        </p>
+        <p>
+          I’m based in Italy. I’d happily work remotely, on site near home, or move abroad for the right job. I’m an
+          Italian and Australian citizen, so I don’t need a visa to work in the EU or Australia.
+        </p>
+      </>
     ),
   },
   {
