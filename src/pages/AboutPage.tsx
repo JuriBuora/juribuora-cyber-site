@@ -18,9 +18,9 @@ const skills = [
 ];
 
 const certifications: { name: string; status: string; detail?: string; icon: string }[] = [
-  { name: "CompTIA Security+", status: "In Progress", icon: "🎯" },
-  { name: "TryHackMe Learning Paths", status: "Active", icon: "🔬" },
   { name: "Google Cybersecurity Certificate", status: "In Progress", detail: "Five courses finished", icon: "📋" },
+  { name: "TryHackMe Learning Paths", status: "Active", icon: "🔬" },
+  { name: "CompTIA Security+", status: "Paused", detail: "Started, on hold while I do the Google certificate", icon: "🎯" },
 ];
 
 const AboutPage = () => {
