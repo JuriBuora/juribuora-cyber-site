@@ -39,6 +39,11 @@ export const chapters: Chapter[] = [
         "value": "Open source",
         "label": "Hermes Agent, made by Nous Research",
         "source": "I didn't write the core program. The move, the extensions and the upkeep are mine"
+      },
+      {
+        "value": "15 seconds",
+        "label": "to switch to the new major version on 26 Dec 2026, after rehearsing it next to the old one",
+        "source": "Log of the switch on 26 December 2026. The rehearsal had found three faults caused by joining the two versions; all three were fixed first"
       }
     ],
     "slug": "hermes-ubuntu",

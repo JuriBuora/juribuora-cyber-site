@@ -34,6 +34,11 @@ export const chaptersIt: Record<string, ChapterText> = {
         "value": "Open source",
         "label": "Hermes Agent, creato da Nous Research",
         "source": "Il programma di base non l’ho scritto io. Il trasloco, le estensioni e la manutenzione sono miei"
+      },
+      {
+        "value": "15 secondi",
+        "label": "per passare alla nuova versione principale il 26 dic 2026, dopo averla provata accanto alla vecchia",
+        "source": "Registro del passaggio del 26 dicembre 2026. La prova aveva trovato tre guasti nati dall’unione delle due versioni, tutti corretti prima"
       }
     ],
     "reading": [

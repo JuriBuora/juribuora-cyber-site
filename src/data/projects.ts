@@ -61,6 +61,7 @@ export const projects: Project[] = [
   ],
   outcome: [
     "On 25 November 2026 all three answers were yes: the service was running, its last sign of life was fresh, and the files I picked out matched my originals.",
+    "On 26 December I moved it to the new major version. The original program was 53,810 changes ahead of my copy. I rehearsed the update next to the running version, fixed three faults it had caused, and then switched over in 15 seconds.",
     "I haven't measured how many hours a month it's available, so I don't quote a percentage.",
   ],
   learned: "You only find out what a program depends on when you move it.",
