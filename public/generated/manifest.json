@@ -1,6 +1,25 @@
 {
   "posts": [
     {
+      "day": 319,
+      "title": "Put a Button on My Phone That Can Silence the Siren and Nothing Else",
+      "summary": "To switch off my alarm from my phone, the phone needs a key to my server. A phone can be left on a train. So I had a key made that opens exactly one drawer.",
+      "date": "2026-12-26",
+      "url": "https://juribuora.github.io/blog/2026/12/26/day-319.html",
+      "category": "blog",
+      "tags": [
+        "cybersecurity",
+        "ssh",
+        "leastprivilege",
+        "accesscontrol",
+        "linux",
+        "learningprocess"
+      ],
+      "slug": "day-319",
+      "sourcePath": "Blog/_posts/2026-12-26-day-319.md",
+      "contentPath": "/generated/posts/blog/319.json"
+    },
+    {
       "day": 318,
       "title": "Found Out My Alarm Had Failed to Reach Me 1,765 Times",
       "summary": "For eight days my power-cut alarm couldn't send a single message to my phone. It knew. It just had no way of telling me, because the way of telling me was what was broken.",
@@ -1758,8 +1777,8 @@
     },
     {
       "day": 225,
-      "title": "Sorted Everything I Own into Four Boxes, from Public to Please Never",
-      "summary": "You can't protect what you don't know you have, and you can't protect everything equally. Asset classification from the Google certificate, tried out on my own desk.",
+      "title": "Sorting Everything We Own into Four Boxes, from Public to Please Never",
+      "summary": "You can't protect what you don't know you have, and you can't protect everything equally. Asset classification from the Google certificate, with an experiment for a sheet of paper at home.",
       "date": "2026-09-13",
       "url": "https://juribuora.github.io/blog/2026/09/13/day-225.html",
       "category": "blog",

@@ -1,0 +1,18 @@
+{
+  "day": 319,
+  "title": "Put a Button on My Phone That Can Silence the Siren and Nothing Else",
+  "date": "2026-12-26",
+  "url": "https://juribuora.github.io/blog/2026/12/26/day-319.html",
+  "category": "blog",
+  "tags": [
+    "cybersecurity",
+    "ssh",
+    "leastprivilege",
+    "accesscontrol",
+    "linux",
+    "learningprocess"
+  ],
+  "slug": "day-319",
+  "sourcePath": "Blog/_posts/2026-12-26-day-319.md",
+  "content": "There are car keys for valets. You hand them over at the restaurant, and they can start the car and open the driver's door. The boot and the glove compartment stay shut.\n\nI think that's one of the most sensible inventions there is. You're not saying \"I don't trust you\". You're saying \"this is what you need\".\n\nI needed something like that for my phone.\n\n## Loud\n\nI've got a siren at home that howls when the power goes off. It does this well. When everyone's awake and has understood, it'd be nice to be able to turn it off without having to look for a laptop first. A button on the phone: *quiet, please.*\n\nThe siren's controlled by a small server. For the phone to be able to tell it something, it has to get in, by **SSH**, the usual way of working on a server from a distance. For this you need a key.\n\nAnd a normal key to a server is a key to *everything*. Read files, delete, install. On a phone. Which could be left lying on a beach.\n\n## A key with one line\n\nBut for each key you can write in the server's list what it's good for. Mine looks like this:\n\n```\nrestrict,command=\"/path/to/silence-script\" ssh-ed25519 AAAA... phone\n```\n\n`command=` means: whoever comes with this key, run *this program*. No matter what they ask for. `restrict` switches off all the extras: no command line, no tunnels to somewhere else.\n\nWhat's nice about it is that the *server* sets the limits. The phone can be stolen, hacked, or sat on. It may ask for whatever it likes. It always gets the same answer.\n\nIt's like a waiter who brings you a glass of water whatever you order.\n\n## I ordered something else\n\nBefore I trusted it, I tried it out with a disposable key. I asked for this:\n\n`id; cat /etc/shadow`\n\nIn plain words: *Who am I here, and please show me the file with the passwords.*\n\nThe answer: the siren's been silenced. (It hadn't been on.) A glass of water.\n\nThen I asked for a normal command line. Refused. After that I destroyed the test key and entered the real one.\n\n## The program behind it\n\nThe strictest key's no use if the drawer has a hole in the back. So I looked closely at what this one program can do. It turns off the siren that's howling *now*. It doesn't switch off the alarm. At the next power cut it'll howl again.\n\nAnd if nothing's howling at the moment, nothing happens. That's important, otherwise you could press it in advance, \"to be on the safe side\", and the next alarm would be silent. It also writes down each time that somebody pressed.\n\n## What I accept\n\nAnyone who gets into my unlocked phone can silence my siren. Yes. But that's all they can do there with this key. I can live with this burglar.\n\nMy *other* keys, those for working, still open everything. They have to be looked after separately. And attackers like to leave a key of their own in such lists, so that they can come back. Since I've known what each line in mine is for, a strange one would catch my eye.\n\nFrom the phone it works, with no siren sounding. I haven't tried it in a real power cut yet.\n\nI'd always thought that access was a yes-or-no question. In or out. But most of the time the right answer is: \"Yes, for that.\"\n\nAnd with that one I could hand over half my keys without losing any sleep.\n"
+}

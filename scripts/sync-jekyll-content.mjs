@@ -193,8 +193,14 @@ async function fetchText(url) {
   return response.text();
 }
 
-async function listSourceFiles() {
-  const apiUrl = `https://api.github.com/repos/${UPSTREAM.repo}/git/trees/${UPSTREAM.branch}?recursive=1`;
+async function latestCommit() {
+  const { sha } = await fetchJson(`https://api.github.com/repos/${UPSTREAM.repo}/commits/${UPSTREAM.branch}`);
+  if (!sha) throw new Error(`No commit found for ${UPSTREAM.repo}@${UPSTREAM.branch}`);
+  return sha;
+}
+
+async function listSourceFiles(commit) {
+  const apiUrl = `https://api.github.com/repos/${UPSTREAM.repo}/git/trees/${commit}?recursive=1`;
   const payload = await fetchJson(apiUrl);
   const tree = Array.isArray(payload.tree) ? payload.tree : [];
 
@@ -222,7 +228,10 @@ function buildSummary(post) {
 }
 
 async function buildSnapshot() {
-  const files = await listSourceFiles();
+  // Read by commit: raw.githubusercontent.com caches branch URLs for five minutes,
+  // so a build right after a push would publish the old text.
+  const commit = await latestCommit();
+  const files = await listSourceFiles(commit);
   const collected = [];
   const today = releaseDay();
   const heldBack = [];
@@ -233,7 +242,7 @@ async function buildSnapshot() {
 
     const filename = path.posix.basename(file.path);
     const markdown = await fetchText(
-      `https://raw.githubusercontent.com/${UPSTREAM.repo}/${UPSTREAM.branch}/${file.path}`,
+      `https://raw.githubusercontent.com/${UPSTREAM.repo}/${commit}/${file.path}`,
     );
 
     const frontMatter = parseFrontMatter(markdown);
