@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import BlogHeader from "@/components/BlogHeader";
 import BlogFooter from "@/components/BlogFooter";
 import ScrollToTop from "@/components/ScrollToTop";
@@ -6,6 +7,65 @@ import { Link } from "react-router-dom";
 import { usePageTitle } from "@/hooks/usePageTitle";
 import { goalProgress } from "@/lib/goal";
 import { usePosts } from "@/hooks/usePosts";
+
+const linkClass = "text-primary underline underline-offset-4";
+
+const story: { title: string; body: ReactNode }[] = [
+  {
+    title: "What I do",
+    body: (
+      <>
+        <p>
+          I learn by building things and then finding out why they don’t work. At home I run a small Linux server with a{" "}
+          <Link to="/workstation/hermes-ubuntu" className={linkClass}>personal AI assistant</Link> on it. It answers
+          WhatsApp messages for me and saves what matters in my calendar. It took me far longer to get working than I
+          expected, and I learned more from that than from any course.
+        </p>
+        <p>
+          I also built the{" "}
+          <a href="https://www.aziendaagricolafarina.com/" target="_blank" rel="noopener noreferrer" className={linkClass}>
+            website for my sister’s farm business
+          </a>
+          , and{" "}
+          <a href="https://www.webcheckup.online" target="_blank" rel="noopener noreferrer" className={linkClass}>
+            WebCheckup
+          </a>
+          , which checks small businesses’ websites for problems. The rest is on{" "}
+          <Link to="/what-im-doing" className={linkClass}>what I’m doing</Link> and in the{" "}
+          <Link to="/portfolio" className={linkClass}>portfolio</Link>.
+        </p>
+      </>
+    ),
+  },
+  {
+    title: "How I work with AI",
+    body: (
+      <p>
+        I start with an idea and use AI to research what’s possible and what others are doing. Then I plan, choose the
+        features, and let AI build a working version. After that I test it thoroughly. “It says it worked” isn’t enough
+        for me; I want to see it working.
+      </p>
+    ),
+  },
+  {
+    title: "What I’m looking for",
+    body: (
+      <p>
+        A first job where I can learn from people who are good at this. I really like building things, and finding and
+        fixing bugs with AI’s help. Ethical hacking and red teaming are where I’d love to end up.
+      </p>
+    ),
+  },
+  {
+    title: "Before this",
+    body: (
+      <p>
+        Restaurants and bars in Italy, London, Perth, Mallorca, Florida and Sydney, then two years on drilling rigs in
+        Western Australia.
+      </p>
+    ),
+  },
+];
 
 const skills = [
   { category: "Networking", items: ["TCP/IP", "DNS", "HTTP/S", "Wireshark", "Nmap"] },
@@ -49,24 +109,24 @@ const AboutPage = () => {
             Juri Buora
           </h1>
           <p className="font-mono text-sm text-primary mb-4">
-            Linux, automation and security · early career
+            Security, automation and AI · looking for my first job in IT
           </p>
           <p className="text-muted-foreground leading-relaxed max-w-xl mx-auto">
-            I’m learning cybersecurity, and I write down how it’s going, every day, in words anyone can follow.
-            I’m looking for a first job in IT operations, automation or security.
+            I’ve always loved computers, and hacking and security have always fascinated me. For years I was too busy
+            with work to study them properly. Now I’m doing it, and this site is where I keep track.
           </p>
-          <p className="text-muted-foreground leading-relaxed max-w-xl mx-auto mt-4">
-            I also build things and keep them running: a personal AI assistant on a small Linux server, a calendar that
-            fills itself in from my chats, cameras that check their own recordings. The short version is on{" "}
-            <Link to="/what-im-doing" className="text-primary underline underline-offset-4">
-              what I'm doing
-            </Link>
-            ; the full stories are in the{" "}
-            <Link to="/portfolio" className="text-primary underline underline-offset-4">
-              portfolio
-            </Link>
-            .
-          </p>
+        </div>
+      </section>
+
+      {/* Story */}
+      <section className="border-b border-border">
+        <div className="container mx-auto px-4 py-12 max-w-3xl space-y-10">
+          {story.map((part) => (
+            <div key={part.title}>
+              <h2 className="text-xl font-bold text-foreground mb-3">{part.title}</h2>
+              <div className="space-y-4 text-muted-foreground leading-relaxed">{part.body}</div>
+            </div>
+          ))}
         </div>
       </section>
 

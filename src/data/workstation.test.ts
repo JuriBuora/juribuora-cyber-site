@@ -13,6 +13,7 @@ import plainRolesSrc from "./plainRoles.ts?raw";
 import plainRoleMoreSrc from "./plainRoleMore.ts?raw";
 import plainRolePageSrc from "../pages/PlainRolePage.tsx?raw";
 import plainPageSrc from "../pages/PlainWordsPage.tsx?raw";
+import aboutPageSrc from "../pages/AboutPage.tsx?raw";
 import ogSrc from "../../scripts/assets/og.html?raw";
 import onePagerSrc from "../../scripts/assets/one-pager.html?raw";
 import chartSrc from "../components/workstation/ActivityChart.tsx?raw";
@@ -35,8 +36,11 @@ describe("workstation page content", () => {
   it("the PDF and share image describe the same current role without stale headline counts", () => {
     expect(onePagerSrc).toContain("Nous Research");
     expect(onePagerSrc).toContain("25 November 2026");
+    expect(ogSrc).toMatch(/Linux, automation/);
+    const role = "Security, automation and AI · looking for my first job in IT";
+    expect(onePagerSrc).toContain(role);
+    expect(aboutPageSrc).toContain(role);
     for (const asset of [ogSrc, onePagerSrc]) {
-      expect(asset).toMatch(/Linux, automation/);
       expect(asset).not.toContain("243");
       expect(asset).not.toContain("1,364");
     }
@@ -47,7 +51,7 @@ describe("workstation page content", () => {
   });
 
   it("source files contain nothing private", () => {
-    const files = { dataSrc, projectsSrc, pageSrc, projectPageSrc, chartSrc, stackSrc, doingSrc, doingPageSrc, visualsSrc, ogSrc, onePagerSrc, plainSrc, plainPageSrc, plainRolesSrc, plainRolePageSrc, doingItSrc, plainRoleMoreSrc };
+    const files = { dataSrc, projectsSrc, pageSrc, projectPageSrc, chartSrc, stackSrc, doingSrc, doingPageSrc, visualsSrc, ogSrc, onePagerSrc, plainSrc, plainPageSrc, plainRolesSrc, plainRolePageSrc, doingItSrc, plainRoleMoreSrc, aboutPageSrc };
     for (const [name, text] of Object.entries(files)) {
       expect({ name, hits: scrub(text) }).toEqual({ name, hits: [] });
     }

@@ -44,9 +44,10 @@ const HeroSection = () => {
           <span className="text-primary text-glow">&amp;&nbsp;security</span>
         </h1>
         <p className="text-lg md:text-xl text-muted-foreground max-w-2xl mx-auto mb-8 leading-relaxed">
-          I’m learning cybersecurity and writing about it every day, in words anyone can follow.
-          At home I run a small Linux server with a personal AI assistant on it, which breaks
-          often enough to be a good teacher. I’m looking for a first job in IT operations, automation or security.
+          I’ve always loved computers, and now I’m properly studying security and writing about it every day.
+          At home I run a small Linux server with a personal AI assistant on it, which breaks often enough to be
+          a good teacher. I’m looking for my first job in IT: security, automation, or building and fixing
+          software with the help of AI.
         </p>
         <div className="mb-8 flex flex-wrap justify-center gap-4 text-sm">
           <Link to="/portfolio" className="rounded-full bg-primary px-5 py-2.5 font-medium text-primary-foreground hover:opacity-90 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring">See what I’ve built</Link>

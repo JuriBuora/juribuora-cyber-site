@@ -206,7 +206,7 @@ const WorkstationPage = () => {
         <section aria-labelledby="contact" className="border border-border bg-card p-6 text-center">
           <h2 id="contact" className="text-xl font-bold text-card-foreground">Want to see it running?</h2>
           <p className="mx-auto mt-2 max-w-lg text-sm leading-relaxed text-muted-foreground">
-            I’m looking for a first job in IT operations, automation or security. I’ll gladly show you any of this live,
+            I’m looking for my first job in IT: security, automation, or building and fixing software with the help of AI. I’ll gladly show you any of this live,
             including the parts that broke.
           </p>
           <div className="mt-5 flex flex-wrap justify-center gap-3 text-sm">

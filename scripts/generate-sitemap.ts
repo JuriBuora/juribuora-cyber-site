@@ -169,7 +169,7 @@ async function generateRouteShells(outDir: string, manifest: GeneratedManifest):
     {
       routePath: "/about",
       title: "About — Juri Buora",
-      description: "Who I am, what I'm studying and what I work with. I'm looking for a first job in IT operations, automation or security.",
+      description: "Who I am, what I build and how I work with AI. I'm looking for my first job in IT: security, automation, or building and fixing software.",
     },
     {
       routePath: "/portfolio",
