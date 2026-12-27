@@ -5,6 +5,11 @@ const GAP = 8;
 const HEIGHT = 140;
 const WIDTH = weeklyCommits.length * (BAR_W + GAP) - GAP;
 
+/** The week each month starts in, so a label sits under its own bars. */
+const MONTHS = [
+  ["Jul", "W27"], ["Aug", "W31"], ["Sep", "W36"], ["Oct", "W40"], ["Nov", "W45"], ["Dec", "W49"],
+].map(([label, week]) => ({ label, left: (weeklyCommits.findIndex((w) => w.week === week) * (BAR_W + GAP) * 100) / WIDTH }));
+
 const ActivityChart = () => {
   const max = Math.max(...weeklyCommits.map((w) => w.commits));
   const peak = weeklyCommits.find((w) => w.commits === max);
@@ -44,13 +49,10 @@ const ActivityChart = () => {
         })}
       </svg>
 
-      <div className="mt-2 flex justify-between font-mono text-[11px] text-muted-foreground">
-        <span>Jul</span>
-        <span>Aug</span>
-        <span>Sep</span>
-        <span>Oct</span>
-        <span>Nov</span>
-        <span>Dec</span>
+      <div className="relative mt-2 h-4 font-mono text-[11px] text-muted-foreground">
+        {MONTHS.map(({ label, left }) => (
+          <span key={label} className="absolute" style={{ left: `${left}%` }}>{label}</span>
+        ))}
       </div>
       <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
         Peak week: {max} commits ({peak?.week}). The quiet weeks are real; the chart is not smoothed.
