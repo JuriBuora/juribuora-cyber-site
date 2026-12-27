@@ -1,4 +1,5 @@
 import { existsSync } from "node:fs";
+import { fetchWithRetry } from "./fetch-retry.mjs";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { isReleased, releaseDay } from "./release-date.mjs";
@@ -178,7 +179,7 @@ function jekyllUrlFor(date, filename, urlPrefix, customSlug) {
 }
 
 async function fetchJson(url) {
-  const response = await fetch(url, { headers: githubHeaders });
+  const response = await fetchWithRetry(url, { headers: githubHeaders });
   if (!response.ok) {
     throw new Error(`GitHub request failed (${response.status}) for ${url}`);
   }
@@ -186,7 +187,7 @@ async function fetchJson(url) {
 }
 
 async function fetchText(url) {
-  const response = await fetch(url, { headers: githubHeaders });
+  const response = await fetchWithRetry(url, { headers: githubHeaders });
   if (!response.ok) {
     throw new Error(`GitHub request failed (${response.status}) for ${url}`);
   }
@@ -400,6 +401,12 @@ async function main() {
       existsSync(GENERATED_POSTS_DIR);
 
     if (hasFallbackSnapshot) {
+      // The snapshot in git can be days old. Publishing it would take newer posts offline.
+      if (process.env.CI) {
+        console.error(`[sync] Refresh failed, so nothing is published and the live site stays as it is: ${error.message}`);
+        process.exitCode = 1;
+        return;
+      }
       console.warn(`[sync] Refresh failed; using existing snapshot instead: ${(error).message}`);
       return;
     }

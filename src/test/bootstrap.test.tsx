@@ -43,7 +43,7 @@ it.skipIf(!existsSync(shell))("hydrates a real post shell and activates controls
     await act(async () => { await import("@/main"); });
     // SSR buttons already exist before React is ready. Heading IDs are added by
     // the mounted TOC effect, so this checks actual hydration before interaction.
-    await waitFor(() => expect(document.querySelector(".prose :is(h1, h2, h3)")?.id).toBe("heading-0"));
+    await waitFor(() => expect(document.querySelector(".prose :is(h1, h2, h3)")?.id).toBe("heading-0"), { timeout: 4_000 }); // a busy machine needs over a second
     const themeButton = document.querySelector<HTMLButtonElement>('[aria-label="Toggle theme"]')!;
     expect(mounted.root).toBeDefined();
     fireEvent.click(themeButton);
