@@ -15,6 +15,7 @@ import { pathToFileURL } from "node:url";
 import react from "@vitejs/plugin-react-swc";
 import { plainRoles } from "../src/data/plainRoles";
 import { projects } from "../src/data/projects";
+import { structuredData, structuredDataTag } from "./structured-data";
 
 const SITE = "https://juribuora.com";
 const MANIFEST_PATH = path.resolve("public/generated/manifest.json");
@@ -38,6 +39,7 @@ type GeneratedManifest = {
 type RouteShell = {
   routePath: string;
   canonicalPath?: string;
+  published?: string;
   title: string;
   description: string;
   /** Share image path under the site root; defaults to the site-wide image. */
@@ -208,16 +210,19 @@ async function generateRouteShells(outDir: string, manifest: GeneratedManifest):
     })),
     ...manifest.posts.map((post) => ({
       routePath: `/${post.category}/${post.day}`,
+      published: post.date,
       title: `${post.title} — Juri Buora`,
       description: post.summary || `${post.title}, from Juri Buora's cybersecurity diary.`,
     })),
     ...manifest.labs.map((post) => ({
       routePath: `/${post.category}/${post.day}`,
+      published: post.date,
       title: `${post.title} — Juri Buora`,
       description: post.summary || `${post.title}, from Juri Buora's cybersecurity diary.`,
     })),
     ...[...(manifest.portfolio ?? []), ...(manifest.reports ?? [])].map((post) => ({
       routePath: `/${post.category}/${post.day}`,
+      published: post.date,
       title: `${post.title} — Juri Buora`,
       description: post.summary || `Read "${post.title}", from Juri Buora's cybersecurity portfolio.`,
     })),
@@ -252,7 +257,13 @@ async function generateRouteShells(outDir: string, manifest: GeneratedManifest):
         route.title,
         route.description,
         route.image,
-      ).replace('<div id="root"></div>', () => `<div id="root" data-prerendered-path="${escapeHtml(route.routePath)}">${body}</div>`);
+      ).replace("</head>", () => `${structuredDataTag(structuredData({
+        routePath: route.routePath,
+        url: pageUrl(route.canonicalPath ?? route.routePath),
+        title: route.title.replace(/ — Juri Buora$/, ""),
+        description: metaDescription(route.description),
+        published: route.published,
+      }))}</head>`).replace('<div id="root"></div>', () => `<div id="root" data-prerendered-path="${escapeHtml(route.routePath)}">${body}</div>`);
       if (routeHtml === rootHtml || !rootHtml.includes('<div id="root"></div>')) {
         throw new Error("Missing root placeholder in Vite HTML template");
       }

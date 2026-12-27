@@ -5,7 +5,7 @@
  * test in workstation.test.ts enforces that.
  */
 
-export const asOf = "30 Sep 2026";
+export const asOf = "27 Dec 2026";
 
 export type Stat = {
   value: string;
@@ -15,33 +15,33 @@ export type Stat = {
 
 export const stats: Stat[] = [
   {
-    value: "1,364",
-    label: "saved changes (commits) in 13 weeks",
-    source: "git rev-list --count HEAD, private workstation repo, 28 Jun – 30 Sep 2026",
+    value: "2,705",
+    label: "saved changes (commits) in 26 weeks",
+    source: "git log HEAD counted by day written, private workstation repo, 28 Jun – 26 Dec 2026; a few percent are automatic daily tidy-ups",
   },
   {
-    value: "34",
+    value: "35",
     label: "ways things break, on my checklist",
     source: "numbered rows in the foresight skill catalogue",
   },
   {
     value: "100+",
     label: "written recipes my AI assistants can follow",
-    source: "entries in the git-tracked skills library (own work plus vetted third-party)",
+    source: "folders in the shared skills library (own work plus vetted third-party)",
   },
   {
-    value: "9",
+    value: "22",
     label: "extensions I added to my assistant",
     source: "custom plugin folders in the gateway's user plugin directory",
   },
   {
-    value: "500+",
+    value: "1,000",
     label: "handover notes, so work can stop and go on",
-    source: "files in the workstation repo's handoff/ folder",
+    source: "1,005 Markdown notes at the top of the workstation repo's handoff/ folder",
   },
 ];
 
-/** Weekly commit counts in the workstation repo, ISO weeks 26–40 of 2026. */
+/** Weekly commit counts in the workstation repo, ISO weeks 26–52 of 2026 (week 52 up to Saturday 26 December). */
 export const weeklyCommits: { week: string; commits: number }[] = [
   { week: "W26", commits: 5 },
   { week: "W27", commits: 192 },
@@ -56,11 +56,23 @@ export const weeklyCommits: { week: string; commits: number }[] = [
   { week: "W36", commits: 4 },
   { week: "W37", commits: 16 },
   { week: "W38", commits: 80 },
-  { week: "W39", commits: 115 },
-  { week: "W40", commits: 21 },
+  { week: "W39", commits: 180 },
+  { week: "W40", commits: 194 },
+  { week: "W41", commits: 59 },
+  { week: "W42", commits: 64 },
+  { week: "W43", commits: 209 },
+  { week: "W44", commits: 155 },
+  { week: "W45", commits: 100 },
+  { week: "W46", commits: 127 },
+  { week: "W47", commits: 71 },
+  { week: "W48", commits: 152 },
+  { week: "W49", commits: 69 },
+  { week: "W50", commits: 7 },
+  { week: "W51", commits: 4 },
+  { week: "W52", commits: 86 },
 ];
 
-export const weeklyCommitsTotal = 1364;
+export const weeklyCommitsTotal = 2705;
 
 export type Layer = {
   name: string;

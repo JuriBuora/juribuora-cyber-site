@@ -44,6 +44,7 @@ describe("workstation page content", () => {
     for (const asset of [ogSrc, onePagerSrc]) {
       expect(asset).not.toContain("243");
       expect(asset).not.toContain("1,364");
+      expect(asset).not.toContain("2,705");
     }
   });
 

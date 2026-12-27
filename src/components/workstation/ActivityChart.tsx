@@ -1,4 +1,4 @@
-import { asOf, weeklyCommits, weeklyCommitsTotal } from "@/data/workstation";
+import { weeklyCommits, weeklyCommitsTotal } from "@/data/workstation";
 
 const BAR_W = 20;
 const GAP = 8;
@@ -14,7 +14,7 @@ const ActivityChart = () => {
       <figcaption className="flex flex-wrap items-baseline justify-between gap-2">
         <span className="font-mono text-xs uppercase tracking-[0.24em] text-primary">Commits per week</span>
         <span className="font-mono text-xs text-muted-foreground">
-          {weeklyCommitsTotal.toLocaleString("en-GB")} total · W26–W40 2026 · as of {asOf}
+          {weeklyCommitsTotal.toLocaleString("en-GB")} total · W26–W52 2026 · up to 26 Dec
         </span>
       </figcaption>
 
@@ -22,7 +22,7 @@ const ActivityChart = () => {
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         className="mt-5 h-40 w-full"
         role="img"
-        aria-label={`Bar chart of weekly commits from week 26 to week 40 of 2026. Peak week ${peak?.week} with ${max} commits. Total ${weeklyCommitsTotal}.`}
+        aria-label={`Bar chart of weekly commits from week 26 to week 52 of 2026. Peak week ${peak?.week} with ${max} commits. Total ${weeklyCommitsTotal}.`}
         preserveAspectRatio="none"
       >
         <line x1="0" x2={WIDTH} y1={HEIGHT - 0.5} y2={HEIGHT - 0.5} className="stroke-border" strokeWidth="1" />
@@ -48,6 +48,9 @@ const ActivityChart = () => {
         <span>Jul</span>
         <span>Aug</span>
         <span>Sep</span>
+        <span>Oct</span>
+        <span>Nov</span>
+        <span>Dec</span>
       </div>
       <p className="mt-4 text-xs leading-relaxed text-muted-foreground">
         Peak week: {max} commits ({peak?.week}). The quiet weeks are real; the chart is not smoothed.

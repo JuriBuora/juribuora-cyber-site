@@ -5,7 +5,7 @@ const tone: Record<ProjectStatus, string> = {
   evaluating: "border-border bg-secondary text-secondary-foreground",
   paused: "border-border bg-secondary text-secondary-foreground",
   retired: "border-border bg-muted text-muted-foreground",
-  rejected: "border-destructive/40 bg-destructive/10 text-destructive",
+  rejected: "border-destructive/40 bg-destructive/10 text-red-700 dark:text-red-300",
 };
 
 const StatusBadge = ({ status }: { status: ProjectStatus }) => (

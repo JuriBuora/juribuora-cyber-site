@@ -45,7 +45,7 @@ export const projects: Project[] = [
   "slug": "hermes-ubuntu",
   name: "Moving my AI assistant to a server that never sleeps",
   "status": "active",
-  "period": "Reviewed 25 Nov 2026",
+  "period": "Oct 2026 – now",
   tagline: "Hermes, my personal AI assistant, lived on my laptop and slept whenever the laptop did. I moved it to a small Linux server at home.",
   why: [
     "I write to Hermes from my phone, and it looks things up, keeps my calendar and does small jobs. That worked until I closed the laptop lid. An assistant that's asleep in a rucksack isn't much help.",
@@ -66,7 +66,7 @@ export const projects: Project[] = [
   ],
   learned: "You only find out what a program depends on when you move it.",
   evidence: [
-    "My notes from the check on 25 November, and the case study linked below.",
+    "My notes from the check on 25 November and from the update on 26 December, and the case study linked below.",
   ],
   "tags": [
     "Ubuntu",
@@ -278,7 +278,7 @@ export const projects: Project[] = [
       "An early second copy of the whole system was merged and deleted, after a search had shown that nothing was using it.",
     ],
     outcome: [
-      "In daily use. Between 28 June and 30 September 2026 I saved 1,364 changes, and there are more than 500 handover notes.",
+      "In daily use. Between 28 June and 26 December 2026 I saved 2,705 changes, and there are about 1,000 handover notes.",
       "I don't run after every new model. I only change something when I've measured a problem.",
     ],
     learned: "The models are the easy part. The hard part is having one place for the rules and one for the memory, and being willing to delete things.",
@@ -301,7 +301,7 @@ export const projects: Project[] = [
     ],
     what: [
       "The program runs at home and I reach it through chat apps, a control page and the command line.",
-      "By September 2026 I'd added nine extensions. With one I can switch the AI model in plain words, and it switches back by itself after the time I've given. Another passes a job on to Claude or Codex and sends me the result.",
+      "By December 2026 I'd added 22 extensions. With one I can switch the AI model in plain words, and it switches back by itself after the time I've given. Another passes a job on to Claude or Codex and sends me the result.",
       "The assistant can only suggest passing on a job. It starts when I send back a short code.",
       "It may read my personal documents when I ask it to. Before it changes anything in one, I see exactly what will be different and have to agree.",
     ],
@@ -368,13 +368,13 @@ export const projects: Project[] = [
     name: "Foresight: asking what could go wrong, before it does",
     status: "active",
     period: "Aug 2026 – now",
-    tagline: "A list of 34 ways things break, and a program that stops me if I try to finish without checking the ones that apply.",
+    tagline: "A list of 35 ways things break, and a program that stops me if I try to finish without checking the ones that apply.",
     why: [
       "A WhatsApp auto-reply assistant I run produced about a dozen defects over two days: a duplicated greeting, internal model details sent to a contact, assistant-sounding replies where a person was expected, a group chat silently skipped.",
       "Every defect was found by reading what real people had already received. I wanted to find the same failures at my desk instead.",
     ],
     what: [
-      "A list of 34 kinds of failure I keep meeting. Each has an example, marked as real or invented, and a way to notice it.",
+      "A list of 35 kinds of failure I keep meeting. Each has an example, marked as real or invented, and a way to notice it.",
       "For every risky change, a card: what could go wrong here, what prevents it, and the result of the check.",
       "If I change the code after the check, the program notices and the check no longer counts.",
       "If I try to finish without a card on something delicate, such as passwords, messages to people or anything that runs by itself, it stops me once.",
@@ -390,7 +390,7 @@ export const projects: Project[] = [
     learned: "Telling a machine to be careful is a hint. Making it impossible is a control.",
     evidence: [
       "the skill and its worked example in a private, version-controlled skills repository",
-      "the 34-row catalogue; failure counts from repeated trials",
+      "the 35-row catalogue; failure counts from repeated trials",
     ],
     tags: ["Risk analysis", "Change control", "Verification", "Defence in depth"],
     related: ["messaging-assistant", "hermes-gateway", "supervisor", "continuity"],
@@ -592,7 +592,7 @@ export const projects: Project[] = [
       "Assistants may improve their own instructions without asking me first. Every change is recorded, so I can see it and undo it.",
     ],
     outcome: [
-      "In use for every job. On 1 October 2026 there were more than 500 notes.",
+      "In use for every job. On 27 December 2026 there were about 1,000 notes.",
     ],
     learned: "If undoing is easy, you don't have to ask before every step.",
     evidence: [

@@ -346,7 +346,7 @@ const en: Record<string, ItemMore[]> = {
         "A change is saved with the names of the files it touched, never as “everything that changed”. Several workers share the same folders, and a blanket save picks up someone else’s half-finished work.",
         "For my personal documents the assistant can read when I ask. Any change is shown to me as a before-and-after and waits for my yes.",
       ],
-      facts: [{ value: "1,364", label: "recorded changes in 13 weeks" }],
+      facts: [{ value: "2,705", label: "recorded changes in 26 weeks" }],
       aside:
         "That rule comes from a real slip: one save swallowed another session’s unfinished note because two workers were sharing the same waiting area. At the end of every session a small script now lists unsaved files and unpublished work.",
     },
@@ -454,7 +454,7 @@ const en: Record<string, ItemMore[]> = {
         "Size is not the trigger. For logins, outgoing messages, schedules and publishing, even a one-line change is checked.",
       ],
       facts: [
-        { value: "34", label: "known ways things break" },
+        { value: "35", label: "known ways things break" },
         { value: "12", label: "people in the group chat that started it" },
       ],
       aside:
@@ -559,7 +559,7 @@ const en: Record<string, ItemMore[]> = {
         "Several workers and I change the same folders, so the record is also how I find out who changed what and when.",
         "Publishing this website is a recorded change too. If a release is wrong, the previous one is one command away.",
       ],
-      facts: [{ value: "1,364", label: "recorded changes in 13 weeks" }],
+      facts: [{ value: "2,705", label: "recorded changes in 26 weeks" }],
       aside:
         "A record can hide a problem as well as reveal one. My copy of the assistant’s software fell 17,898 changes behind the original and nothing warned me. I now run a one-line check whenever I am already working in a project that has an original.",
     },
@@ -918,7 +918,7 @@ const it: Record<string, ItemMore[]> = {
         "Una modifica viene salvata con i nomi dei file che ha toccato, mai come “tutto ciò che è cambiato”. Più lavoratori condividono le stesse cartelle, e un salvataggio generico si porta dietro il lavoro a metà di qualcun altro.",
         "Per i miei documenti personali l’assistente può leggere quando glielo chiedo. Ogni modifica mi viene mostrata come prima-e-dopo e aspetta il mio sì.",
       ],
-      facts: [{ value: "1.364", label: "modifiche registrate in 13 settimane" }],
+      facts: [{ value: "2.705", label: "modifiche registrate in 26 settimane" }],
       aside:
         "Quella regola nasce da una svista vera: un salvataggio ha inglobato l’appunto non finito di un’altra sessione, perché due lavoratori condividevano la stessa area d’attesa. Alla fine di ogni sessione un piccolo script ora elenca i file non salvati e il lavoro non pubblicato.",
     },
@@ -1026,7 +1026,7 @@ const it: Record<string, ItemMore[]> = {
         "A farla scattare non è la dimensione. Per accessi, messaggi in uscita, lavori programmati e pubblicazione, viene controllata anche una modifica di una riga.",
       ],
       facts: [
-        { value: "34", label: "modi noti in cui le cose si rompono" },
+        { value: "35", label: "modi noti in cui le cose si rompono" },
         { value: "12", label: "persone nella chat di gruppo da cui è partito tutto" },
       ],
       aside:
@@ -1131,7 +1131,7 @@ const it: Record<string, ItemMore[]> = {
         "Più lavoratori e io modifichiamo le stesse cartelle, quindi il registro è anche il modo in cui scopro chi ha cambiato cosa e quando.",
         "Anche pubblicare questo sito è una modifica registrata. Se una versione è sbagliata, quella precedente è a un comando di distanza.",
       ],
-      facts: [{ value: "1.364", label: "modifiche registrate in 13 settimane" }],
+      facts: [{ value: "2.705", label: "modifiche registrate in 26 settimane" }],
       aside:
         "Un registro può nascondere un problema tanto quanto rivelarlo. La mia copia del software dell’assistente è rimasta 17.898 modifiche indietro rispetto all’originale e niente mi ha avvisato. Ora eseguo un controllo di una riga ogni volta che sto già lavorando in un progetto che ha un originale.",
     },

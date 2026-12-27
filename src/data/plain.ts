@@ -159,7 +159,7 @@ const en: PlainContent = {
   faq: [
     { q: "Did you write all of this yourself?", a: "No, and I say so. I work together with AI coding assistants. I decide what should be built, what must never happen, and I check the result. They write a lot of the code under those rules." },
     { q: "Does my information go to the internet?", a: "Some of it, yes. Simple jobs can stay on my computer. For difficult ones I use services from outside companies, and then the text goes to them. My rule: passwords and identity documents go to neither." },
-    { q: "Is this your job?", a: "Not yet. I built it in my free time while studying security. I am looking for a junior role in IT operations, automation or security." },
+    { q: "Is this your job?", a: "Not yet. I built it in my free time while studying security. I’m looking for my first job in IT: security, automation, or building and fixing software with the help of AI." },
     { q: "Can I see it working?", a: "Yes. Write to me and I will show you, live." },
   ],
   outroTitle: "The short version",
@@ -283,7 +283,7 @@ const it: PlainContent = {
   faq: [
     { q: "Hai scritto tutto tu?", a: "No, e lo dico. Lavoro insieme ad assistenti di programmazione basati su IA. Io decido cosa va costruito, cosa non deve mai succedere, e controllo il risultato. Loro scrivono molto del codice dentro quelle regole." },
     { q: "Le mie informazioni vanno su internet?", a: "Una parte sì. I lavori semplici possono restare sul mio computer. Per quelli difficili uso servizi di aziende esterne, e allora il testo arriva a loro. La mia regola: password e documenti d’identità non vanno a nessuno dei due." },
-    { q: "È il tuo lavoro?", a: "Non ancora. L’ho costruito nel tempo libero mentre studio sicurezza informatica. Cerco un ruolo junior nelle operazioni IT, nell’automazione o nella sicurezza." },
+    { q: "È il tuo lavoro?", a: "Non ancora. L’ho costruito nel tempo libero mentre studio sicurezza informatica. Cerco il mio primo lavoro nell’IT: sicurezza, automazione, oppure costruire e sistemare software con l’aiuto dell’IA." },
     { q: "Posso vederlo in funzione?", a: "Sì. Scrivimi e te lo mostro dal vivo." },
   ],
   outroTitle: "In breve",

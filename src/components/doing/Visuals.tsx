@@ -24,8 +24,8 @@ const text = {
       state: { ok: "Good", warn: "Improve", fix: "Fix first" },
     },
     shapes: {
-      aria: "Four of the 34 ways things break, from my checklist",
-      title: "4 of the 34 ways things break",
+      aria: "Four of the 35 ways things break, from my checklist",
+      title: "4 of the 35 ways things break",
       rows: [
         ["Two programs, one job", "The same person gets “good morning” twice"],
         ["It says “done”, and it isn't", "The command reports success, nothing changed"],
@@ -85,8 +85,8 @@ const text = {
       state: { ok: "Bene", warn: "Da migliorare", fix: "Da sistemare subito" },
     },
     shapes: {
-      aria: "Quattro dei 34 modi in cui le cose si rompono, dal mio elenco",
-      title: "4 dei 34 modi in cui le cose si rompono",
+      aria: "Quattro dei 35 modi in cui le cose si rompono, dal mio elenco",
+      title: "4 dei 35 modi in cui le cose si rompono",
       rows: [
         ["Due programmi, un solo compito", "La stessa persona riceve due «buongiorno»"],
         ["Dice «fatto», e non è vero", "Il comando segnala successo, niente è cambiato"],
@@ -144,7 +144,7 @@ const Caption = ({ children }: { children: string }) => (
 const stateStyle: Record<State, string> = {
   ok: "bg-primary/15 text-primary",
   warn: "bg-secondary text-secondary-foreground",
-  fix: "bg-destructive/15 text-destructive",
+  fix: "bg-destructive/15 text-red-700 dark:text-red-300",
 };
 
 /* A service health check */

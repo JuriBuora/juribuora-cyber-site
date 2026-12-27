@@ -65,13 +65,17 @@ describe.skipIf(!existsSync(dist))("prerendered deployment artifact", () => {
     expect(JSDOM.fragment(blog).querySelector(".prose")?.textContent).toContain(paragraph);
   }, 30_000);
 
-  it("retains CSP and emits only external script elements in every shell", () => {
+  it("retains CSP and runs only external scripts in every shell; inline blocks are inert data", () => {
     for (const route of routes) {
       const dom = JSDOM.fragment(readFileSync(join(dist, route, "index.html"), "utf8"));
       const document = dom;
       expect(document.querySelector('meta[http-equiv="Content-Security-Policy"]')?.getAttribute("content"), route)
         .toContain("script-src 'self'");
       for (const script of document.querySelectorAll("script")) {
+        if (script.getAttribute("type") === "application/ld+json") {
+          expect(() => JSON.parse(script.textContent ?? ""), route).not.toThrow();
+          continue;
+        }
         expect(script.getAttribute("src"), route).toBeTruthy();
         expect(script.textContent?.trim(), route).toBe("");
       }

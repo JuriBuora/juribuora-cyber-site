@@ -63,7 +63,7 @@ const en: RoleDetail[] = [
     ],
     listTitle: "Who is on the team",
     items: [
-      { name: "The personal assistant", tag: "Hermes", body: "Reachable from my chat apps, day and night. It is an open-source assistant that I run on my own hardware and have extended with nine add-ons of my own." },
+      { name: "The personal assistant", tag: "Hermes", body: "Reachable from my chat apps, day and night. It is an open-source assistant that I run on my own hardware and have extended with 22 add-ons of my own." },
       { name: "The two senior engineers", tag: "Claude Code and Codex", body: "They write, review and repair software. For anything important I have one check the other’s work." },
       { name: "The junior on site", tag: "OpenCode with a local model", body: "Works for free on my own machine on small, well-defined tasks. Its work is scored against a written definition of done." },
       { name: "The careful one", tag: "A terminal agent", body: "Asks before changing anything and can be told to plan only. I use it when I want a clear line between suggesting and doing." },
@@ -145,7 +145,7 @@ const en: RoleDetail[] = [
     items: [
       { name: "One shared memory", body: "A single searchable store on my own machine. Every worker reads from the same one, and every answer says which note it came from. No outside service is needed." },
       { name: "Notes I can read too", tag: "Obsidian", body: "A notebook that the workers write and I read on any device. If a machine keeps notes about my work, I want to be able to open them." },
-      { name: "Handoff notes", tag: "500+", body: "After each real task: what is done, what is left, the exact next step, and what must not be redone. A stranger could finish the job from one." },
+      { name: "Handoff notes", tag: "1,000", body: "After each real task: what is done, what is left, the exact next step, and what must not be redone. A stranger could finish the job from one." },
       { name: "The history room", body: "The complete record is kept, but it is never loaded automatically. It is searched on purpose, and a search returns at most eight short results." },
       { name: "The rule book", body: "Skills and rules live under version control, so a bad change by a worker shows up as a difference I can review and undo." },
       { name: "What stays out", body: "My personal documents and my private notebook are off limits. Passwords and message contents never go into memory." },
@@ -169,7 +169,7 @@ const en: RoleDetail[] = [
     ],
     listTitle: "Checks in that setup",
     items: [
-      { name: "The pre-flight check", tag: "34 known failures", body: "Before a risky change, I go through a list of 34 ways things have gone wrong before, name the ones that apply, and record proof for each." },
+      { name: "The pre-flight check", tag: "35 known failures", body: "Before a risky change, I go through a list of 35 ways things have gone wrong before, name the ones that apply, and record proof for each." },
       { name: "The last look before sending", body: "Every outgoing message passes a final filter. Internal notes, error text and the model’s own thinking are stopped there." },
       { name: "When the main brain is down", body: "A local model answers instead, and its reply goes through the same final check. I tried silence for a while, and chose to answer." },
       { name: "Nobody marks their own homework", body: "Work counts as finished when someone else has checked it and there is evidence. A worker’s own “done” is not accepted." },
@@ -256,7 +256,7 @@ const it: RoleDetail[] = [
     ],
     listTitle: "Chi c’è in squadra",
     items: [
-      { name: "L’assistente personale", tag: "Hermes", body: "Raggiungibile dalle mie app di messaggistica, giorno e notte. È un assistente open source che faccio girare sul mio hardware e che ho ampliato con nove estensioni mie." },
+      { name: "L’assistente personale", tag: "Hermes", body: "Raggiungibile dalle mie app di messaggistica, giorno e notte. È un assistente open source che faccio girare sul mio hardware e che ho ampliato con 22 estensioni mie." },
       { name: "I due ingegneri esperti", tag: "Claude Code e Codex", body: "Scrivono, rivedono e riparano software. Per le cose importanti faccio controllare a uno il lavoro dell’altro." },
       { name: "Il junior in sede", tag: "OpenCode con un modello locale", body: "Lavora gratis sulla mia macchina su compiti piccoli e ben definiti. Il suo lavoro riceve un punteggio rispetto a una definizione scritta di “fatto”." },
       { name: "Quello prudente", tag: "Un agente da terminale", body: "Chiede prima di cambiare qualsiasi cosa e può limitarsi a pianificare. Lo uso quando voglio una linea netta tra suggerire e fare." },
@@ -362,7 +362,7 @@ const it: RoleDetail[] = [
     ],
     listTitle: "I controlli di quell’assetto",
     items: [
-      { name: "Il controllo prima del decollo", tag: "34 guasti noti", body: "Prima di una modifica rischiosa passo in rassegna un elenco di 34 modi in cui le cose sono già andate storte, indico quelli che riguardano il caso, e registro una prova per ciascuno." },
+      { name: "Il controllo prima del decollo", tag: "35 guasti noti", body: "Prima di una modifica rischiosa passo in rassegna un elenco di 35 modi in cui le cose sono già andate storte, indico quelli che riguardano il caso, e registro una prova per ciascuno." },
       { name: "L’ultima occhiata prima dell’invio", body: "Ogni messaggio in uscita passa da un filtro finale. Note interne, testi di errore e i ragionamenti del modello si fermano lì." },
       { name: "Quando il cervello principale non c’è", body: "Risponde al suo posto un modello locale, e la sua risposta passa dallo stesso controllo finale. Per un periodo ho provato il silenzio, e ho scelto di rispondere." },
       { name: "Nessuno si dà il voto da solo", body: "Un lavoro è finito quando qualcun altro lo ha controllato e c’è una prova. Il “fatto” detto dal lavoratore non basta." },

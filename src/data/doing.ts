@@ -207,7 +207,7 @@ export const chapters: Chapter[] = [
     "id": "security-foresight",
     "kicker": "Security · Checking my own work",
     "headline": "I break my own tools before somebody else does.",
-    "lead": "I built a tool that lets my AI read web pages, and then reviews found five ways past its protections. All five are closed, and the report is on this site. I collect what goes wrong in a list of 34 kinds of failure. Before a risky change I go through it, and a small program stops me if I've skipped a check.",
+    "lead": "I built a tool that lets my AI read web pages, and then reviews found five ways past its protections. All five are closed, and the report is on this site. I collect what goes wrong in a list of 35 kinds of failure. Before a risky change I go through it, and a small program stops me if I've skipped a check.",
     "benefits": [
       "Somebody asks “what could go wrong?” before the change, not after.",
       "Important rules are built in, not just written down.",
@@ -220,7 +220,7 @@ export const chapters: Chapter[] = [
         "source": "Security report on this site, July 2026: four rounds of review, and a permanent test for each"
       },
       {
-        "value": "34",
+        "value": "35",
         "label": "ways things break, on one checklist",
         "source": "The Foresight list. Each entry has an example, marked as real or invented"
       }

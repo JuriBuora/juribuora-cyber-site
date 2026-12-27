@@ -154,7 +154,7 @@ export const chaptersIt: Record<string, ChapterText> = {
   "security-foresight": {
     "kicker": "Sicurezza · Controllare il mio lavoro",
     "headline": "Rompo i miei strumenti prima che lo faccia qualcun altro.",
-    "lead": "Ho costruito uno strumento che fa leggere le pagine web alla mia AI, e le revisioni hanno trovato cinque modi per aggirarne le protezioni. Sono tutti e cinque chiusi, e il rapporto è su questo sito. Quello che va storto lo raccolgo in un elenco di 34 tipi di guasto. Prima di una modifica rischiosa lo ripasso, e un piccolo programma mi ferma se ho saltato un controllo.",
+    "lead": "Ho costruito uno strumento che fa leggere le pagine web alla mia AI, e le revisioni hanno trovato cinque modi per aggirarne le protezioni. Sono tutti e cinque chiusi, e il rapporto è su questo sito. Quello che va storto lo raccolgo in un elenco di 35 tipi di guasto. Prima di una modifica rischiosa lo ripasso, e un piccolo programma mi ferma se ho saltato un controllo.",
     "benefits": [
       "Qualcuno chiede «cosa può andare storto?» prima della modifica, non dopo.",
       "Le regole importanti sono costruite dentro, non solo scritte.",
@@ -167,7 +167,7 @@ export const chaptersIt: Record<string, ChapterText> = {
         "source": "Rapporto di sicurezza su questo sito, luglio 2026: quattro giri di revisione, e un test permanente per ciascuno"
       },
       {
-        "value": "34",
+        "value": "35",
         "label": "modi in cui le cose si rompono, in un solo elenco",
         "source": "L’elenco Foresight. Ogni voce ha un esempio, segnato come vero o inventato"
       }
@@ -241,8 +241,8 @@ export const doingUi: Record<Lang, DoingUi> = {
     fullStory: "The full story",
     counted: "Where the numbers come from",
     fitKicker: "Where I fit",
-    fitTitle: "At the start of my career, and curious.",
-    fitBody: "I’m looking for a junior job in IT operations, automation or security. Running things at home isn’t the same as running them for a company, and I know that. What I can show you is what I’ve built, how I check it, and what I do when it breaks.",
+    fitTitle: "A foot in the door.",
+    fitBody: "I’m looking for my first job in IT: security, automation, or building and fixing software with the help of AI. Remotely, in the Ferrara area, or abroad for the right job. Running things at home isn’t the same as running them for a company, and I know that. What I can show you is what I’ve built, how I check it, and what I do when it breaks.",
     longTitle: "Want the long version?",
     longBody: "The workstation page has every project, including the ones I switched off and why. I’m also happy to show you any of it live.",
     openWorkstation: "Open the workstation",
@@ -265,8 +265,8 @@ export const doingUi: Record<Lang, DoingUi> = {
     fullStory: "La storia completa",
     counted: "Da dove vengono i numeri",
     fitKicker: "Dove posso essere utile",
-    fitTitle: "All’inizio della carriera, e curioso.",
-    fitBody: "Cerco un lavoro junior nelle operazioni IT, nell’automazione o nella sicurezza. Far funzionare le cose a casa non è come farlo per un’azienda, e lo so. Quello che posso mostrarti è cosa ho costruito, come lo controllo, e cosa faccio quando si rompe.",
+    fitTitle: "Un piede dentro.",
+    fitBody: "Cerco il mio primo lavoro nell’IT: sicurezza, automazione, oppure costruire e sistemare software con l’aiuto dell’AI. Da remoto, nella zona di Ferrara, o all’estero per il lavoro giusto. Far funzionare le cose a casa non è come farlo per un’azienda, e lo so. Quello che posso mostrarti è cosa ho costruito, come lo controllo, e cosa faccio quando si rompe.",
     longTitle: "Vuoi la versione lunga?",
     longBody: "La pagina della workstation contiene tutti i progetti, compresi quelli che ho spento e il perché. Te li mostro volentieri anche dal vivo.",
     openWorkstation: "Apri la workstation",
